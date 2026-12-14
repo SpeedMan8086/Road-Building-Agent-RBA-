@@ -1,0 +1,11 @@
+{
+  "bridge/blender/create_scene.py": "be473da5d9df32f33b386cf2acbda9fb7d8c1b1934a1259fe5a592aaa7d19747",
+  "bridge/blender/inspect_scene.py": "0a13409d9b6ecfadc24712ea3ddfea036ff22d6b2c17b669b3deb94e7403a558",
+  "bridge/contracts.py": "2869f63c646ee84b991946b281668f6064b10d19325491987d57a90aac207f80",
+  "bridge/geometry.py": "b229393f19aa68d6bd517b222ecaf014a03b5d19495c43608d66e3cd41bcf231",
+  "bridge/validation.py": "afdbc749ffde3e76b8d986243399ad9d0d7cad437e01c869f2dd330c2daa788d",
+  "bridge/host.py": "242a1740bdd1b00a6a3cf029842124aee6c0d5b16175653c7f724a117b1484f6",
+  "bridge/process.py": "a9f7725a1a2d452b818fbc35049973328c6101a13534de495ecc141fe6d16aea",
+  "bridge/fixtures/rtp_scene001_expected.json": "728543629bf06e704eb83844d69670fe6cbfe8a3255380d4dc7a669f22081728",
+  "lab/blender/probe.py": "633232af7356bb509bd0da9ba6145b1ed061f59dc7b8a7a082a70e8ecf50faf9"
+}

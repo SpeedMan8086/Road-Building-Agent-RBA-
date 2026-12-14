@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "status": "proposed specification, not executable registry",
+  "strategy_codes": {
+    "A": "built-in operation",
+    "B": "approved third-party operator",
+    "C": "deterministic bpy/bmesh equivalent",
+    "D": "dedicated RBA tool",
+    "E": "defer for technical/licensing/safety prerequisites"
+  },
+  "tools": [
+    {
+      "tool_id": "rtp.edge.set_length",
+      "name": "Set exact edge length",
+      "construction_purpose": "Measured dimensional adjustment",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "bpy/bmesh deterministic endpoint placement",
+      "required_geometry_selection": "One edge; fixed endpoint/axis policy",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "length_m: positive finite; anchor ID; locked axes",
+      "expected_effects": "Measured dimensional adjustment",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Endpoint distance matches evidence; anchors preserved",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.boundary.extrude_distance",
+      "name": "Extrude boundary distance",
+      "construction_purpose": "Construct gutter/roadside strip",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "mesh.extrude_edges_move + TRANSFORM_OT_translate (RNA observed)",
+      "required_geometry_selection": "Explicit ordered boundary edges in edit mode",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "distance_m; direction vector; follow-face policy",
+      "expected_effects": "Construct gutter/roadside strip",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Correct new boundary and distance; no extra geometry",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "A",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.boundary.extrude_angle",
+      "name": "Angle-controlled extrusion",
+      "construction_purpose": "Construct wall or terrain profile",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "Dedicated constrained geometric tool; built-in extrusion primitive",
+      "required_geometry_selection": "Approved boundary and angle reference frame",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "distance_m; angle_rad; reference frame; preserve flags",
+      "expected_effects": "Construct wall or terrain profile",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Profile dimension/angle matches approved evidence",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "D",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.align.horizontal_anchors",
+      "name": "Horizontal anchor interpolation",
+      "construction_purpose": "Fit alignment without changing elevation",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "Deterministic interpolation; compare approved LoopTools Curve output later",
+      "required_geometry_selection": "Ordered boundary; verified control vertices",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "anchor IDs; locked Z; interpolation profile",
+      "expected_effects": "Fit alignment without changing elevation",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "No anchor movement, Z change or unsupported overshoot",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.align.elevation_anchors",
+      "name": "Elevation anchor interpolation",
+      "construction_purpose": "Fit vertical profile with horizontal axes locked",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "Deterministic interpolation; LoopTools operator pending local inventory",
+      "required_geometry_selection": "Ordered road vertices; trusted height controls",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "anchor IDs; locked X/Y; interpolation profile",
+      "expected_effects": "Fit vertical profile with horizontal axes locked",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "No horizontal or anchor drift; intentional features retained",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.control_points.preserve",
+      "name": "Preserve verified controls",
+      "construction_purpose": "Shared constraint invariant",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "implementation_reference": "Future validation/control-point service",
+      "required_geometry_selection": "Explicit immutable vertex IDs and revision",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "verified IDs; position hashes; locked axes",
+      "expected_effects": "Shared constraint invariant",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Exact anchors/axes retained within approved numerical policy",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "D",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.boundary.relax",
+      "name": "Relax boundary selectively",
+      "construction_purpose": "Remove numerical artifacts while retaining sharp features",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "LoopTools Relax module/operator/version pending rights and inventory",
+      "required_geometry_selection": "Selected boundary with pinned endpoints and intentional corners",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "iteration/profile pending qualified examples",
+      "expected_effects": "Remove numerical artifacts while retaining sharp features",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "No shrinkage/anchor loss; no removal of genuine imperfections",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "E",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.uv.rectify_reference",
+      "name": "Rectify reference UV face",
+      "construction_purpose": "Establish directional mapping reference",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "Deterministic 2D quad rectification",
+      "required_geometry_selection": "One approved active quad and target texture scale",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "orientation; aspect; approved texel scale",
+      "expected_effects": "Establish directional mapping reference",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Reference face rectangle/orientation/scale verified",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.uv.follow_quads",
+      "name": "Directional Follow Active Quads",
+      "construction_purpose": "Propagate continuous road/gutter UVs",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "uv.follow_active_quads",
+      "required_geometry_selection": "Selected quad faces and UV loops; active reference face; edit mode",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "mode: EVEN | LENGTH | LENGTH_AVERAGE",
+      "expected_effects": "Propagate continuous road/gutter UVs",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "UV continuity and preserved geometry; scale qualified separately",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "Cloud 4.3.2 two-quad UV expected-result match; production pending",
+      "integration_strategy": "A",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.uv.straighten_boundary",
+      "name": "UV boundary straightening",
+      "construction_purpose": "Map wall/roadside boundary coherently",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "UniV/UniV Straight exact module/API/license pending inventory",
+      "required_geometry_selection": "Approved UV boundary; endpoints/constraints",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "profile pending inspected approved method",
+      "expected_effects": "Map wall/roadside boundary coherently",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Straightness, distortion and seams compared against approved output",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "E",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.uv.cube_project",
+      "name": "Cube Projection",
+      "construction_purpose": "Project suitable seamless material UVs",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "uv.cube_project",
+      "required_geometry_selection": "Selected mesh faces in edit mode",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "cube_size; correct_aspect; clip_to_bounds; scale_to_bounds",
+      "expected_effects": "Project suitable seamless material UVs",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Finite UVs and intended material scale; fixture smoke only so far",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "Cloud 4.3.2 finite-UV/unchanged-geometry smoke only",
+      "integration_strategy": "A",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.terrain.merge_vertices",
+      "name": "Consolidate redundant terrain vertices",
+      "construction_purpose": "Reduce redundant geometry without geographical loss",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        2
+      ],
+      "implementation_reference": "mesh.remove_doubles or bmesh.ops.remove_doubles",
+      "required_geometry_selection": "Scoped terrain vertices; protected boundary IDs",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "threshold_m; use_unselected=False; approved topology policy",
+      "expected_effects": "Reduce redundant geometry without geographical loss",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Boundary preservation and shape/topology delta validation",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "A",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.physics.compare_visual",
+      "name": "Compare visual and physics candidates",
+      "construction_purpose": "Inspect derivative relationship without claiming collision behavior",
+      "input_requirements": "Authenticated approved assignment, exact object/mesh revision, scoped selection and authorized measurements",
+      "output_format": "Proposed typed result: status, provenance, metrics, changed IDs, validation, recovery reference",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "Future typed comparison tool; existing stored inspection supplies data",
+      "required_geometry_selection": "Explicit approved pair/revisions; not inferred solely from names",
+      "execution_context": "Engineering synthetic only today; future isolated authorized copy. Operator context as specified.",
+      "parameters": "correspondence policy; expected offset; comparison tolerance",
+      "expected_effects": "Inspect derivative relationship without claiming collision behavior",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "No self-authorization. Future scoped CEO-approved operation; checkpoint and recovery gates before mutation.",
+      "validation_requirements": "Report observed/derived deviations; simulator claims remain unavailable",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [],
+      "example_status": "Yabitsu/Nanamagari candidate benchmark selection requires separate exact-file approval",
+      "implementation_status": "proposal only; no active mutation capability",
+      "qualification_status": "not qualified for production",
+      "integration_strategy": "D",
+      "exposed_to_agent": false
+    }
+  ]
+}
