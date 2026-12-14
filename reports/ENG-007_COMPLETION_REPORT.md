@@ -151,7 +151,14 @@ P="$PWD/artifacts/eng007"
 
 Local tests passed 127 of 127 including all prior 114. ENG-002 through ENG-006
 actual Blender suites passed. ENG-007 completed five matrix plans, three revision
-transactions and one actual rejection with recovery. GitHub CI pending.
+transactions and one actual rejection with recovery. 
+[PR #9](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/9)
+passed [run 49303923355](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49303923355)
+at eb611214918710deeac3d34b08292654991aa430. Ubuntu Python 3.12.14 passed 127.
+Windows Python 3.12.10 passed 123 and skipped four platform-specific checks
+for Linux seccomp, parent death, worker file modes and POSIX key permissions.
+Both jobs passed the installed doctrine entry point. The PR links the subsequent
+report-only run.
 
 All thirteen doctrine pins and production dispatcher remain intact. Fixed workers
 retain seccomp, private modes, parent-death handling and resource caps. Same-user
