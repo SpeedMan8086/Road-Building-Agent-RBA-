@@ -102,6 +102,15 @@ zero, including expected negative outcomes. ENG-007 physics findings
 remain historical and unqualified. No corrective experiments or new
 physics tool. Actual Blender runs are separate from Python CI.
 
+## GitHub checks
+
+[PR #10 workflow 49317244228](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49317244228)
+succeeded at `0123e6d7b83d33dc372f49d96c0063084c926906` before this CI
+record. Linux 3.12.14 passed 144 with zero skips. Windows 3.12.10
+passed 140, skipped four and failed none. The platform exclusions cover
+worker artifact permissions, parent-death guard, POSIX key modes and Linux
+seccomp/resource controls. Windows Python checks do not qualify Blender.
+
 ## Limitations and next decision
 
 See [technical limits and security](../docs/engineering/GEO_REFERENCE.md),
