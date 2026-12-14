@@ -1,0 +1,1117 @@
+{
+  "schema_version": 1,
+  "scope": "Cloud Blender 4.3.2 RNA metadata only; not CEO workstation inventory",
+  "operators": {
+    "mesh.duplicate_move": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": null,
+          "description": "Duplicate selected vertices, edges or faces",
+          "id": "MESH_OT_duplicate",
+          "type": "POINTER"
+        },
+        {
+          "default": null,
+          "description": "Move selected items",
+          "id": "TRANSFORM_OT_translate",
+          "type": "POINTER"
+        }
+      ]
+    },
+    "mesh.extrude_edges_move": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": null,
+          "description": "Extrude individual edges only",
+          "id": "MESH_OT_extrude_edges_indiv",
+          "type": "POINTER"
+        },
+        {
+          "default": null,
+          "description": "Move selected items",
+          "id": "TRANSFORM_OT_translate",
+          "type": "POINTER"
+        }
+      ]
+    },
+    "mesh.extrude_region_move": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": null,
+          "description": "Extrude region of faces",
+          "id": "MESH_OT_extrude_region",
+          "type": "POINTER"
+        },
+        {
+          "default": null,
+          "description": "Move selected items",
+          "id": "TRANSFORM_OT_translate",
+          "type": "POINTER"
+        }
+      ]
+    },
+    "mesh.remove_doubles": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 9.999999747378752e-05,
+          "description": "Maximum distance between elements to merge",
+          "id": "threshold",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Merge selected to other unselected vertices",
+          "id": "use_unselected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Calculate sharp edges using custom normal data (when available)",
+          "id": "use_sharp_edge_from_normals",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "mesh.separate": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": "SELECTED",
+          "description": "",
+          "enum_items": [
+            "SELECTED",
+            "MATERIAL",
+            "LOOSE"
+          ],
+          "id": "type",
+          "type": "ENUM"
+        }
+      ]
+    },
+    "object.convert": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": "MESH",
+          "description": "Type of object to convert to",
+          "enum_items": [
+            "CURVE",
+            "MESH",
+            "CURVES",
+            "GREASEPENCIL"
+          ],
+          "id": "target",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "Keep original objects instead of replacing them",
+          "id": "keep_original",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "Merge UV coordinates that share a vertex to account for imprecision in some modifiers",
+          "id": "merge_customdata",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 1.2217304706573486,
+          "description": "Threshold to determine ends of the strokes",
+          "id": "angle",
+          "type": "FLOAT"
+        },
+        {
+          "default": 5,
+          "description": "",
+          "id": "thickness",
+          "type": "INT"
+        },
+        {
+          "default": false,
+          "description": "Convert only seam edges",
+          "id": "seams",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "Export faces as filled strokes",
+          "id": "faces",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.009999999776482582,
+          "description": "Offset strokes from fill",
+          "id": "offset",
+          "type": "FLOAT"
+        }
+      ]
+    },
+    "object.modifier_add": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": "SUBSURF",
+          "description": "",
+          "enum_items": [
+            "GREASE_PENCIL_VERTEX_WEIGHT_PROXIMITY",
+            "DATA_TRANSFER",
+            "MESH_CACHE",
+            "MESH_SEQUENCE_CACHE",
+            "NORMAL_EDIT",
+            "WEIGHTED_NORMAL",
+            "UV_PROJECT",
+            "UV_WARP",
+            "VERTEX_WEIGHT_EDIT",
+            "VERTEX_WEIGHT_MIX",
+            "VERTEX_WEIGHT_PROXIMITY",
+            "GREASE_PENCIL_COLOR",
+            "GREASE_PENCIL_TINT",
+            "GREASE_PENCIL_OPACITY",
+            "GREASE_PENCIL_VERTEX_WEIGHT_ANGLE",
+            "GREASE_PENCIL_TIME",
+            "GREASE_PENCIL_TEXTURE",
+            "ARRAY",
+            "BEVEL",
+            "BOOLEAN",
+            "BUILD",
+            "DECIMATE",
+            "EDGE_SPLIT",
+            "NODES",
+            "MASK",
+            "MIRROR",
+            "MESH_TO_VOLUME",
+            "MULTIRES",
+            "REMESH",
+            "SCREW",
+            "SKIN",
+            "SOLIDIFY",
+            "SUBSURF",
+            "TRIANGULATE",
+            "VOLUME_TO_MESH",
+            "WELD",
+            "WIREFRAME",
+            "GREASE_PENCIL_ARRAY",
+            "GREASE_PENCIL_BUILD",
+            "GREASE_PENCIL_LENGTH",
+            "LINEART",
+            "GREASE_PENCIL_MIRROR",
+            "GREASE_PENCIL_MULTIPLY",
+            "GREASE_PENCIL_SIMPLIFY",
+            "GREASE_PENCIL_SUBDIV",
+            "GREASE_PENCIL_ENVELOPE",
+            "GREASE_PENCIL_OUTLINE",
+            "ARMATURE",
+            "CAST",
+            "CURVE",
+            "DISPLACE",
+            "HOOK",
+            "LAPLACIANDEFORM",
+            "LATTICE",
+            "MESH_DEFORM",
+            "SHRINKWRAP",
+            "SIMPLE_DEFORM",
+            "SMOOTH",
+            "CORRECTIVE_SMOOTH",
+            "LAPLACIANSMOOTH",
+            "SURFACE_DEFORM",
+            "WARP",
+            "WAVE",
+            "VOLUME_DISPLACE",
+            "GREASE_PENCIL_HOOK",
+            "GREASE_PENCIL_NOISE",
+            "GREASE_PENCIL_OFFSET",
+            "GREASE_PENCIL_SMOOTH",
+            "GREASE_PENCIL_THICKNESS",
+            "GREASE_PENCIL_LATTICE",
+            "GREASE_PENCIL_DASH",
+            "GREASE_PENCIL_ARMATURE",
+            "GREASE_PENCIL_SHRINKWRAP",
+            "CLOTH",
+            "COLLISION",
+            "DYNAMIC_PAINT",
+            "EXPLODE",
+            "FLUID",
+            "OCEAN",
+            "PARTICLE_INSTANCE",
+            "PARTICLE_SYSTEM",
+            "SOFT_BODY",
+            "SURFACE"
+          ],
+          "id": "type",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "Affect all selected objects instead of just the active object",
+          "id": "use_selected_objects",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "object.shade_smooth": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": true,
+          "description": "Don't remove sharp edges. Tagged edges will remain sharp",
+          "id": "keep_sharp_edges",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "transform.resize": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "value",
+          "type": "FLOAT"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "mouse_dir_constraint",
+          "type": "FLOAT"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "Transformation orientation",
+          "enum_items": [],
+          "id": "orient_type",
+          "type": "ENUM"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "orient_matrix",
+          "type": "FLOAT"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "",
+          "enum_items": [],
+          "id": "orient_matrix_type",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "constraint_axis",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "mirror",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "SMOOTH",
+          "description": "Falloff type for proportional editing mode",
+          "enum_items": [
+            "SMOOTH",
+            "SPHERE",
+            "ROOT",
+            "INVERSE_SQUARE",
+            "SHARP",
+            "LINEAR",
+            "CONSTANT",
+            "RANDOM"
+          ],
+          "id": "proportional_edit_falloff",
+          "type": "ENUM"
+        },
+        {
+          "default": 1.0,
+          "description": "",
+          "id": "proportional_size",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_connected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_projected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "snap",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "",
+          "description": "",
+          "enum_items": [
+            "INCREMENT",
+            "GRID",
+            "VERTEX",
+            "EDGE",
+            "FACE",
+            "VOLUME",
+            "EDGE_MIDPOINT",
+            "EDGE_PERPENDICULAR",
+            "FACE_PROJECT",
+            "FACE_NEAREST"
+          ],
+          "id": "snap_elements",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_project",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "CLOSEST",
+          "description": "Point on source that will snap to target",
+          "enum_items": [
+            "CLOSEST",
+            "CENTER",
+            "MEDIAN",
+            "ACTIVE"
+          ],
+          "id": "snap_target",
+          "type": "ENUM"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_self",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_nonedit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_selectable",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "snap_point",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Edit selected Grease Pencil strokes",
+          "id": "gpencil_strokes",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Edit object data texture space",
+          "id": "texture_space",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Remove elements on cancel",
+          "id": "remove_on_cancel",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Transform duplicated keyframes",
+          "id": "use_duplicated_keyframes",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "Force using this center value (when set)",
+          "id": "center_override",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Always confirm operation when releasing button",
+          "id": "release_confirm",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Use accurate transformation",
+          "id": "use_accurate",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "transform.rotate": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "value",
+          "type": "FLOAT"
+        },
+        {
+          "default": "Z",
+          "description": "",
+          "enum_items": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "id": "orient_axis",
+          "type": "ENUM"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "Transformation orientation",
+          "enum_items": [],
+          "id": "orient_type",
+          "type": "ENUM"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "orient_matrix",
+          "type": "FLOAT"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "",
+          "enum_items": [],
+          "id": "orient_matrix_type",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "constraint_axis",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "mirror",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "SMOOTH",
+          "description": "Falloff type for proportional editing mode",
+          "enum_items": [
+            "SMOOTH",
+            "SPHERE",
+            "ROOT",
+            "INVERSE_SQUARE",
+            "SHARP",
+            "LINEAR",
+            "CONSTANT",
+            "RANDOM"
+          ],
+          "id": "proportional_edit_falloff",
+          "type": "ENUM"
+        },
+        {
+          "default": 1.0,
+          "description": "",
+          "id": "proportional_size",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_connected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_projected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "snap",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "",
+          "description": "",
+          "enum_items": [
+            "INCREMENT",
+            "GRID",
+            "VERTEX",
+            "EDGE",
+            "FACE",
+            "VOLUME",
+            "EDGE_MIDPOINT",
+            "EDGE_PERPENDICULAR",
+            "FACE_PROJECT",
+            "FACE_NEAREST"
+          ],
+          "id": "snap_elements",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_project",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "CLOSEST",
+          "description": "Point on source that will snap to target",
+          "enum_items": [
+            "CLOSEST",
+            "CENTER",
+            "MEDIAN",
+            "ACTIVE"
+          ],
+          "id": "snap_target",
+          "type": "ENUM"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_self",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_nonedit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_selectable",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "snap_point",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Edit selected Grease Pencil strokes",
+          "id": "gpencil_strokes",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "Force using this center value (when set)",
+          "id": "center_override",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Always confirm operation when releasing button",
+          "id": "release_confirm",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Use accurate transformation",
+          "id": "use_accurate",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "transform.translate": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "value",
+          "type": "FLOAT"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "Transformation orientation",
+          "enum_items": [
+            "GLOBAL",
+            "LOCAL",
+            "NORMAL",
+            "GIMBAL",
+            "VIEW",
+            "CURSOR",
+            "PARENT"
+          ],
+          "id": "orient_type",
+          "type": "ENUM"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "orient_matrix",
+          "type": "FLOAT"
+        },
+        {
+          "default": "GLOBAL",
+          "description": "",
+          "enum_items": [
+            "GLOBAL",
+            "LOCAL",
+            "NORMAL",
+            "GIMBAL",
+            "VIEW",
+            "CURSOR",
+            "PARENT"
+          ],
+          "id": "orient_matrix_type",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "constraint_axis",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "mirror",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "SMOOTH",
+          "description": "Falloff type for proportional editing mode",
+          "enum_items": [
+            "SMOOTH",
+            "SPHERE",
+            "ROOT",
+            "INVERSE_SQUARE",
+            "SHARP",
+            "LINEAR",
+            "CONSTANT",
+            "RANDOM"
+          ],
+          "id": "proportional_edit_falloff",
+          "type": "ENUM"
+        },
+        {
+          "default": 1.0,
+          "description": "",
+          "id": "proportional_size",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_connected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_proportional_projected",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "snap",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "",
+          "description": "",
+          "enum_items": [
+            "INCREMENT",
+            "GRID",
+            "VERTEX",
+            "EDGE",
+            "FACE",
+            "VOLUME",
+            "EDGE_MIDPOINT",
+            "EDGE_PERPENDICULAR",
+            "FACE_PROJECT",
+            "FACE_NEAREST"
+          ],
+          "id": "snap_elements",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_project",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "CLOSEST",
+          "description": "Point on source that will snap to target",
+          "enum_items": [
+            "CLOSEST",
+            "CENTER",
+            "MEDIAN",
+            "ACTIVE"
+          ],
+          "id": "snap_target",
+          "type": "ENUM"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_self",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_nonedit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_selectable",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "snap_point",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "snap_align",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "snap_normal",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Edit selected Grease Pencil strokes",
+          "id": "gpencil_strokes",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "cursor_transform",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Edit object data texture space",
+          "id": "texture_space",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Remove elements on cancel",
+          "id": "remove_on_cancel",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Transform duplicated keyframes",
+          "id": "use_duplicated_keyframes",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Enable edge panning in 2D view",
+          "id": "view2d_edge_pan",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Always confirm operation when releasing button",
+          "id": "release_confirm",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Use accurate transformation",
+          "id": "use_accurate",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Forces the use of Auto Merge and Split",
+          "id": "use_automerge_and_split",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "transform.vert_slide": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "value",
+          "type": "FLOAT"
+        },
+        {
+          "default": false,
+          "description": "Make the edge loop match the shape of the adjacent edge loop",
+          "id": "use_even",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "When Even mode is active, flips between the two adjacent edge loops",
+          "id": "flipped",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "Clamp within the edge extents",
+          "id": "use_clamp",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "mirror",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "snap",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "",
+          "description": "",
+          "enum_items": [
+            "INCREMENT",
+            "GRID",
+            "VERTEX",
+            "EDGE",
+            "FACE",
+            "VOLUME",
+            "EDGE_MIDPOINT",
+            "EDGE_PERPENDICULAR",
+            "FACE_PROJECT",
+            "FACE_NEAREST"
+          ],
+          "id": "snap_elements",
+          "type": "ENUM"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_project",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": "CLOSEST",
+          "description": "Point on source that will snap to target",
+          "enum_items": [
+            "CLOSEST",
+            "CENTER",
+            "MEDIAN",
+            "ACTIVE"
+          ],
+          "id": "snap_target",
+          "type": "ENUM"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_self",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_edit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": true,
+          "description": "",
+          "id": "use_snap_nonedit",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "",
+          "id": "use_snap_selectable",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": 0.0,
+          "description": "",
+          "id": "snap_point",
+          "type": "FLOAT"
+        },
+        {
+          "default": true,
+          "description": "Correct UV coordinates when transforming",
+          "id": "correct_uv",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Always confirm operation when releasing button",
+          "id": "release_confirm",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Use accurate transformation",
+          "id": "use_accurate",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "uv.align": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": "ALIGN_AUTO",
+          "description": "Axis to align UV locations on",
+          "enum_items": [
+            "ALIGN_S",
+            "ALIGN_T",
+            "ALIGN_U",
+            "ALIGN_AUTO",
+            "ALIGN_X",
+            "ALIGN_Y"
+          ],
+          "id": "axis",
+          "type": "ENUM"
+        }
+      ]
+    },
+    "uv.cube_project": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": 1.0,
+          "description": "Size of the cube to project on",
+          "id": "cube_size",
+          "type": "FLOAT"
+        },
+        {
+          "default": true,
+          "description": "Map UVs taking image aspect ratio into account",
+          "id": "correct_aspect",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Clip UV coordinates to bounds after unwrapping",
+          "id": "clip_to_bounds",
+          "type": "BOOLEAN"
+        },
+        {
+          "default": false,
+          "description": "Scale UV coordinates to bounds after unwrapping",
+          "id": "scale_to_bounds",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "uv.follow_active_quads": {
+      "available": true,
+      "context_status": "RNA inventory only; synthetic compatibility test required",
+      "execution_tested": false,
+      "properties": [
+        {
+          "default": "LENGTH_AVERAGE",
+          "description": "Method to space UV edge loops",
+          "enum_items": [
+            "EVEN",
+            "LENGTH",
+            "LENGTH_AVERAGE"
+          ],
+          "id": "mode",
+          "type": "ENUM"
+        }
+      ]
+    }
+  }
+}

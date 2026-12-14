@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "UNREVIEWED TEMPLATE; not accepted by current Cloud-only runner",
+  "platform": "Windows",
+  "executable_local_path": null,
+  "executable_sha256": null,
+  "blender_version": null,
+  "build_hash": null,
+  "embedded_python": null,
+  "installation_method": null,
+  "distribution_source_url": null,
+  "distribution_sha256": null,
+  "approved_private_lab_root": null,
+  "profile_review_reference": null,
+  "third_party_execution_authorized": false,
+  "production_project_access_authorized": false,
+  "notes": "Keep completed private paths locally. Preserve the separate accepted Cloud manifest. Unknown provenance is not invented."
+}

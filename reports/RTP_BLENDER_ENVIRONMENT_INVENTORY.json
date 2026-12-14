@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "environment_kind": "Codex Cloud",
+  "ceo_workstation_accessible": false,
+  "os": "Debian GNU/Linux 13.7; Linux 6.18.64 x86_64",
+  "processors": {
+    "visible_affinity": 3,
+    "cgroup_cpu_quota_cores": 2
+  },
+  "memory": {
+    "visible_GiB_approx": 9.7,
+    "cgroup_limit_bytes": 8589934592
+  },
+  "storage": {
+    "workspace_available_GiB_approx": 7.4,
+    "separate_tmp_volume": false
+  },
+  "gpu": "No /dev/dri device or nvidia-smi exposed; host GPU unknown",
+  "filesystem_scope": "Read access subject to sandbox; writes limited to /workspace and /tmp. No CEO Windows mounts/endpoints.",
+  "python_versions": [
+    "3.12.14 harness",
+    "3.13.5 system/Blender embedded"
+  ],
+  "blender": {
+    "version": "4.3.2",
+    "build_hash": "Unknown",
+    "executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+    "package": "blender 4.3.2+dfsg-2 amd64",
+    "provenance": "Preinstalled Debian lab candidate; original archive URL/checksum unavailable"
+  },
+  "tools": {
+    "git": true,
+    "gcc": true,
+    "cmake_found": false,
+    "nvidia_smi_found": false
+  },
+  "factory_enabled_modules": [
+    "io_anim_bvh",
+    "io_curve_svg",
+    "io_mesh_uv_layout",
+    "io_scene_fbx",
+    "io_scene_gltf2",
+    "cycles",
+    "pose_library",
+    "bl_pkg"
+  ],
+  "cloud_static_addon_metadata_count": 14,
+  "built_in_rna_operator_count": 15,
+  "workstation": {
+    "status": "not accessible; not inventoried",
+    "installed_addons": null,
+    "disabled_addons": null,
+    "extensions": null,
+    "presets": null,
+    "asset_libraries": null,
+    "production_blender_version": null,
+    "project_candidates": null,
+    "windows_blender_qualification": "pending"
+  },
+  "limitations": [
+    "Cloud factory settings are not production preferences",
+    "No add-on installation or new third-party code execution",
+    "Private/local path details remain in ignored artifact inventory",
+    "RNA availability is not operator qualification"
+  ]
+}

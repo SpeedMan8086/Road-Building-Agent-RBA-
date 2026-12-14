@@ -30,3 +30,7 @@ artifacts/
 *.sqlite*
 *.db
 *.log
+host_config.json
+worker_limit_config.json
+*_private_inventory.json
+RTP_RBA_LAB/

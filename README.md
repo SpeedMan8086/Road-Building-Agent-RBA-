@@ -29,4 +29,14 @@ The engineering-only lab in `lab/` creates, saves and independently reopens the
 fixed synthetic Road Test 001. It is separate from the read-only RBA dispatcher.
 See [lab setup and limits](docs/engineering/BLENDER_LAB.md) and the
 [ENG-002 completion report](reports/ENG-002_COMPLETION_REPORT.md).
-Package version is now 0.0.2; use that version in the lab installation commands.
+ENG-002 used package version 0.0.2; the current milestone is described below.
+
+## Read-only inspection bridge (ENG-003, package 0.1.0)
+
+The current engineering milestone adds bounded inspection of two approved
+synthetic fixtures, separate from the production tool dispatcher. See
+[bridge setup/security](docs/engineering/PROTECTED_BLENDER_BRIDGE.md),
+[tool registry proposal](docs/engineering/RTP_TOOL_REGISTRY.md),
+[Windows onboarding](docs/engineering/RTP_WORKSTATION_ONBOARDING.md) and
+[ENG-003 report](reports/ENG-003_COMPLETION_REPORT.md).
+The previous version references above document earlier accepted milestones.
