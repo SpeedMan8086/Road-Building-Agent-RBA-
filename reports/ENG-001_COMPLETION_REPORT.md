@@ -91,7 +91,21 @@ artifact and does have Windows x64 3.12.10. Corrective change pins Windows CI to
 3.12.10 while retaining Cloud/Linux 3.12.14 and Python 3.12 package compatibility.
 The earlier Actions also reported Node 20 deprecation; updated to verified v6
 commit pins and disabled checkout credential persistence. No permission or
-network changes were needed. Follow-up run results will be recorded after testing.
+network changes were needed.
+
+Corrective commit: `843011b71e6b4ce5f25714fdd962cb8c738a4bce`.
+Follow-up run [49213739563](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49213739563)
+completed **successfully** for that revision. Job steps and logs were inspected:
+
+| Platform | Actual evidence |
+| --- | --- |
+| Linux / CPython 3.12.14 | Install passed; 15 tests in 0.476 s, all passed, zero skips; CLI passed |
+| Windows / CPython 3.12.10 | Install passed; 15 tests in 0.970 s, all passed, zero skips; CLI passed |
+
+Both symlink tests ran successfully on both hosted runners. This report-only
+evidence update does not change runtime code, tests or CI configuration. The PR
+checks show the subsequent run for the final report commit; the exact verified
+implementation/CI revision and logs above remain the evidence recorded here.
 
 ## Changed files
 
