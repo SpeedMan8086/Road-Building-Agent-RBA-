@@ -689,6 +689,310 @@
       "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
       "integration_strategy": "C",
       "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng006.fit",
+      "name": "Independent boundary fitting",
+      "construction_purpose": "Independent boundary fitting",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:BoundaryFit",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Independent boundary fitting",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-007"
+    },
+    {
+      "tool_id": "rtp.eng006.asymmetry",
+      "name": "Asymmetric width adjustment",
+      "construction_purpose": "Asymmetric width adjustment",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:asymmetric",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Asymmetric width adjustment",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-008"
+    },
+    {
+      "tool_id": "rtp.eng006.correspondence",
+      "name": "Survey-frame correspondence",
+      "construction_purpose": "Survey-frame correspondence",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:cross_section",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Survey-frame correspondence",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-009"
+    },
+    {
+      "tool_id": "rtp.eng006.constrained",
+      "name": "Irregular constrained reconstruction",
+      "construction_purpose": "Irregular constrained reconstruction",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:constrain",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Irregular constrained reconstruction",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-010"
+    },
+    {
+      "tool_id": "rtp.eng006.camber",
+      "name": "Elevation and camber constraints",
+      "construction_purpose": "Elevation and camber constraints",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:elevation_constraint",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Elevation and camber constraints",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-011"
+    },
+    {
+      "tool_id": "rtp.eng006.continuation",
+      "name": "Protected road continuation",
+      "construction_purpose": "Protected road continuation",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:connect",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Protected road continuation",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-012"
+    },
+    {
+      "tool_id": "rtp.eng006.deviation",
+      "name": "Boundary deviation measurement",
+      "construction_purpose": "Boundary deviation measurement",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/validation.py:analyze",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Boundary deviation measurement",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-013"
+    },
+    {
+      "tool_id": "rtp.eng006.provisional",
+      "name": "Evidence-constrained provisional reconstruction",
+      "construction_purpose": "Evidence-constrained provisional reconstruction",
+      "input_requirements": "Exact BoundaryRequest schema3 with evidence schema1, synthetic source revision, source hash and locked components",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "boundary/geometry.py:BoundaryFit.provenance",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit evidence, survey frame, component locks and uncertainty policy; see BOUNDARY_RECONSTRUCTION.md",
+      "expected_effects": "Evidence-constrained provisional reconstruction",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent analytic oracle, reopened metadata/topology/geometry; provisional state cannot be promoted",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "boundary/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Cloud synthetic ENG-006 evidence; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false,
+      "management_label": "RBA-GEO-014"
     }
   ]
 }

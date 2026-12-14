@@ -60,3 +60,12 @@ Bounded synthetic plans reuse the approval/checkpoint/recovery engine and remain
 awaiting review. See [contracts and limitations](docs/engineering/ROAD_CONSTRUCTION_ENGINE.md),
 [qualification report](reports/ENG-005_COMPLETION_REPORT.md) and
 [local handoff](reports/ENG-005_LOCAL_HANDOFF.md). Production remains read-only.
+
+## ENG-006 boundary reconstruction laboratory (0.2.1)
+
+Independent synthetic asphalt-boundary evidence now drives bounded reconstruction,
+asymmetric widths, explicit correspondence and protected continuation. Missing
+elevation remains provisional and persisted for review; unresolved evidence blocks
+construction. See [contracts and limits](docs/engineering/BOUNDARY_RECONSTRUCTION.md),
+[completion report](reports/ENG-006_COMPLETION_REPORT.md) and
+[local handoff](reports/ENG-006_LOCAL_HANDOFF.md). Production remains read-only.

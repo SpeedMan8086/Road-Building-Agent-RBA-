@@ -21,6 +21,7 @@ def parent_death_guard():
 def restrict():
     if sys.platform != 'linux': raise RuntimeError('Mutation containment requires reviewed Linux profile')
     parent_death_guard()
+    os.umask(0o077) # New worker artifacts remain private even under permissive host defaults.
     import resource
     resource.setrlimit(resource.RLIMIT_FSIZE,(16*1024*1024,16*1024*1024))
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
@@ -45,11 +46,13 @@ def restrict():
 def main():
     # Internal fixed stages only. No caller-chosen executable/script.
     root=Path(__file__).resolve().parents[1]
-    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe','construction_source','construction_mutate','construction_inspect','construction_corrupt'):
+    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe','construction_source','construction_mutate','construction_inspect','construction_corrupt','boundary_source','boundary_mutate','boundary_inspect','boundary_corrupt'):
         raise ValueError('Invalid engineering stage')
     stage,workspace=sys.argv[1:]
     restrict()
-    if stage.startswith('construction_'):
+    if stage.startswith('boundary_'):
+        script=root/'boundary/blender'/(stage.removeprefix('boundary_')+'.py')
+    elif stage.startswith('construction_'):
         script=root/'construction/blender'/(stage.removeprefix('construction_')+'.py')
     else:
         script=root/('lab/blender/probe.py' if stage=='probe' else f'mutation/blender/{stage}.py')

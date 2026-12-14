@@ -42,3 +42,10 @@ dimensional adjustment, terminal extrusion, interpolation, banking and adaptive
 strips. These have actual Cloud synthetic evidence, described in
 [construction contracts](ROAD_CONSTRUCTION_ENGINE.md). No record is an active
 production tool. Infrastructure extrusion and third-party equivalence remain deferred.
+
+ENG-006 maps management labels RBA-GEO-007 through 014 to `rtp.eng006.fit`,
+`asymmetry`, `correspondence`, `constrained`, `camber`, `continuation`, `deviation`
+and `provisional`. These are bounded engineering implementations and specifications,
+not active autonomous tools. See [boundary contracts](BOUNDARY_RECONSTRUCTION.md).
+Survey frames establish pairing explicitly; no arbitrary point-cloud solver,
+LoopTools equivalence or real-world accuracy is qualified.

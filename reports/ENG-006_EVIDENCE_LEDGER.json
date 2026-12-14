@@ -1,0 +1,217 @@
+{
+  "candidate_status": "provisional",
+  "evidence_sha256": "f526ac1627877988d11d7153f5020e5af06617250bc9b9e076ccb23c63dae5d1",
+  "gap": {
+    "component": 2,
+    "end": 20.0,
+    "hypothesis": "linear",
+    "review_required": true,
+    "side": "right",
+    "start": 10.0
+  },
+  "observed_ids": [
+    "e-left-0",
+    "e-left-1",
+    "e-left-2",
+    "e-left-3",
+    "e-left-4",
+    "e-left-5",
+    "e-right-0",
+    "e-right-1",
+    "e-right-2",
+    "e-right-3",
+    "e-right-4"
+  ],
+  "plan_id": "partial",
+  "review_required": true,
+  "schema_version": 1,
+  "stations": [
+    {
+      "geometry_id": "section-0000",
+      "missing_property": null,
+      "parameter": 0.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-0"
+        ],
+        "right": [
+          "e-right-0"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0001",
+      "missing_property": null,
+      "parameter": 3.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-0",
+          "e-left-1"
+        ],
+        "right": [
+          "e-right-0",
+          "e-right-1"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0002",
+      "missing_property": null,
+      "parameter": 6.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-1"
+        ],
+        "right": [
+          "e-right-0",
+          "e-right-1"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0003",
+      "missing_property": null,
+      "parameter": 10.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-1",
+          "e-left-2"
+        ],
+        "right": [
+          "e-right-1"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0004",
+      "missing_property": "right_z",
+      "parameter": 12.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-2"
+        ],
+        "right": [
+          "e-right-1",
+          "e-right-2"
+        ]
+      },
+      "status": "provisional",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0005",
+      "missing_property": "right_z",
+      "parameter": 15.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-2",
+          "e-left-3"
+        ],
+        "right": [
+          "e-right-2"
+        ]
+      },
+      "status": "provisional",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0006",
+      "missing_property": "right_z",
+      "parameter": 18.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-3"
+        ],
+        "right": [
+          "e-right-2",
+          "e-right-3"
+        ]
+      },
+      "status": "provisional",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0007",
+      "missing_property": null,
+      "parameter": 20.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-3",
+          "e-left-4"
+        ],
+        "right": [
+          "e-right-3"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0008",
+      "missing_property": null,
+      "parameter": 24.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-4"
+        ],
+        "right": [
+          "e-right-3",
+          "e-right-4"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0009",
+      "missing_property": null,
+      "parameter": 27.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-4",
+          "e-left-5"
+        ],
+        "right": [
+          "e-right-3",
+          "e-right-4"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    },
+    {
+      "geometry_id": "section-0010",
+      "missing_property": null,
+      "parameter": 30.0,
+      "review_required": true,
+      "sources": {
+        "left": [
+          "e-left-5"
+        ],
+        "right": [
+          "e-right-4"
+        ]
+      },
+      "status": "derived",
+      "uncertainty_m": null
+    }
+  ]
+}
