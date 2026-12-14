@@ -37,3 +37,6 @@ jobs:
         run: python scripts/check.py
       - name: Inspect doctrine through installed entry point
         run: rba --repository .
+      - name: Inventory Windows Blender availability (not integration qualification)
+        if: runner.os == 'Windows'
+        run: python scripts/blender_inventory.py

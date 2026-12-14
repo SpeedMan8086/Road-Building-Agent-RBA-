@@ -1,5 +1,9 @@
 # ENG-001 development and verification
 
+For package 0.0.2 and the engineering-only Blender lab, see
+[ENG-002 lab setup](BLENDER_LAB.md). The historical 0.0.1 installation commands
+below describe the accepted ENG-001 baseline.
+
 ## Versions and dependencies
 
 - Cloud/Linux interpreter: CPython **3.12.14**, pinned in `.python-version` and CI.

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "blender_version": "4.3.2",
+  "embedded_python": "3.13.5",
+  "fixture_sha256": "696f82efa8f15f4b1f3d11e964421b3fa38bbd7ae58602a5d366e3ce80ee8a50",
+  "candidates": {
+    "Linux": {
+      "executable": "/usr/bin/blender",
+      "executable_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+      "package": "blender",
+      "package_version": "4.3.2+dfsg-2",
+      "architecture": "amd64",
+      "os": "Debian GNU/Linux 13.7",
+      "build_hash": "Unknown",
+      "provenance": "Preinstalled Cloud Debian package; dpkg ownership observed. Not a verified official Blender download.",
+      "distribution_url": null,
+      "distribution_sha256": null,
+      "provenance_gaps": [
+        "Original installation transaction and archive checksum not available",
+        "Blender reports build hash/date/time as Unknown",
+        "Executable hash does not attest all shared libraries or system packages"
+      ]
+    },
+    "Windows": null
+  }
+}
