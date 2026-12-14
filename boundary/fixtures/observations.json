@@ -331,6 +331,27 @@
         "sharp": false
       },
       {
+        "id": "a-right-extra",
+        "side": "right",
+        "station": 39.34513020910303,
+        "branch": "survey-a",
+        "xyz": [
+          37.10316723580768,
+          11.749686282481578,
+          0.9219026041820607
+        ],
+        "feature": "asphalt_edge",
+        "source": "SYNTHETIC_ANALYTIC_ENG006",
+        "status": "verified",
+        "locked": [
+          true,
+          true,
+          true
+        ],
+        "uncertainty_m": null,
+        "sharp": false
+      },
+      {
         "id": "a-right-7",
         "side": "right",
         "station": 41.41592653589793,
@@ -1190,6 +1211,27 @@
         "sharp": false
       },
       {
+        "id": "c-right-extra",
+        "side": "right",
+        "station": 53.72123437638546,
+        "branch": "survey-c",
+        "xyz": [
+          3.3914992020722075,
+          39.413083224102586,
+          1.2094246875277093
+        ],
+        "feature": "asphalt_edge",
+        "source": "SYNTHETIC_ANALYTIC_ENG006",
+        "status": "verified",
+        "locked": [
+          true,
+          true,
+          true
+        ],
+        "uncertainty_m": null,
+        "sharp": false
+      },
+      {
         "id": "c-right-7",
         "side": "right",
         "station": 56.548667764616276,
@@ -1533,6 +1575,27 @@
           40.99961532470048,
           18.4876327410141,
           2.865486677646163
+        ],
+        "feature": "asphalt_edge",
+        "source": "SYNTHETIC_ANALYTIC_ENG006",
+        "status": "verified",
+        "locked": [
+          true,
+          true,
+          true
+        ],
+        "uncertainty_m": null,
+        "sharp": false
+      },
+      {
+        "id": "d-right-extra",
+        "side": "right",
+        "station": 39.34513020910303,
+        "branch": "survey-d",
+        "xyz": [
+          41.257442245831115,
+          20.727110425030425,
+          2.9219026041820606
         ],
         "feature": "asphalt_edge",
         "source": "SYNTHETIC_ANALYTIC_ENG006",
