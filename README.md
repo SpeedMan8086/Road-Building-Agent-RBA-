@@ -22,3 +22,11 @@ rba --repository .
 The first eventual operational assignment is the lower Hakone Turnpike road
 layout. Its endpoints, source permissions and execution authorization remain
 pending. No construction, deployment or production Blender writes are enabled.
+
+## Blender engineering laboratory (ENG-002)
+
+The engineering-only lab in `lab/` creates, saves and independently reopens the
+fixed synthetic Road Test 001. It is separate from the read-only RBA dispatcher.
+See [lab setup and limits](docs/engineering/BLENDER_LAB.md) and the
+[ENG-002 completion report](reports/ENG-002_COMPLETION_REPORT.md).
+Package version is now 0.0.2; use that version in the lab installation commands.
