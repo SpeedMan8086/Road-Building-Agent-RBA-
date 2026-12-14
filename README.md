@@ -51,3 +51,12 @@ candidates await review; no production geometry or autonomous writes are enabled
 See [lab procedure and security limits](docs/engineering/PROTECTED_MUTATION_LAB.md),
 [completion report](reports/ENG-004_COMPLETION_REPORT.md) and
 [Windows/local handoff](reports/ENG-004_LOCAL_HANDOFF.md).
+
+## ENG-005 foundational construction laboratory (0.2.0)
+
+The engineering-only construction library provides seeds, dimensional adjustment,
+terminal extrusion, constrained interpolation, banking and adaptive quad strips.
+Bounded synthetic plans reuse the approval/checkpoint/recovery engine and remain
+awaiting review. See [contracts and limitations](docs/engineering/ROAD_CONSTRUCTION_ENGINE.md),
+[qualification report](reports/ENG-005_COMPLETION_REPORT.md) and
+[local handoff](reports/ENG-005_LOCAL_HANDOFF.md). Production remains read-only.

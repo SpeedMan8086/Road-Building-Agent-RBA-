@@ -57,7 +57,7 @@ def stage(root,kind,job=None,source=None,baseline=None,timeout=60):
     return process
 
 
-def inspect(root,source,fixture,mode='source',baseline=None):
+def inspect(root,source,fixture,mode='source',baseline=None,*,request=None):
     job={'input_sha256':digest(source),'fixture_id':fixture,'mode':mode}
     if baseline is not None:job['baseline_revision']=revision(baseline)
     proc=stage(root,'inspect',job,source,baseline)
@@ -113,19 +113,20 @@ def execute(root,request):
     return _execute(root,request)
 
 
-def _execute(root,request,*,engineering_fault=None):
+def _execute(root,request,*,engineering_fault=None,_adapter=None):
     """Fault selection is private qualification-only, never a request or CLI field."""
     if engineering_fault not in (None,'corrupt','interrupted','after_checkpoint','after_candidate','before_review'):
         raise LabError('Unknown engineering fault')
-    root=reject_links(Path(root));verify_code()
-    if type(request) is not MutationRequest:raise LabError('Typed request required')
+    adapter=_adapter or sys.modules[__name__]
+    root=reject_links(Path(root));adapter.verify_code()
+    if type(request) is not getattr(adapter,"REQUEST_TYPE",MutationRequest):raise LabError('Typed request required')
     request.checked()
     with exclusive_lock(root/'authority'):
-        store,record,source,before=inputs(root,request.fixture_id)
+        store,record,source,before=adapter.inputs(root,request.fixture_id)
         ident=store.claim(request)
         tx=root/'transactions'/ident;tx.mkdir(mode=0o700)
         write(tx/'request.json',request.data())
-        write(tx/'code_pins.json',verify_code())
+        write(tx/'code_pins.json',adapter.verify_code())
         try:
             copy(source,tx/'checkpoint.blend',record['sha256'])
             store.transition(ident,'checkpoint_verified',source_sha256=record['sha256'],checkpoint_sha256=digest(tx/'checkpoint.blend'))
@@ -133,10 +134,10 @@ def _execute(root,request,*,engineering_fault=None):
             store.active(ident)
             store.transition(ident,'executing')
             kind=engineering_fault if engineering_fault in ('corrupt','interrupted') else 'mutate'
-            proc=stage(tx/'worker',kind,{'input_sha256':record['sha256'],'request':request.data()},tx/'checkpoint.blend',
+            proc=adapter.stage(tx/'worker',kind,{'input_sha256':record['sha256'],'request':request.data()},tx/'checkpoint.blend',
                        timeout=5 if engineering_fault=='interrupted' else LIMITS['timeout_seconds'])
             check_storage(tx)
-            inputs(root,request.fixture_id)
+            adapter.inputs(root,request.fixture_id)
             if digest(tx/'checkpoint.blend')!=record['sha256']:raise LabError('CRITICAL checkpoint tampered')
             if proc['failure'] or proc['returncode']!=0:raise LabError('Mutation worker failed: '+str(proc['failure']))
             candidate=tx/'worker/candidate.blend'
@@ -144,30 +145,31 @@ def _execute(root,request,*,engineering_fault=None):
             store.transition(ident,'candidate_saved',candidate_sha256=candidate_hash,worker_pid=proc['pid'])
             if engineering_fault=='after_candidate':os._exit(86)
             store.active(ident)
-            result,snapshot=inspect(tx/'verification',candidate,request.fixture_id,'candidate',before)
+            result,snapshot=adapter.inspect(tx/'verification',candidate,request.fixture_id,'candidate',before,**({'request':request} if hasattr(adapter,'REQUEST_TYPE') else {}))
             if digest(candidate)!=candidate_hash:raise LabError('Candidate tampered during verification')
             if result['status']!='passed':raise LabError('Independent validator rejected: '+str(result['errors']))
             store.transition(ident,'independently_validated',validation=result)
             if engineering_fault=='before_review':os._exit(86)
             store.active(ident)
-            inputs(root,request.fixture_id)
+            adapter.inputs(root,request.fixture_id)
             if digest(tx/'checkpoint.blend')!=record['sha256']:raise LabError('Checkpoint changed')
-            check_storage(tx);verify_code()
+            check_storage(tx);adapter.verify_code()
             if digest(candidate)!=candidate_hash:raise LabError('Candidate changed before review state')
             store.transition(ident,'awaiting_review',candidate_sha256=candidate_hash)
         except Exception as exc:
             store.transition(ident,'failed',failure=str(exc))
-            _recover(root,ident)
+            _recover(root,ident,_adapter=adapter)
         return store.read('transaction',ident)
 
 
-def _recover(root,ident):
-    store=Store(root/'authority');t=store.read('transaction',identifier(ident))
+def _recover(root,ident,*,_adapter=None):
+    adapter=_adapter or sys.modules[__name__]
+    store=adapter.Store(root/'authority');t=store.read('transaction',identifier(ident))
     if t['state'] in ('awaiting_review','recovery_verified','blocked'):raise LabError('No automatic promotion/recovery of terminal transaction')
     if t['state']!='failed':store.transition(ident,'failed',failure='Interrupted transaction recovered by new host process')
     tx=root/'transactions'/ident
     try:
-        _,record,source,before=inputs(root,t['request']['fixture_id'])
+        _,record,source,before=adapter.inputs(root,t['request']['fixture_id'])
         checkpoint=tx/'checkpoint.blend'
         if digest(checkpoint)!=record['sha256']:raise LabError('CRITICAL checkpoint mismatch; recovery blocked')
         # Keep interrupted/failed candidate in-place as quarantined evidence, never active.
@@ -176,13 +178,13 @@ def _recover(root,ident):
         # Unique attempts preserve interrupted recovery output rather than overwriting it.
         r=Path(tempfile.mkdtemp(prefix='recovery-',dir=tx))
         copy(checkpoint,r/'recovered.blend',record['sha256'])
-        result,snapshot=inspect(r/'verification',r/'recovered.blend',t['request']['fixture_id'],'recovery',before)
+        result,snapshot=adapter.inspect(r/'verification',r/'recovered.blend',t['request']['fixture_id'],'recovery',before,**({'request':None} if hasattr(adapter,'REQUEST_TYPE') else {}))
         if result['status']!='passed' or snapshot!=before:raise LabError('Recovery semantic verification failed')
-        inputs(root,t['request']['fixture_id'])
+        adapter.inputs(root,t['request']['fixture_id'])
         if digest(checkpoint)!=record['sha256'] or digest(r/'recovered.blend')!=record['sha256']:
             raise LabError('Recovery integrity mismatch')
         if candidate.exists() and digest(candidate)!=candidate_hash:raise LabError('Quarantined candidate changed')
-        check_storage(tx);verify_code()
+        check_storage(tx);adapter.verify_code()
         store.transition(ident,'recovery_verified',recovered_sha256=digest(r/'recovered.blend'),
                          recovered_revision=revision(snapshot),recovery_path=str(r.relative_to(root)),
                          quarantined_candidate_sha256=candidate_hash,recovery_validation=result)
@@ -191,8 +193,9 @@ def _recover(root,ident):
     return store.read('transaction',ident)
 
 
-def recover(root):
-    root=reject_links(Path(root));verify_code()
+def recover(root,*,_adapter=None):
+    adapter=_adapter or sys.modules[__name__]
+    root=reject_links(Path(root));adapter.verify_code()
     with exclusive_lock(root/'authority'):
-        store=Store(root/'authority')
-        return [_recover(root,t['id']) for t in store.unfinished()]
+        store=adapter.Store(root/'authority')
+        return [_recover(root,t['id'],_adapter=adapter) for t in store.unfinished()]

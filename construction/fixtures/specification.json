@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "units": "meters_radians",
+  "coordinate_tolerance": 3e-05,
+  "primitive_tolerance": 1e-05,
+  "sampling": {
+    "chord": 0.02,
+    "heading": 0.08,
+    "width": 0.15,
+    "elevation": 0.25,
+    "bank": 0.02,
+    "spacing": 8.0,
+    "max_faces": 256,
+    "max_depth": 20
+  },
+  "uniform_spacing": 1.0,
+  "shapes": {
+    "s_bend": [
+      {
+        "kind": "s",
+        "length": 60.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 12.0,
+        "width": [
+          6.0,
+          7.0
+        ],
+        "elevation": [
+          0.0,
+          3.0
+        ],
+        "bank": [
+          -0.06,
+          0.06
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      }
+    ],
+    "hairpin": [
+      {
+        "kind": "arc",
+        "length": 0.0,
+        "radius": 25.0,
+        "angle": 3.141592653589793,
+        "offset": 0.0,
+        "width": [
+          6.0,
+          7.0
+        ],
+        "elevation": [
+          0.0,
+          4.0
+        ],
+        "bank": [
+          0.04,
+          -0.04
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      }
+    ],
+    "touge001": [
+      {
+        "kind": "line",
+        "length": 4.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 0.0,
+        "width": [
+          6.0,
+          6.0
+        ],
+        "elevation": [
+          0.0,
+          0.0
+        ],
+        "bank": [
+          0.0,
+          0.0
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "line",
+        "length": 5.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 0.0,
+        "width": [
+          6.0,
+          6.0
+        ],
+        "elevation": [
+          0.0,
+          0.5
+        ],
+        "bank": [
+          0.0,
+          0.0
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "line",
+        "length": 20.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 0.0,
+        "width": [
+          6.0,
+          6.2
+        ],
+        "elevation": [
+          0.5,
+          1.0
+        ],
+        "bank": [
+          0.0,
+          0.03
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "arc",
+        "length": 0.0,
+        "radius": 35.0,
+        "angle": 0.7853981633974483,
+        "offset": 0.0,
+        "width": [
+          6.2,
+          6.5
+        ],
+        "elevation": [
+          1.0,
+          2.0
+        ],
+        "bank": [
+          0.03,
+          0.06
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "s",
+        "length": 60.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 12.0,
+        "width": [
+          6.5,
+          7.0
+        ],
+        "elevation": [
+          2.0,
+          5.0
+        ],
+        "bank": [
+          0.06,
+          -0.04
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "arc",
+        "length": 0.0,
+        "radius": 25.0,
+        "angle": 3.141592653589793,
+        "offset": 0.0,
+        "width": [
+          7.0,
+          6.5
+        ],
+        "elevation": [
+          5.0,
+          9.0
+        ],
+        "bank": [
+          -0.04,
+          0.05
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "kind": "line",
+        "length": 20.0,
+        "radius": 0.0,
+        "angle": 0.0,
+        "offset": 0.0,
+        "width": [
+          6.5,
+          6.0
+        ],
+        "elevation": [
+          9.0,
+          10.0
+        ],
+        "bank": [
+          0.05,
+          0.0
+        ],
+        "anchors": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      }
+    ]
+  },
+  "negative_tight_radius": {
+    "kind": "arc",
+    "length": 0.0,
+    "radius": 2.0,
+    "angle": 3.141592653589793,
+    "offset": 0.0,
+    "width": [
+      6.0,
+      6.0
+    ],
+    "elevation": [
+      0.0,
+      0.0
+    ],
+    "bank": [
+      0.0,
+      0.0
+    ],
+    "anchors": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  }
+}

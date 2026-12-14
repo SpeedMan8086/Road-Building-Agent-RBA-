@@ -58,9 +58,14 @@ def exclusive_lock(root):
 
 
 class Store:
+    request_type = MutationRequest
+    fixture_ids = ("road001", "guard001")
     def __init__(self, root):
         self.root = reject_links(Path(root))
-        self.key = regular_file(self.root/'synthetic.key', 32).read_bytes()
+        key_path=regular_file(self.root/'synthetic.key', 32)
+        if os.name=='posix' and (key_path.stat().st_mode & 0o077 or self.root.stat().st_mode & 0o077):
+            raise LabError('Authority directory/key must be private to host user')
+        self.key = key_path.read_bytes()
         if len(self.key) != 32:
             raise LabError('Invalid synthetic key')
         regular_file(self.root/'journal.sqlite', 16*1024*1024)
@@ -76,6 +81,8 @@ class Store:
             db.executescript('CREATE TABLE records(kind TEXT,id TEXT,payload TEXT,mac TEXT,PRIMARY KEY(kind,id));'
                              'CREATE TABLE events(seq INTEGER PRIMARY KEY,payload TEXT,mac TEXT);')
         (root/'journal.sqlite').chmod(0o600)
+        from mutation.storage import sync_dir
+        sync_dir(root)
         return cls(root)
 
     def sign(self, data):
@@ -135,7 +142,7 @@ class Store:
         self.put(db, 'meta', 'head', {'count': seq, 'mac': mac})
 
     def register(self, fixture_id, record):
-        if fixture_id not in ('road001', 'guard001'): raise LabError('Synthetic fixtures only')
+        if fixture_id not in self.fixture_ids: raise LabError('Synthetic fixtures only')
         with self.transaction() as db:
             if db.execute("SELECT 1 FROM records WHERE kind='fixture' AND id=?", (fixture_id,)).fetchone():
                 raise LabError('Fixture already registered')
@@ -170,7 +177,7 @@ class Store:
         return a
 
     def claim(self, request):
-        if type(request) is not MutationRequest: raise LabError('Typed request required')
+        if type(request) is not self.request_type: raise LabError('Typed request required')
         req = request.data()
         with self.transaction() as db:
             a = self.check(db, req)

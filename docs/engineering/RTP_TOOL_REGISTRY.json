@@ -467,6 +467,228 @@
       "qualification_status": "not qualified for production",
       "integration_strategy": "D",
       "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.seed",
+      "name": "Road seed",
+      "construction_purpose": "Road seed",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:seed",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Road seed",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.dimensions",
+      "name": "Exact edge length and width",
+      "construction_purpose": "Exact edge length and width",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:edge_adjust",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Exact edge length and width",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.terminal_extrusion",
+      "name": "Terminal road extrusion",
+      "construction_purpose": "Terminal road extrusion",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:extrude",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Terminal road extrusion",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.interpolation",
+      "name": "Constrained interpolation",
+      "construction_purpose": "Constrained interpolation",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:shape_axis",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Constrained interpolation",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.banking",
+      "name": "Fixed-width crossfall",
+      "construction_purpose": "Fixed-width crossfall",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:bank_section",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Fixed-width crossfall",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng005.adaptive_strip",
+      "name": "Adaptive quad strip",
+      "construction_purpose": "Adaptive quad strip",
+      "input_requirements": "ConstructionRequest schema 2; approved construction001 fixture",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "construction/geometry.py:strip",
+      "required_geometry_selection": "Exact approved plan scope and protected IDs",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "Explicit bounded SI parameters; see ROAD_CONSTRUCTION_ENGINE.md",
+      "expected_effects": "Adaptive quad strip",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "ENG-004 transaction engine with separate ENG-005 synthetic issuance, exact hash/revision/parameters and one-use budget",
+      "validation_requirements": "Independent reopened oracle, topology and protected semantics; failure recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "construction/fixtures/QUALIFICATION.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Actual Cloud Blender 4.3.2 synthetic qualification; Windows and production outstanding",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
     }
   ]
 }

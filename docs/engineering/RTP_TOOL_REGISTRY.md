@@ -13,10 +13,10 @@ installed third-party modules, licensing and headless behavior are unknown.
 
 | Capability | Strategy | Current evidence |
 | --- | --- | --- |
-| Exact edge length | C | Proposed anchored endpoint calculation; not implemented |
+| Exact edge length | C | ENG-005 engineering-only edge_adjust qualified on synthetic cases |
 | Boundary extrusion distance | A | Built-in macro RNA observed; context/side effects need qualification |
 | Angle/follow-face extrusion | D | Evidence-derived reference frames/profiles required; no guessed defaults |
-| Horizontal/elevation interpolation | C | Proposed locked-axis deterministic implementation; compare founder's approved LoopTools output |
+| Horizontal/elevation interpolation | C | ENG-005 linear/PCHIP locked-axis synthetic qualification; founder comparison pending |
 | Preserve verified controls | D | Proposed invariant service; not an implemented approval system |
 | Relax boundaries | E | LoopTools module/method/corner preservation pending |
 | Rectify reference UV quad | C | Proposed explicit 2D constraints; texture scale must be approved |
@@ -36,3 +36,9 @@ Use built-ins when reproducible; avoid premature dependence on interactive tools
 Equivalent algorithms must be compared against founder outputs before adoption.
 No registry entry changes construction sequence, unresolved wall/UV/physics
 settings, financial limits or the read-only scope of ENG-003.
+
+ENG-005 adds six `rtp.eng005.*` engineering specification records for seed,
+dimensional adjustment, terminal extrusion, interpolation, banking and adaptive
+strips. These have actual Cloud synthetic evidence, described in
+[construction contracts](ROAD_CONSTRUCTION_ENGINE.md). No record is an active
+production tool. Infrastructure extrusion and third-party equivalence remain deferred.
