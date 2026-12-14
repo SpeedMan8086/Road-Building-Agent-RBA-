@@ -993,6 +993,154 @@
       "integration_strategy": "C",
       "exposed_to_agent": false,
       "management_label": "RBA-GEO-014"
+    },
+    {
+      "tool_id": "rtp.eng007.appearance",
+      "name": "Road product appearance",
+      "construction_purpose": "appearance",
+      "input_requirements": "ProductRequest schema 4 and signed products001 revision",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "products/blender/operations.py:dress",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "See ROAD_PRODUCTS.md and products/ORACLE.md",
+      "expected_effects": "Measured synthetic appearance",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent Blender reopening and geometry dependency gate",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "products/ORACLE.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "ENG-007 synthetic only, see profile eligibility",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng007.physics",
+      "name": "Road product physics",
+      "construction_purpose": "physics",
+      "input_requirements": "ProductRequest schema 4 and signed products001 revision",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "products/blender/operations.py:derive",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "See ROAD_PRODUCTS.md and products/ORACLE.md",
+      "expected_effects": "Measured synthetic physics",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent Blender reopening and geometry dependency gate",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "products/ORACLE.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "ENG-007 synthetic only, see profile eligibility",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng007.comparison",
+      "name": "Road product comparison",
+      "construction_purpose": "comparison",
+      "input_requirements": "ProductRequest schema 4 and signed products001 revision",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "products/surface.py:compare",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "See ROAD_PRODUCTS.md and products/ORACLE.md",
+      "expected_effects": "Measured synthetic comparison",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent Blender reopening and geometry dependency gate",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "products/ORACLE.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "ENG-007 synthetic only, see profile eligibility",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng007.currency",
+      "name": "Road product currency",
+      "construction_purpose": "currency",
+      "input_requirements": "ProductRequest schema 4 and signed products001 revision",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "products/plans.py:current",
+      "required_geometry_selection": "Exact fixture scope; original vertices and sentinel protected",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "See ROAD_PRODUCTS.md and products/ORACLE.md",
+      "expected_effects": "Measured synthetic currency",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Independent Blender reopening and geometry dependency gate",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "products/ORACLE.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "ENG-007 synthetic only, see profile eligibility",
+      "integration_strategy": "C",
+      "exposed_to_agent": false
     }
   ]
 }

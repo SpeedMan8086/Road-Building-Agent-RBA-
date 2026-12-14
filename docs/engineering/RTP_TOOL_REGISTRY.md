@@ -49,3 +49,7 @@ and `provisional`. These are bounded engineering implementations and specificati
 not active autonomous tools. See [boundary contracts](BOUNDARY_RECONSTRUCTION.md).
 Survey frames establish pairing explicitly; no arbitrary point-cloud solver,
 LoopTools equivalence or real-world accuracy is qualified.
+
+ENG-007 engineering records under rtp.eng007 cover appearance, physics,
+comparison and currency. See [product contracts](ROAD_PRODUCTS.md).
+All production mutation remains disabled.

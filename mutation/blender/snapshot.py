@@ -32,10 +32,10 @@ def custom(value):
     return result
 
 
-def capture(*, construction=False):
+def capture(*, construction=False, products=False):
     object_cap, vertex_cap, edge_cap, face_cap, attribute_cap = (24, 600, 900, 300, 1200) if construction else (4,64,96,32,128)
     if (len(bpy.data.objects)>object_cap or len(bpy.data.meshes)>object_cap or len(bpy.data.collections)>8
-            or len(bpy.data.materials)>4 or bpy.data.libraries or any(i.source not in ("GENERATED","VIEWER") for i in bpy.data.images) or bpy.data.texts):
+            or len(bpy.data.materials)>(9 if products else 4) or bpy.data.libraries or any(i.source not in ("GENERATED","VIEWER") for i in bpy.data.images) or bpy.data.texts):
         raise LabError('Outside known synthetic scene bounds/resources')
     result = {'scenes': [], 'collections': [], 'objects': [], 'materials': []}
     for s in sorted(bpy.data.scenes,key=lambda x:x.name):
@@ -56,6 +56,7 @@ def capture(*, construction=False):
     for o in sorted(bpy.data.objects,key=lambda x:x.name):
         if o.type != 'MESH' or o.animation_data or o.constraints or o.data.shape_keys:
             raise LabError('Only fixed unanimated synthetic meshes permitted')
+        if products and o.name.startswith(('LAB_VisualRoad_', '1ROAD_PHYSICSROAD_')):continue
         m=o.data
         if len(m.vertices)>vertex_cap or len(m.edges)>edge_cap or len(m.polygons)>face_cap or len(m.uv_layers)>2:
             raise LabError('Synthetic mesh bounds exceeded')
