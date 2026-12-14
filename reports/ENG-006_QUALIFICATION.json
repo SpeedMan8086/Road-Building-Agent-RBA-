@@ -3,8 +3,8 @@
   "status": "Cloud synthetic qualification passed; submitted for management review",
   "implementation_sha": "c45dd4832f0be326bdd83d638107acbf328167f0",
   "oracle_commits": [
-    "1f909af",
-    "2eaa514"
+    "1f909af8074d7380d23324818aedca70d2f2135e",
+    "2eaa514e31a15debab8acd810230309febd7f3b4"
   ],
   "artifact_root": "artifacts/eng006/eng006-ot_dzpso",
   "python": "3.12.14",
@@ -25,7 +25,30 @@
     "skipped": 0
   },
   "ci": {
-    "status": "pending PR run"
+    "status": "success",
+    "run_id": 49281474029,
+    "url": "https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49281474029",
+    "head_sha": "15bbab18b34bbbac801bf853278b4182b1dddedf",
+    "linux": {
+      "python": "3.12.14",
+      "run": 114,
+      "passed": 114,
+      "skipped": 0,
+      "job_id": 151625119834
+    },
+    "windows": {
+      "python": "3.12.10",
+      "run": 114,
+      "passed": 110,
+      "skipped": 4,
+      "job_id": 151625120573,
+      "skip_reasons": [
+        "Linux seccomp/resource",
+        "Linux parent-death",
+        "POSIX private-key mode",
+        "Linux worker artifact mode"
+      ]
+    }
   },
   "windows_blender": "unavailable; no workstation or reviewed Windows profile",
   "governing_documents_preserved": 13,
@@ -3419,5 +3442,6 @@
     "scripts/check_boundary.py",
     "src/rba/__init__.py",
     "tests/test_boundary.py"
-  ]
+  ],
+  "pull_request": "https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/8"
 }

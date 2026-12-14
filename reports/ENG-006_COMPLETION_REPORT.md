@@ -3,8 +3,8 @@
 Target package v0.2.1. Submitted for Project Management review; not CEO acceptance,
 production deployment, founder-tool equivalence or real-world road qualification.
 Tested implementation SHA: `c45dd4832f0be326bdd83d638107acbf328167f0`. Independent mathematical specification and
-observations were committed before implementation at `1f909af`, followed by
-`2eaa514` making the straight-bend/hairpin side counts unequal. Base main:
+observations were committed before implementation at `1f909af8074d7380d23324818aedca70d2f2135e`, followed by
+`2eaa514e31a15debab8acd810230309febd7f3b4` making the straight-bend/hairpin side counts unequal. Base main:
 `c993254` (accepted ENG-005 merge `b338a09`). Branch:
 `codex/eng-006-boundary-fitting`. Subsequent report commits do not change tested code.
 All thirteen governing documents and existing SHA-256 pins are unchanged and were
@@ -176,7 +176,12 @@ ENG-005 primitives, interpolation, S-bend, hairpin, Touge and protected corrupti
 recovery passed. Existing regression commands use the same modified launcher.
 Final ENG-006 actual run passed all seven positives plus corruption/recovery and
 eight preflight denials on the exact implementation commit.
-GitHub Linux/Windows Python CI: pending PR run at this report revision.
+GitHub [run 49281474029](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49281474029) passed on head
+`15bbab18b34bbbac801bf853278b4182b1dddedf`: Linux Python3.12.14, 114 passed;
+Windows Python3.12.10, 110 passed and4 skipped. Skips: Linux seccomp/resource,
+Linux parent-death, POSIX private-key mode and Linux worker artifact mode. Installed
+entry-point doctrine checks passed on both. PR [#8](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/8)
+remains open; final report-only head CI is linked from the PR.
 Windows Blender execution remains unavailable; skipped platform tests are not passes.
 
 ## Environment, provenance and security
