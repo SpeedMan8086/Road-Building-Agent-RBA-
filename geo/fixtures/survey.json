@@ -1,0 +1,569 @@
+{
+  "b": [
+    {
+      "id": "b-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        103.0,
+        200.0
+      ]
+    },
+    {
+      "id": "b-left-1",
+      "side": "left",
+      "station": 2.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        103.09405555695653,
+        197.8037920301748
+      ]
+    },
+    {
+      "id": "b-left-2",
+      "side": "left",
+      "station": 10.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        104.25,
+        190.675
+      ]
+    },
+    {
+      "id": "b-left-3",
+      "side": "left",
+      "station": 12.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        104.72432498429579,
+        188.75507389604255
+      ]
+    },
+    {
+      "id": "b-left-4",
+      "side": "left",
+      "station": 14.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        105.24938419568974,
+        186.8177398854233
+      ]
+    },
+    {
+      "id": "b-left-5",
+      "side": "left",
+      "station": 20.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        107.01715279844663,
+        180.905145839534
+      ]
+    },
+    {
+      "id": "b-left-6",
+      "side": "left",
+      "station": 28.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        109.38468711960824,
+        172.7843971541413
+      ]
+    },
+    {
+      "id": "b-left-7",
+      "side": "left",
+      "station": 30.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        109.89634146341463,
+        170.7079268292683
+      ]
+    },
+    {
+      "id": "b-left-8",
+      "side": "left",
+      "station": 32.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        110.3498823106108,
+        168.61092140363726
+      ]
+    },
+    {
+      "id": "b-left-9",
+      "side": "left",
+      "station": 36.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        111.07457070914327,
+        163.9201281033746
+      ]
+    },
+    {
+      "id": "b-left-10",
+      "side": "left",
+      "station": 40.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        111.3,
+        160.0
+      ]
+    },
+    {
+      "id": "b-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        97.5,
+        200.0
+      ]
+    },
+    {
+      "id": "b-right-1",
+      "side": "right",
+      "station": 3.5999999999999996,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        97.64993869637347,
+        196.15107668099958
+      ]
+    },
+    {
+      "id": "b-right-2",
+      "side": "right",
+      "station": 10.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        98.6890243902439,
+        189.4237804878049
+      ]
+    },
+    {
+      "id": "b-right-3",
+      "side": "right",
+      "station": 12.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        99.15833617851656,
+        187.35244471698618
+      ]
+    },
+    {
+      "id": "b-right-4",
+      "side": "right",
+      "station": 14.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        99.67343551579064,
+        185.29550589581083
+      ]
+    },
+    {
+      "id": "b-right-5",
+      "side": "right",
+      "station": 18.400000000000002,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        100.9047797732307,
+        180.8201499208846
+      ]
+    },
+    {
+      "id": "b-right-6",
+      "side": "right",
+      "station": 28.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        103.50839928632912,
+        171.30357262015494
+      ]
+    },
+    {
+      "id": "b-right-7",
+      "side": "right",
+      "station": 30.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        103.9451219512195,
+        169.3689024390244
+      ]
+    },
+    {
+      "id": "b-right-8",
+      "side": "right",
+      "station": 32.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        104.32001891951504,
+        167.45318763254687
+      ]
+    },
+    {
+      "id": "b-right-9",
+      "side": "right",
+      "station": 34.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        104.67361450508054,
+        165.18102396577405
+      ]
+    },
+    {
+      "id": "b-right-10",
+      "side": "right",
+      "station": 38.8,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        104.99565030128471,
+        161.09582729508088
+      ]
+    },
+    {
+      "id": "b-right-11",
+      "side": "right",
+      "station": 40.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "en": [
+        105.0,
+        160.0
+      ]
+    }
+  ],
+  "c": [
+    {
+      "id": "c-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        102.7,
+        200.0
+      ]
+    },
+    {
+      "id": "c-left-1",
+      "side": "left",
+      "station": 3.9584067435231396,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        103.0821363770043,
+        196.66546241201246
+      ]
+    },
+    {
+      "id": "c-left-2",
+      "side": "left",
+      "station": 10.178760197630929,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        105.11217854513724,
+        191.8211398014406
+      ]
+    },
+    {
+      "id": "c-left-3",
+      "side": "left",
+      "station": 17.530087007031046,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        109.43497348828923,
+        187.39694620920423
+      ]
+    },
+    {
+      "id": "c-left-4",
+      "side": "left",
+      "station": 28.274333882308138,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        118.0,
+        184.8
+      ]
+    },
+    {
+      "id": "c-left-5",
+      "side": "left",
+      "station": 37.88760740229291,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        125.72012211127013,
+        186.94598641845818
+      ]
+    },
+    {
+      "id": "c-left-6",
+      "side": "left",
+      "station": 46.93539424463151,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        131.02646983667768,
+        192.2961672140339
+      ]
+    },
+    {
+      "id": "c-left-7",
+      "side": "left",
+      "station": 56.548667764616276,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        133.1,
+        200.0
+      ]
+    },
+    {
+      "id": "c-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        96.7,
+        200.0
+      ]
+    },
+    {
+      "id": "c-right-1",
+      "side": "right",
+      "station": 6.220353454107791,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        97.91784086744102,
+        192.7699778302845
+      ]
+    },
+    {
+      "id": "c-right-2",
+      "side": "right",
+      "station": 15.268140296446395,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        103.84263558715126,
+        183.9416222213511
+      ]
+    },
+    {
+      "id": "c-right-3",
+      "side": "right",
+      "station": 24.315927138785,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        113.31602832073344,
+        179.0451152876512
+      ]
+    },
+    {
+      "id": "c-right-4",
+      "side": "right",
+      "station": 33.929200658769766,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        124.65622605883637,
+        179.5142426390024
+      ]
+    },
+    {
+      "id": "c-right-5",
+      "side": "right",
+      "station": 42.97698750110837,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        133.74863822681218,
+        185.2110443235166
+      ]
+    },
+    {
+      "id": "c-right-6",
+      "side": "right",
+      "station": 50.89380098815465,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        138.59988414295304,
+        193.30669190183863
+      ]
+    },
+    {
+      "id": "c-right-extra",
+      "side": "right",
+      "station": 53.72123437638546,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        139.4130832241026,
+        196.6085007979278
+      ]
+    },
+    {
+      "id": "c-right-7",
+      "side": "right",
+      "station": 56.548667764616276,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "en": [
+        139.7,
+        200.0
+      ]
+    }
+  ],
+  "e": [
+    {
+      "id": "e-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.0,
+        200.0
+      ]
+    },
+    {
+      "id": "e-left-1",
+      "side": "left",
+      "station": 6.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.04,
+        194.0
+      ]
+    },
+    {
+      "id": "e-left-2",
+      "side": "left",
+      "station": 12.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.08,
+        188.0
+      ]
+    },
+    {
+      "id": "e-left-3",
+      "side": "left",
+      "station": 18.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.12,
+        182.0
+      ]
+    },
+    {
+      "id": "e-left-4",
+      "side": "left",
+      "station": 24.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.16,
+        176.0
+      ]
+    },
+    {
+      "id": "e-left-5",
+      "side": "left",
+      "station": 30.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        103.2,
+        170.0
+      ]
+    },
+    {
+      "id": "e-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        97.6,
+        200.0
+      ]
+    },
+    {
+      "id": "e-right-1",
+      "side": "right",
+      "station": 10.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        97.5,
+        190.0
+      ]
+    },
+    {
+      "id": "e-right-2",
+      "side": "right",
+      "station": 15.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        97.45,
+        185.0
+      ]
+    },
+    {
+      "id": "e-right-3",
+      "side": "right",
+      "station": 20.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        97.4,
+        180.0
+      ]
+    },
+    {
+      "id": "e-right-4",
+      "side": "right",
+      "station": 30.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "en": [
+        97.3,
+        170.0
+      ]
+    }
+  ]
+}
