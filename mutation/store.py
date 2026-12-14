@@ -1,0 +1,216 @@
+"""Trusted synthetic operator store: atomic consumption, signed records and history.
+
+Same-user host/key custody is a stated lab trust assumption, not CEO authentication.
+"""
+from contextlib import contextmanager
+import hashlib
+import hmac
+import json
+import os
+from pathlib import Path
+import secrets
+import sqlite3
+import time
+import uuid
+
+from bridge.contracts import LabError, regular_file, reject_links
+from mutation.contracts import MutationRequest, LIMITS, canonical, identifier, parse_request
+
+TRANSITIONS = {
+    'authorized': {'checkpoint_verified', 'failed'},
+    'checkpoint_verified': {'executing', 'failed'},
+    'executing': {'candidate_saved', 'failed'},
+    'candidate_saved': {'independently_validated', 'failed'},
+    'independently_validated': {'awaiting_review', 'failed'},
+    'awaiting_review': {'failed'},
+    'failed': {'recovery_verified', 'blocked'},
+    'recovery_verified': set(), 'blocked': set(),
+}
+
+
+@contextmanager
+def exclusive_lock(root):
+    """Nonblocking OS advisory lock; abandoned locks release on process death."""
+    p = reject_links(Path(root)/'execution.lock')
+    if p.exists():
+        regular_file(p, 1)
+    with p.open('a+b') as f:
+        if f.tell() == 0:
+            f.write(b'0'); f.flush()
+        f.seek(0)
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise LabError('Concurrent execution/recovery denied') from exc
+        try:
+            yield
+        finally:
+            f.seek(0)
+            if os.name == 'nt':
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(f, fcntl.LOCK_UN)
+
+
+class Store:
+    def __init__(self, root):
+        self.root = reject_links(Path(root))
+        self.key = regular_file(self.root/'synthetic.key', 32).read_bytes()
+        if len(self.key) != 32:
+            raise LabError('Invalid synthetic key')
+        regular_file(self.root/'journal.sqlite', 16*1024*1024)
+
+    @classmethod
+    def create(cls, root):
+        root = reject_links(Path(root))
+        root.mkdir(mode=0o700)
+        with (root/'synthetic.key').open('xb') as f:
+            f.write(secrets.token_bytes(32))
+        (root/'synthetic.key').chmod(0o600)
+        with sqlite3.connect(root/'journal.sqlite') as db:
+            db.executescript('CREATE TABLE records(kind TEXT,id TEXT,payload TEXT,mac TEXT,PRIMARY KEY(kind,id));'
+                             'CREATE TABLE events(seq INTEGER PRIMARY KEY,payload TEXT,mac TEXT);')
+        (root/'journal.sqlite').chmod(0o600)
+        return cls(root)
+
+    def sign(self, data):
+        return hmac.new(self.key, canonical(data), hashlib.sha256).hexdigest()
+
+    def verify(self, db):
+        for kind, ident, payload, mac in db.execute('SELECT * FROM records'):
+            data = json.loads(payload)
+            if not hmac.compare_digest(mac, self.sign([kind, ident, data])):
+                raise LabError('Tampered approval/journal record')
+        previous = '0'*64
+        for expected, (seq, payload, mac) in enumerate(db.execute('SELECT * FROM events ORDER BY seq'), 1):
+            if seq != expected or not hmac.compare_digest(mac, self.sign([seq, previous, json.loads(payload)])):
+                raise LabError('Tampered journal history')
+            previous = mac
+        # Detect event deletion independently through a signed head record.
+        row = db.execute("SELECT payload FROM records WHERE kind='meta' AND id='head'").fetchone()
+        count = expected if 'expected' in locals() else 0
+        if (count and not row) or (row and json.loads(row[0]) != {'count': count, 'mac': previous}):
+            raise LabError('Journal head/history mismatch')
+
+    @contextmanager
+    def transaction(self):
+        for suffix in ('', '-journal', '-wal', '-shm'):
+            p = reject_links(self.root/('journal.sqlite'+suffix))
+            if p.exists(): regular_file(p, 16*1024*1024)
+        db = sqlite3.connect(self.root/'journal.sqlite', timeout=0.1)
+        try:
+            db.execute('PRAGMA synchronous=FULL')
+            db.execute('BEGIN IMMEDIATE')
+            self.verify(db)
+            if db.execute('SELECT COUNT(*) FROM records').fetchone()[0]>256 or db.execute('SELECT COUNT(*) FROM events').fetchone()[0]>2048:
+                raise LabError('Journal capacity reached; archive through trusted engineering review')
+            yield db
+            db.commit()
+        except (sqlite3.Error, ValueError, TypeError) as exc:
+            db.rollback()
+            raise LabError('Invalid/busy persistent journal') from exc
+        finally:
+            db.close()
+
+    def put(self, db, kind, ident, data):
+        db.execute('INSERT OR REPLACE INTO records VALUES(?,?,?,?)',
+                   (kind, ident, canonical(data).decode(), self.sign([kind, ident, data])))
+
+    def get(self, db, kind, ident):
+        row = db.execute('SELECT payload FROM records WHERE kind=? AND id=?', (kind, ident)).fetchone()
+        if not row: raise LabError('Missing trusted '+kind)
+        return json.loads(row[0])
+
+    def event(self, db, data):
+        row = db.execute('SELECT seq,mac FROM events ORDER BY seq DESC LIMIT 1').fetchone()
+        seq, previous = (row[0]+1, row[1]) if row else (1, '0'*64)
+        data = {**data, 'time': time.time()}
+        mac = self.sign([seq, previous, data])
+        db.execute('INSERT INTO events VALUES(?,?,?)', (seq, canonical(data).decode(), mac))
+        self.put(db, 'meta', 'head', {'count': seq, 'mac': mac})
+
+    def register(self, fixture_id, record):
+        if fixture_id not in ('road001', 'guard001'): raise LabError('Synthetic fixtures only')
+        with self.transaction() as db:
+            if db.execute("SELECT 1 FROM records WHERE kind='fixture' AND id=?", (fixture_id,)).fetchone():
+                raise LabError('Fixture already registered')
+            self.put(db, 'fixture', fixture_id, record)
+            self.event(db, {'event': 'fixture_registered', 'fixture': fixture_id})
+
+    def read(self, kind, ident):
+        with self.transaction() as db: return self.get(db, kind, ident)
+
+    def issue(self, fixture_id, operator, ttl=3600):
+        if operator != 'SYNTHETIC_ENGINEER_ENG004' or type(ttl) is not int or not 0 < ttl <= 3600:
+            raise LabError('Explicit trusted synthetic operator and bounded expiry required')
+        with self.transaction() as db:
+            f = self.get(db, 'fixture', fixture_id)
+            req = MutationRequest(uuid.uuid4().hex, fixture_id, f['sha256'], f['revision']).data()
+            record = {'request': req, 'issuer': operator, 'synthetic_only': True, 'nonce': secrets.token_hex(16),
+                      'issued': time.time(), 'expires': time.time()+ttl, 'limits': LIMITS,
+                      'vertices': list(range(8,14)), 'state': 'issued', 'transaction': None}
+            self.put(db, 'approval', req['approval_id'], record)
+            self.event(db, {'event': 'approval_issued', 'approval': req['approval_id']})
+        return req
+
+    def check(self, db, req, transaction=None):
+        req = parse_request(req).data()
+        a = self.get(db, 'approval', req['approval_id'])
+        f = self.get(db, 'fixture', req['fixture_id'])
+        if (a['request'] != req or a['synthetic_only'] is not True or a['issuer'] != 'SYNTHETIC_ENGINEER_ENG004'
+                or a['expires'] <= time.time() or a['limits'] != LIMITS or a['vertices'] != list(range(8,14))
+                or f['sha256'] != req['source_sha256'] or f['revision'] != req['geometry_revision']
+                or a['state'] != ('consumed' if transaction else 'issued') or a['transaction'] != transaction):
+            raise LabError('Approval expired/revoked/replayed or scope/revision mismatch')
+        return a
+
+    def claim(self, request):
+        if type(request) is not MutationRequest: raise LabError('Typed request required')
+        req = request.data()
+        with self.transaction() as db:
+            a = self.check(db, req)
+            for (p,) in db.execute("SELECT payload FROM records WHERE kind='transaction'"):
+                t = json.loads(p)
+                if t['request']['fixture_id'] == req['fixture_id'] and t['state'] not in ('recovery_verified','blocked','awaiting_review'):
+                    raise LabError('Conflicting unfinished transaction; recovery required')
+            ident = uuid.uuid4().hex
+            a.update(state='consumed', transaction=ident)
+            self.put(db, 'approval', req['approval_id'], a)
+            self.put(db, 'transaction', ident, {'id': ident, 'state': 'authorized', 'request': req,
+                                               'approval': a, 'evidence': {}, 'pid': os.getpid()})
+            self.event(db, {'event': 'authorized_consumed', 'transaction': ident, 'approval': req['approval_id']})
+        return ident
+
+    def active(self, ident):
+        with self.transaction() as db:
+            t = self.get(db, 'transaction', identifier(ident))
+            self.check(db, t['request'], ident)
+            return t
+
+    def transition(self, ident, state, **evidence):
+        with self.transaction() as db:
+            t = self.get(db, 'transaction', identifier(ident))
+            if state not in TRANSITIONS.get(t['state'], set()):
+                raise LabError('Invalid journal transition / no self-acceptance')
+            if state not in ('failed','recovery_verified','blocked'):
+                self.check(db, t['request'], ident)
+            t['state'] = state; t['evidence'].update(evidence)
+            self.put(db, 'transaction', ident, t)
+            self.event(db, {'event': state, 'transaction': ident, 'evidence': evidence})
+            return t
+
+    def revoke(self, ident):
+        with self.transaction() as db:
+            a = self.get(db, 'approval', identifier(ident))
+            a['state'] = 'revoked'; self.put(db, 'approval', ident, a)
+            self.event(db, {'event': 'revoked', 'approval': ident})
+
+    def unfinished(self):
+        with self.transaction() as db:
+            return [json.loads(p) for (p,) in db.execute("SELECT payload FROM records WHERE kind='transaction'")
+                    if json.loads(p)['state'] not in ('recovery_verified','blocked','awaiting_review')]
