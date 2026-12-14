@@ -1,0 +1,21 @@
+{
+  "geo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "geo/blender/corrupt.py": "dc918edd7c6dfcd42f596dd818eab430c9a5afaf09ccbe883c0b91f4bc6bc0a1",
+  "geo/blender/inspect.py": "1dda16d4bf3b2563af67271f20801451716f33e2329edcef2935edcf982f08fa",
+  "geo/blender/mutate.py": "02bc3d0f34b93fb3ae6d4724e7bf35797f5752ca280425e1bf4980ee0b5a9e30",
+  "geo/blender/operations.py": "abe49780972bd39f003c55a1999e5755017a7c8aa239912d43efe5da8a8be110",
+  "geo/blender/source.py": "6cd13bc087d13c36e80542f64b456bf61344fa2944b5a12001dd7676b45b0240",
+  "geo/contracts.py": "178f62feef5d39c3f3d97d686f5ca19116842549460420e7c033bb1240317c58",
+  "geo/fixtures/ORACLE.md": "5b05184898791af904b070c8b00a33191d4968d35fc5b2dee9e45160d6894da2",
+  "geo/fixtures/levels.json": "ad20401cbbd1c775dabb1fbceaab9efe0db30cffa02b75a0a7e5966abe0e85cb",
+  "geo/fixtures/raster.json": "6adcbf21ea131f687d02aab00d2ae7eae4b03bb3e89f1a22af4e59cefc87a1d3",
+  "geo/fixtures/survey.json": "f300a018630295627dfefe805564c1f4249c9aa37c06a7dafd273d182e41a36b",
+  "geo/host.py": "fdceff69990395b0fadd63881fbb683e2e05bdcf43f908740e86017d0af44398",
+  "geo/plans.py": "c2519ed65c62cface5a4efaf50a9a51b68bd023cb0b0dc73599f687569da03e8",
+  "geo/qualification.py": "404b17345f12aebbf31f4e5c9630190d5b76c99e8f467747904e699076167db4",
+  "geo/sources.py": "8f63be8c5612858d61fca1f5d57eeaab302f722e065cc5df99c82a730880891d",
+  "geo/spatial.py": "d3bbb6f05aff927cad65152eae6840e1f5b5f6a2a0473e31028d35a85421563f",
+  "geo/store.py": "c1b991dc9c3a593bf4c7b0b5badaca914931cbe1b12f91efd682806fabf8c8b7",
+  "geo/validation.py": "4b1f6827797eb8f306e53d1c071ffa686cee15bdcb9490550db546917d1458f6",
+  "scripts/check_geo.py": "127708d84272a3ab242e8873ea5959ca96351974d7d52b4287fab5787af36c4b"
+}

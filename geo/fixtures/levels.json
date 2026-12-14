@@ -1,0 +1,408 @@
+{
+  "b": [
+    {
+      "id": "b-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.15
+    },
+    {
+      "id": "b-left-1",
+      "side": "left",
+      "station": 2.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.18
+    },
+    {
+      "id": "b-left-2",
+      "side": "left",
+      "station": 10.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.275
+    },
+    {
+      "id": "b-left-3",
+      "side": "left",
+      "station": 12.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.45
+    },
+    {
+      "id": "b-left-4",
+      "side": "left",
+      "station": 14.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.325
+    },
+    {
+      "id": "b-left-5",
+      "side": "left",
+      "station": 20.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.4
+    },
+    {
+      "id": "b-left-6",
+      "side": "left",
+      "station": 28.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.5000000000000001
+    },
+    {
+      "id": "b-left-7",
+      "side": "left",
+      "station": 30.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.40499999999999997
+    },
+    {
+      "id": "b-left-8",
+      "side": "left",
+      "station": 32.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.55
+    },
+    {
+      "id": "b-left-9",
+      "side": "left",
+      "station": 36.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.605
+    },
+    {
+      "id": "b-left-10",
+      "side": "left",
+      "station": 40.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.65
+    },
+    {
+      "id": "b-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": -0.15
+    },
+    {
+      "id": "b-right-1",
+      "side": "right",
+      "station": 3.5999999999999996,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": -0.051000000000000004
+    },
+    {
+      "id": "b-right-2",
+      "side": "right",
+      "station": 10.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.125
+    },
+    {
+      "id": "b-right-3",
+      "side": "right",
+      "station": 12.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.33
+    },
+    {
+      "id": "b-right-4",
+      "side": "right",
+      "station": 14.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.23500000000000001
+    },
+    {
+      "id": "b-right-5",
+      "side": "right",
+      "station": 18.400000000000002,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.3560000000000001
+    },
+    {
+      "id": "b-right-6",
+      "side": "right",
+      "station": 28.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.62
+    },
+    {
+      "id": "b-right-7",
+      "side": "right",
+      "station": 30.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.5549999999999999
+    },
+    {
+      "id": "b-right-8",
+      "side": "right",
+      "station": 32.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.73
+    },
+    {
+      "id": "b-right-9",
+      "side": "right",
+      "station": 34.4,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.7959999999999999
+    },
+    {
+      "id": "b-right-10",
+      "side": "right",
+      "station": 38.8,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.9169999999999999
+    },
+    {
+      "id": "b-right-11",
+      "side": "right",
+      "station": 40.0,
+      "branch": "survey-b",
+      "feature": "asphalt_edge",
+      "height": 0.9500000000000001
+    }
+  ],
+  "c": [
+    {
+      "id": "c-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.15
+    },
+    {
+      "id": "c-left-1",
+      "side": "left",
+      "station": 3.9584067435231396,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.20816813487046282
+    },
+    {
+      "id": "c-left-2",
+      "side": "left",
+      "station": 10.178760197630929,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.2995752039526186
+    },
+    {
+      "id": "c-left-3",
+      "side": "left",
+      "station": 17.530087007031046,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.4076017401406209
+    },
+    {
+      "id": "c-left-4",
+      "side": "left",
+      "station": 28.274333882308138,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.5654866776461628
+    },
+    {
+      "id": "c-left-5",
+      "side": "left",
+      "station": 37.88760740229291,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.7067521480458582
+    },
+    {
+      "id": "c-left-6",
+      "side": "left",
+      "station": 46.93539424463151,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.8397078848926303
+    },
+    {
+      "id": "c-left-7",
+      "side": "left",
+      "station": 56.548667764616276,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.9809733552923255
+    },
+    {
+      "id": "c-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": -0.15
+    },
+    {
+      "id": "c-right-1",
+      "side": "right",
+      "station": 6.220353454107791,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.007407069082155826
+    },
+    {
+      "id": "c-right-2",
+      "side": "right",
+      "station": 15.268140296446395,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.2363628059289279
+    },
+    {
+      "id": "c-right-3",
+      "side": "right",
+      "station": 24.315927138785,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.4653185427757
+    },
+    {
+      "id": "c-right-4",
+      "side": "right",
+      "station": 33.929200658769766,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.7085840131753953
+    },
+    {
+      "id": "c-right-5",
+      "side": "right",
+      "station": 42.97698750110837,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 0.9375397500221674
+    },
+    {
+      "id": "c-right-6",
+      "side": "right",
+      "station": 50.89380098815465,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 1.1378760197630933
+    },
+    {
+      "id": "c-right-extra",
+      "side": "right",
+      "station": 53.72123437638546,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 1.2094246875277093
+    },
+    {
+      "id": "c-right-7",
+      "side": "right",
+      "station": 56.548667764616276,
+      "branch": "survey-c",
+      "feature": "asphalt_edge",
+      "height": 1.2809733552923255
+    }
+  ],
+  "e": [
+    {
+      "id": "e-left-0",
+      "side": "left",
+      "station": 0.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.15
+    },
+    {
+      "id": "e-left-1",
+      "side": "left",
+      "station": 6.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.21
+    },
+    {
+      "id": "e-left-2",
+      "side": "left",
+      "station": 12.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.26999999999999996
+    },
+    {
+      "id": "e-left-3",
+      "side": "left",
+      "station": 18.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.33
+    },
+    {
+      "id": "e-left-4",
+      "side": "left",
+      "station": 24.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.38999999999999996
+    },
+    {
+      "id": "e-left-5",
+      "side": "left",
+      "station": 30.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.44999999999999996
+    },
+    {
+      "id": "e-right-0",
+      "side": "right",
+      "station": 0.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": -0.15
+    },
+    {
+      "id": "e-right-1",
+      "side": "right",
+      "station": 10.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.15000000000000002
+    },
+    {
+      "id": "e-right-3",
+      "side": "right",
+      "station": 20.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.45
+    },
+    {
+      "id": "e-right-4",
+      "side": "right",
+      "station": 30.0,
+      "branch": "survey-e",
+      "feature": "asphalt_edge",
+      "height": 0.75
+    }
+  ]
+}
