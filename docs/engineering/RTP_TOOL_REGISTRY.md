@@ -24,7 +24,7 @@ installed third-party modules, licensing and headless behavior are unknown.
 | UniV boundary straightening | E | Exact module/API/license and context pending |
 | Cube Projection | A | Actual finite-UV/unchanged-geometry synthetic smoke; RTP scale pending |
 | Consolidate terrain vertices | A | remove_doubles RNA available; protected boundary/shape tests required |
-| Physics-versus-visual comparison | D | Proposed read-only correspondence analysis; naming is not collision proof |
+| Registered reference handoff | D | ENG-008 fixed synthetic visual strips only |
 
 All geometry/UV operations require future scoped CEO authorization, exact revision,
 protected selection/anchors, checkpoint and recovery before mutation. Inputs must
@@ -50,6 +50,8 @@ not active autonomous tools. See [boundary contracts](BOUNDARY_RECONSTRUCTION.md
 Survey frames establish pairing explicitly; no arbitrary point-cloud solver,
 LoopTools equivalence or real-world accuracy is qualified.
 
-ENG-007 engineering records under rtp.eng007 cover appearance, physics,
-comparison and currency. See [product contracts](ROAD_PRODUCTS.md).
-All production mutation remains disabled.
+ENG-007 visual appearance remains engineering-only. Physics-related records
+are archived under historical_research by CEO-2026-12-14-PHYSICS-SCOPE.
+The CEO exclusively owns physics. Protect existing, suspected and shared
+data. ENG-008 adds [registered visual evidence](GEO_REFERENCE.md).
+The operational dispatcher remains read-only.
