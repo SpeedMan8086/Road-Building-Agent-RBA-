@@ -32,8 +32,9 @@ def custom(value):
     return result
 
 
-def capture():
-    if (len(bpy.data.objects)>4 or len(bpy.data.meshes)>4 or len(bpy.data.collections)>8
+def capture(*, construction=False):
+    object_cap, vertex_cap, edge_cap, face_cap, attribute_cap = (24, 600, 900, 300, 1200) if construction else (4,64,96,32,128)
+    if (len(bpy.data.objects)>object_cap or len(bpy.data.meshes)>object_cap or len(bpy.data.collections)>8
             or len(bpy.data.materials)>4 or bpy.data.libraries or any(i.source not in ("GENERATED","VIEWER") for i in bpy.data.images) or bpy.data.texts):
         raise LabError('Outside known synthetic scene bounds/resources')
     result = {'scenes': [], 'collections': [], 'objects': [], 'materials': []}
@@ -56,7 +57,7 @@ def capture():
         if o.type != 'MESH' or o.animation_data or o.constraints or o.data.shape_keys:
             raise LabError('Only fixed unanimated synthetic meshes permitted')
         m=o.data
-        if len(m.vertices)>64 or len(m.edges)>96 or len(m.polygons)>32 or len(m.uv_layers)>2:
+        if len(m.vertices)>vertex_cap or len(m.edges)>edge_cap or len(m.polygons)>face_cap or len(m.uv_layers)>2:
             raise LabError('Synthetic mesh bounds exceeded')
         m.calc_loop_triangles()
         item={'name':o.name,'properties':scalars(o), 'custom':custom(o),
@@ -73,7 +74,7 @@ def capture():
         # Every stored attribute except position (separately scoped above).
         for a in m.attributes:
             if a.name == 'position': continue
-            if len(a.data)>128: raise LabError('Attribute bound')
+            if len(a.data)>attribute_cap: raise LabError('Attribute bound')
             item['mesh']['attributes'].append({'name':a.name,'domain':a.domain,'type':a.data_type,
                                               'data':[scalars(x) for x in a.data]})
         item['mesh']['attributes'].sort(key=lambda x:x['name'])

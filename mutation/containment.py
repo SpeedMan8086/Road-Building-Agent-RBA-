@@ -9,8 +9,18 @@ from pathlib import Path
 import sys
 
 
+def parent_death_guard():
+    """Linux kills the immediate worker if its orchestration parent dies."""
+    import signal
+    parent=os.getppid()
+    libc=ctypes.CDLL(None,use_errno=True)
+    if libc.prctl(1,signal.SIGKILL,0,0,0)!=0:raise RuntimeError("Parent-death guard unavailable")
+    if os.getppid()!=parent:raise RuntimeError("Orchestration parent already died")
+
+
 def restrict():
     if sys.platform != 'linux': raise RuntimeError('Mutation containment requires reviewed Linux profile')
+    parent_death_guard()
     import resource
     resource.setrlimit(resource.RLIMIT_FSIZE,(16*1024*1024,16*1024*1024))
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
@@ -35,11 +45,14 @@ def restrict():
 def main():
     # Internal fixed stages only. No caller-chosen executable/script.
     root=Path(__file__).resolve().parents[1]
-    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe'):
+    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe','construction_source','construction_mutate','construction_inspect','construction_corrupt'):
         raise ValueError('Invalid engineering stage')
     stage,workspace=sys.argv[1:]
     restrict()
-    script=root/('lab/blender/probe.py' if stage=='probe' else f'mutation/blender/{stage}.py')
+    if stage.startswith('construction_'):
+        script=root/'construction/blender'/(stage.removeprefix('construction_')+'.py')
+    else:
+        script=root/('lab/blender/probe.py' if stage=='probe' else f'mutation/blender/{stage}.py')
     print('ENG004_CONTAINMENT=seccomp_network_and_group_denial,rlimit_fsize_cpu_as_core',flush=True)
     os.execve('/usr/bin/blender',['/usr/bin/blender','--background','--factory-startup','--disable-autoexec',
               '--threads','1','--python-exit-code','17','--python',str(script),'--',workspace],dict(os.environ))

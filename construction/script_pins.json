@@ -1,0 +1,19 @@
+{
+  "construction/__init__.py": "7c7b2e1dcf21c3d8685a14f04d3bb54ea1bf641242e3de762cab6141aba9bf2f",
+  "construction/blender/corrupt.py": "730b78a0e9292ead1d2daaa00c757a35e312d8092fc46296cc84c9849d760c72",
+  "construction/blender/inspect.py": "e2812de2ab93cfc6def3eeda1141e5a723c9808e8888de157ff6a258e3ab8ff1",
+  "construction/blender/mutate.py": "bc92bc07cd4ff92aad8e34621c3e57e45cf048b2b548525480edecf1ec5da271",
+  "construction/blender/operations.py": "a7106b2a2fdfdf2e17fa532f5f67353f1cc8447857165745f46c4f85a798e4f9",
+  "construction/blender/source.py": "233223cce51cb8d74909d800449241b7f8f8f5d969a46c08323234b5d86bb951",
+  "construction/contracts.py": "c63527c27aff9aba745dcd00c9e1c8be0e7b133e8ad3816741b30baae99f6433",
+  "construction/fixtures/QUALIFICATION.md": "7c80705b5da4dc0b7959bea4ded80be712e1848753e87dedf0cb4be4328ffbe4",
+  "construction/fixtures/oracle.py": "0a78cf7d292e29679c383a6da7e512a03677992d37937ee1e6daff53afcc2722",
+  "construction/fixtures/specification.json": "713e783ad1fc04fb1ef9377e50538ba3b0178ee1e9b45e00b1027c82edd30ddd",
+  "construction/geometry.py": "f3563e2c3ad3d0bf87568bf25f88f36217482205e2b3b7db6cbb1d10e1715bf3",
+  "construction/host.py": "3235d18fba100bd460a7f825c16242ff76b5eb915886bb4b3694bba2acf02e76",
+  "construction/plans.py": "e5342765ddb27b2f08149f0b7ea2e89a1d092525c4df29d2b9938ed99c1c5b0f",
+  "construction/store.py": "71d3ee79c956f4415dfcfad2dbe3463766889ea8acd670f9f9d39b40e091bfd6",
+  "construction/validation.py": "830b6abcd646fb62617d63de30abfacacfd88634c57b1a1d6da72b129e511352",
+  "scripts/check_construction.py": "81bb9876f8341899bb542c7036cfafabb24f73c794bee448b85380272fd94bb8",
+  "scripts/construction_lab.py": "049a16b86ebe852c83d3a0503e7e1901d96ce193ea42d1f4dd4327a11756e766"
+}
