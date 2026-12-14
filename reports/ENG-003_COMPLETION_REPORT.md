@@ -90,7 +90,11 @@ Recommended ENG-004: qualify Windows and approved built-in/add-on candidates; st
 
 ## GitHub review and CI
 
-PR and live Linux/Windows Python results will be recorded after submission. Actual Blender qualification above ran in Cloud separately from CI.
+Review PR: https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/5 (open, not merged).
+
+[GitHub Actions run 49227119598](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49227119598) passed on report-bearing commit `d7df95b822cd1b5f0699c054713c4e5642e3be27`. Live job logs confirm Ubuntu Python 3.12.14: 47 tests, OK (1.492 s); Windows Python 3.12.10: 47 tests, OK (2.321 s). Installed entry-point doctrine checks passed on both. Windows inventory explicitly reports no reviewed binary pinned and no automatic downloads. Actual Blender qualification above ran in Cloud separately from CI. This subsequent CI-record-only documentation update does not change the tested implementation; its final CI status is also recorded in the PR.
+
+Configured remote fetch/push and the existing Codex GitHub connection both worked. The application PR-attachment helper did not return and was cancelled; the GitHub PR itself is successfully open at the link above.
 
 ## Changed files
 
