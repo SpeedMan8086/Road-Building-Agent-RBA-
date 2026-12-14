@@ -45,7 +45,7 @@ def main():
             view.mkdir()
             evidence_views(view,snap,request.parameters)
             for path in view.glob('*.svg'):
-                path.write_text(path.read_text().replace('ENG-006','ENG-008'))
+                path.write_text(path.read_text().replace('ENG-006','ENG-009'))
         results[plan]=t
     try:
         host.execute(root,request)

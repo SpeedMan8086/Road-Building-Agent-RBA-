@@ -19,12 +19,13 @@ def package(case):
     return pkg
 
 
+def plan(name):
+    pkg=package(CASES[name])
+    return dict(pkg.plan(),oracle='ENG-009-r1',rights=pkg.provenance['grants'])
+
+
 def catalogue():
-    result={}
-    for name,case in CASES.items():
-        pkg=package(case)
-        result[name]=dict(pkg.plan(),oracle='ENG-009-r1',rights=pkg.provenance['grants'])
-    return result
+    return {name:plan(name) for name in CASES}
 
 
 def dependencies(rows,p):
