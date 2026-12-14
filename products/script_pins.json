@@ -12,5 +12,5 @@
   "products/store.py": "61b1f0b642989c2990cb0688572646cdd0c32004cdcd63bc0b7ce03ec1208b1a",
   "products/surface.py": "c3f082dc50f970e599afaa317cad11b5d30813fd6c6eeebf94632321b3758618",
   "products/validation.py": "4ee82478b5822d62c30f179c2cad979f02d336da072d9ca67ea00fd75cb5cade",
-  "scripts/check_products.py": "b71c9a3f3915615ac8508ac4b91e1575695ff32a5f14dbd9f2b6f9cbeadd6313"
+  "scripts/check_products.py": "f8a9f3bc83cfc06f5d3a0e1f7e482e1cfd2733082587f70eb8d51330c026ff88"
 }

@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from products import host
 from products.plans import PROFILES,VIS,PHY
 from products.validation import validate,qualify_source
-import copy
+from copy import deepcopy
 from products.contracts import parse_request
 from products.store import Store
 from mutation import host as engine
@@ -41,7 +41,7 @@ def negative_snapshots(root,record):
     req=parse_request(record['request'])
     failures={}
     for case in ('mirror','material','shared','seam','offset','alias','revision','transform','topology'):
-        doc=copy.deepcopy(original)
+        doc=deepcopy(original)
         roads=doc['roads']
         vis,phy=roads[VIS[0]],roads[PHY[0]]
         if case=='mirror':vis['uv']['RoadUV'][0][0]=1
