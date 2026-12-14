@@ -1,0 +1,1319 @@
+{
+  "implementation_sha": "8ed42ab5ca0db8892dff635e172a32447c94a079",
+  "status": "passed",
+  "evidence_root": "artifacts/eng004/eng004-mlnoaxhw",
+  "cases": {
+    "after_candidate": {
+      "transaction_id": "3d09d758a99a4df39f9c19ae76e80424",
+      "state": "recovery_verified",
+      "fixture": "road001",
+      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+      "evidence": {
+        "candidate_sha256": "b625f57b5d662e3d268337994f2f50278491ef3586c09a320adb5d2975417b62",
+        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "failure": "Interrupted transaction recovered by new host process",
+        "quarantined_candidate_sha256": "b625f57b5d662e3d268337994f2f50278491ef3586c09a320adb5d2975417b62",
+        "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "recovery_path": "transactions/3d09d758a99a4df39f9c19ae76e80424/recovery-vb97cnqn",
+        "recovery_validation": {
+          "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.5763342670298637,
+              "after_span_m": 6.399999812245369,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.9999999031424522,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 4.332313889645638,
+              "after_span_m": 6.6000001430511475,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.0000001192092896,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.170067186315705,
+              "after_span_m": 6.5,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 7.0,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5745,
+          "status": "passed"
+        },
+        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "worker_pid": 5723
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3d09d758a99a4df39f9c19ae76e80424/recovery-vb97cnqn/verification"
+          ],
+          "pid": 5745,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.7454957549998653,
+          "captured_bytes": 277,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "mutate",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3d09d758a99a4df39f9c19ae76e80424/worker"
+          ],
+          "pid": 5723,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.6684090259986988,
+          "captured_bytes": 253,
+          "cleanup": "not needed"
+        }
+      ],
+      "host_exit": 86,
+      "fault_type": "host timing injection; actual Blender where stage reached"
+    },
+    "after_checkpoint": {
+      "transaction_id": "42c0a1fbae7b46aeae4b29e5fc5eff5e",
+      "state": "recovery_verified",
+      "fixture": "road001",
+      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+      "evidence": {
+        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "failure": "Interrupted transaction recovered by new host process",
+        "quarantined_candidate_sha256": null,
+        "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "recovery_path": "transactions/42c0a1fbae7b46aeae4b29e5fc5eff5e/recovery-vir5ksg_",
+        "recovery_validation": {
+          "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.5763342670298637,
+              "after_span_m": 6.399999812245369,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.9999999031424522,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 4.332313889645638,
+              "after_span_m": 6.6000001430511475,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.0000001192092896,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.170067186315705,
+              "after_span_m": 6.5,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 7.0,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5679,
+          "status": "passed"
+        },
+        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e"
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/42c0a1fbae7b46aeae4b29e5fc5eff5e/recovery-vir5ksg_/verification"
+          ],
+          "pid": 5679,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.8816915820025315,
+          "captured_bytes": 277,
+          "cleanup": "not needed"
+        }
+      ],
+      "host_exit": 86,
+      "fault_type": "host timing injection; actual Blender where stage reached"
+    },
+    "before_review": {
+      "transaction_id": "57900da47bde45b2a5599e40a288cec6",
+      "state": "recovery_verified",
+      "fixture": "road001",
+      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+      "evidence": {
+        "candidate_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
+        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "failure": "Interrupted transaction recovered by new host process",
+        "quarantined_candidate_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
+        "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "recovery_path": "transactions/57900da47bde45b2a5599e40a288cec6/recovery-d6v9tyen",
+        "recovery_validation": {
+          "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.5763342670298637,
+              "after_span_m": 6.399999812245369,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.9999999031424522,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 4.332313889645638,
+              "after_span_m": 6.6000001430511475,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.0000001192092896,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.170067186315705,
+              "after_span_m": 6.5,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 7.0,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5788,
+          "status": "passed"
+        },
+        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "validation": {
+          "after_revision": "ae7288a5f476ea417b12476aec85afc71fd59d61f3a3b4dec83c1a7d06a8e51d",
+          "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.4165879946737654,
+              "after_span_m": 6.699999988079071,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.999999910593033,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 3.9724957834032475,
+              "after_span_m": 7.200000286102295,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.000000238418579,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.03047809495497,
+              "after_span_m": 6.799999713897705,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 6.999999761581421,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5773,
+          "status": "passed"
+        },
+        "worker_pid": 5759
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/recovery-d6v9tyen/verification"
+          ],
+          "pid": 5788,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.557778488000622,
+          "captured_bytes": 277,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/verification"
+          ],
+          "pid": 5773,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.4930895469988172,
+          "captured_bytes": 302,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "mutate",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/worker"
+          ],
+          "pid": 5759,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.5509099859991693,
+          "captured_bytes": 253,
+          "cleanup": "not needed"
+        }
+      ],
+      "host_exit": 86,
+      "fault_type": "host timing injection; actual Blender where stage reached"
+    },
+    "corrupt": {
+      "transaction_id": "656229b7746b41fb9f32fd32aa83fcaf",
+      "state": "recovery_verified",
+      "fixture": "guard001",
+      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+      "evidence": {
+        "candidate_sha256": "28c3732c6cd8127b565bd22ddc1b213f837fdd3d7a6004c9a9efe51ad98b25c4",
+        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "failure": "Independent validator rejected: ['protected_stored_semantics']",
+        "quarantined_candidate_sha256": "28c3732c6cd8127b565bd22ddc1b213f837fdd3d7a6004c9a9efe51ad98b25c4",
+        "recovered_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+        "recovered_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "recovery_path": "transactions/656229b7746b41fb9f32fd32aa83fcaf/recovery-a8y777hy",
+        "recovery_validation": {
+          "after_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+          "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.5763342670298637,
+              "after_span_m": 6.399999812245369,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.9999999031424522,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 4.332313889645638,
+              "after_span_m": 6.6000001430511475,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.0000001192092896,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.170067186315705,
+              "after_span_m": 6.5,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 7.0,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5636,
+          "status": "passed"
+        },
+        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "worker_pid": 5608
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/recovery-a8y777hy/verification"
+          ],
+          "pid": 5636,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 3.033272444998147,
+          "captured_bytes": 320,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/verification"
+          ],
+          "pid": 5622,
+          "returncode": 17,
+          "failure": null,
+          "elapsed_seconds": 2.836305545999494,
+          "captured_bytes": 813,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "corrupt",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/worker"
+          ],
+          "pid": 5608,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 2.533388306001143,
+          "captured_bytes": 296,
+          "cleanup": "not needed"
+        }
+      ]
+    },
+    "guard001": {
+      "transaction_id": "7836ed2a4b774264907fc3763134bc39",
+      "state": "awaiting_review",
+      "fixture": "guard001",
+      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+      "evidence": {
+        "candidate_sha256": "3b1a7312b2810e402e87d83aa92ef0ce14e275fb3a2d83e92e86becb3000424e",
+        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "validation": {
+          "after_revision": "dbf526d7a0ddfde3a93f032abbd215efdb170973eced92ce4dae8c8a4d606ae0",
+          "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "3b1a7312b2810e402e87d83aa92ef0ce14e275fb3a2d83e92e86becb3000424e",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.4165879946737654,
+              "after_span_m": 6.699999988079071,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.999999910593033,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 3.9724957834032475,
+              "after_span_m": 7.200000286102295,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.000000238418579,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.03047809495497,
+              "after_span_m": 6.799999713897705,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 6.999999761581421,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5594,
+          "status": "passed"
+        },
+        "worker_pid": 5580
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/7836ed2a4b774264907fc3763134bc39/verification"
+          ],
+          "pid": 5594,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 2.323625885997899,
+          "captured_bytes": 302,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "mutate",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/7836ed2a4b774264907fc3763134bc39/worker"
+          ],
+          "pid": 5580,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 2.403112828000303,
+          "captured_bytes": 296,
+          "cleanup": "not needed"
+        }
+      ]
+    },
+    "interrupted": {
+      "transaction_id": "0aa19af4e1a24264950e3daa148c88c6",
+      "state": "recovery_verified",
+      "fixture": "guard001",
+      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+      "evidence": {
+        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "failure": "Mutation worker failed: timeout",
+        "quarantined_candidate_sha256": "94a1c7f392278f091fde926caf1cb23c96b3b87602ecec2cd7239553118fc587",
+        "recovered_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+        "recovered_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "recovery_path": "transactions/0aa19af4e1a24264950e3daa148c88c6/recovery-lhfga2nr",
+        "recovery_validation": {
+          "after_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+          "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.5763342670298637,
+              "after_span_m": 6.399999812245369,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.9999999031424522,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 4.332313889645638,
+              "after_span_m": 6.6000001430511475,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.0000001192092896,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.170067186315705,
+              "after_span_m": 6.5,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 7.0,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5664,
+          "status": "passed"
+        },
+        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa"
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/0aa19af4e1a24264950e3daa148c88c6/recovery-lhfga2nr/verification"
+          ],
+          "pid": 5664,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 2.6498201390022587,
+          "captured_bytes": 320,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "interrupted",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/0aa19af4e1a24264950e3daa148c88c6/worker"
+          ],
+          "pid": 5650,
+          "returncode": -9,
+          "failure": "timeout",
+          "elapsed_seconds": 5.021390884001448,
+          "captured_bytes": 151,
+          "cleanup": "SIGKILL process group"
+        }
+      ]
+    },
+    "road001": {
+      "transaction_id": "3805dfe0ab8540928695043f595e7294",
+      "state": "awaiting_review",
+      "fixture": "road001",
+      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+      "evidence": {
+        "candidate_sha256": "233caae92dc8e8e0cf471b72931ab40f1a063552afbe948a5462de354c0daa92",
+        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "validation": {
+          "after_revision": "ae7288a5f476ea417b12476aec85afc71fd59d61f3a3b4dec83c1a7d06a8e51d",
+          "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
+          "counts": {
+            "boundary_edges": 22,
+            "components": 1,
+            "edges": 31,
+            "faces": 10,
+            "interior_edges": 9,
+            "loose_edges": 0,
+            "loose_vertices": 0,
+            "nonmanifold_edges": 0,
+            "vertices": 22
+          },
+          "errors": [],
+          "input_sha256": "233caae92dc8e8e0cf471b72931ab40f1a063552afbe948a5462de354c0daa92",
+          "measurements": [
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.0,
+              "station": 0
+            },
+            {
+              "after_crossfall_degrees": 0.3951369470842978,
+              "after_span_m": 5.800000190734863,
+              "before_crossfall_degrees": 0.3951369470842978,
+              "before_span_m": 5.800000190734863,
+              "center_y": 0.0,
+              "delta_z": 0.03999999165534973,
+              "station": 1
+            },
+            {
+              "after_crossfall_degrees": 1.1457628836914915,
+              "after_span_m": 6.0,
+              "before_crossfall_degrees": 1.1457628836914915,
+              "before_span_m": 6.0,
+              "center_y": 0.5,
+              "delta_z": 0.12000000476837158,
+              "station": 2
+            },
+            {
+              "after_crossfall_degrees": 2.216794454288077,
+              "after_span_m": 6.199999928474426,
+              "before_crossfall_degrees": 2.216794454288077,
+              "before_span_m": 6.199999928474426,
+              "center_y": 1.4999999403953552,
+              "delta_z": 0.24000000953674316,
+              "station": 3
+            },
+            {
+              "after_crossfall_degrees": 3.4165879946737654,
+              "after_span_m": 6.699999988079071,
+              "before_crossfall_degrees": 3.5763342670298637,
+              "before_span_m": 6.399999812245369,
+              "center_y": 2.999999910593033,
+              "delta_z": 0.3999999761581421,
+              "station": 4
+            },
+            {
+              "after_crossfall_degrees": 3.9724957834032475,
+              "after_span_m": 7.200000286102295,
+              "before_crossfall_degrees": 4.332313889645638,
+              "before_span_m": 6.6000001430511475,
+              "center_y": 5.000000238418579,
+              "delta_z": 0.5,
+              "station": 5
+            },
+            {
+              "after_crossfall_degrees": 3.03047809495497,
+              "after_span_m": 6.799999713897705,
+              "before_crossfall_degrees": 3.170067186315705,
+              "before_span_m": 6.5,
+              "center_y": 6.999999761581421,
+              "delta_z": 0.3600001335144043,
+              "station": 6
+            },
+            {
+              "after_crossfall_degrees": 1.8183034801973266,
+              "after_span_m": 6.299999713897705,
+              "before_crossfall_degrees": 1.8183034801973266,
+              "before_span_m": 6.299999713897705,
+              "center_y": 8.499999761581421,
+              "delta_z": 0.20000004768371582,
+              "station": 7
+            },
+            {
+              "after_crossfall_degrees": 0.9391899914910482,
+              "after_span_m": 6.100000381469727,
+              "before_crossfall_degrees": 0.9391899914910482,
+              "before_span_m": 6.100000381469727,
+              "center_y": 9.5,
+              "delta_z": 0.09999990463256836,
+              "station": 8
+            },
+            {
+              "after_crossfall_degrees": 0.3884396661602787,
+              "after_span_m": 5.899999618530273,
+              "before_crossfall_degrees": 0.3884396661602787,
+              "before_span_m": 5.899999618530273,
+              "center_y": 10.0,
+              "delta_z": 0.039999961853027344,
+              "station": 9
+            },
+            {
+              "after_crossfall_degrees": 0.0,
+              "after_span_m": 5.799999713897705,
+              "before_crossfall_degrees": 0.0,
+              "before_span_m": 5.799999713897705,
+              "center_y": 9.999999761581421,
+              "delta_z": 0.0,
+              "station": 10
+            }
+          ],
+          "pid": 5566,
+          "status": "passed"
+        },
+        "worker_pid": 5536
+      },
+      "processes": [
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "inspect",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3805dfe0ab8540928695043f595e7294/verification"
+          ],
+          "pid": 5566,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.6898392799994326,
+          "captured_bytes": 302,
+          "cleanup": "not needed"
+        },
+        {
+          "command": [
+            "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
+            "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
+            "mutate",
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3805dfe0ab8540928695043f595e7294/worker"
+          ],
+          "pid": 5536,
+          "returncode": 0,
+          "failure": null,
+          "elapsed_seconds": 1.7354036399992765,
+          "captured_bytes": 253,
+          "cleanup": "not needed"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "guard001.blend": {
+      "sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "bytes": 221332
+    },
+    "road001.blend": {
+      "sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "bytes": 451960
+    }
+  }
+}
