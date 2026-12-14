@@ -4,7 +4,8 @@ Submitted for Project Management review, not CEO acceptance or production deploy
 Tested implementation: `1a0722415f81f3813a72f48abdbedd9d568ea026` (v0.2.0). Independent acceptance specification
 committed first: `dfe2b66ad964f258cffd97e2cf9f4059cfc060b3`. Base main: `238f980`.
 Subsequent report-only commits do not change tested implementation. Dedicated branch:
-`codex/eng-005-road-construction-engine`. No merge performed.
+`codex/eng-005-road-construction-engine`. No merge performed. All thirteen pinned documents were additionally compared
+byte-for-byte with current main and matched their existing SHA-256 pins.
 
 ## Implementation and actual qualification
 
@@ -123,8 +124,12 @@ recovery for its constructed candidate. Sudden power loss is not qualified.
 
 Final ENG-005 run on the implementation commit passed primitives, interpolation,
 S-bend, hairpin, Touge and protected corruption/recovery. No skipped Blender tests
-are represented as passing. GitHub Linux/Windows Python CI: pending PR run at this
-report revision; final results will be appended before handoff.
+are represented as passing. GitHub [run 49268957473](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49268957473) passed on PR head
+`e0e9e0dc687318b17c9a073dd0fb647dec6e06ac`: Linux Python 3.12.14, 91 passed;
+Windows Python 3.12.10, 88 passed and 3 skipped (Linux seccomp, Linux parent-death,
+POSIX private-mode tests). Both installed entry-point doctrine checks passed.
+PR [#7](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/7) remains open.
+This CI evidence update changes reports only; its final head CI is linked from the PR.
 
 ## Environment and provenance
 

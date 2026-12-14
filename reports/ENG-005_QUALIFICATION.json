@@ -22,7 +22,29 @@
     "skipped": 0
   },
   "ci": {
-    "status": "pending PR execution"
+    "status": "success",
+    "run_id": 49268957473,
+    "url": "https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49268957473",
+    "head_sha": "e0e9e0dc687318b17c9a073dd0fb647dec6e06ac",
+    "linux": {
+      "python": "3.12.14",
+      "run": 91,
+      "passed": 91,
+      "skipped": 0,
+      "job_id": 151581930548
+    },
+    "windows": {
+      "python": "3.12.10",
+      "run": 91,
+      "passed": 88,
+      "skipped": 3,
+      "job_id": 151581930176,
+      "skip_reasons": [
+        "Linux seccomp",
+        "Linux parent-death",
+        "POSIX private-mode"
+      ]
+    }
   },
   "windows_blender": "not qualified; workstation inaccessible",
   "cases": {
@@ -892,5 +914,7 @@
     "scripts/construction_lab.py",
     "src/rba/__init__.py",
     "tests/test_construction.py"
-  ]
+  ],
+  "pull_request": "https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/7",
+  "governing_documents_preserved": 13
 }
