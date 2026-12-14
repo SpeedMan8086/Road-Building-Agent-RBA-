@@ -44,6 +44,8 @@ def stage(root,kind,job=None,source=None,baseline=None,timeout=60):
     if source is not None:copy(source,root/'input.blend',job['input_sha256'])
     if baseline is not None:write(root/'baseline.json',baseline)
     env=controlled_environment(root)
+    if kind.startswith('products_'):
+        env.update(MALLOC_ARENA_MAX='2',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
     env['PYTHONDONTWRITEBYTECODE']='1'
     cmd=[sys.executable,str(ROOT/'mutation/containment.py'),kind,str(root)]
     process=bounded_process(cmd,cwd=root,env=env,timeout=timeout,output_limit=LIMITS['output_bytes'],

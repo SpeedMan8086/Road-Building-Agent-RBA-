@@ -1,0 +1,7 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from mutation.blender.common import job,open_input,save
+from products.contracts import parse_request
+from products.blender.operations import apply
+root,data=job();request=parse_request(data['request']);open_input(root,data);apply(request);save(root)
