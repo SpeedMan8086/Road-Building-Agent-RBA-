@@ -17,7 +17,7 @@
   "mutation/fixtures/span_expected.json": "7736563999442f6dc862fd2b1ed2fad6f65af2e5b61fef71acf7d08513ba8ee3",
   "mutation/host.py": "8d000ba1ae3d002b4802596c7fdb9e6a8813eeb7d4449e00b1bd5cc678a5e26d",
   "mutation/storage.py": "abece1574c91b2d97923b630e7fd2321c9541e09a3215e03266c1e7d3d143846",
-  "mutation/store.py": "1cef94b18b4b0edc1173b0b314147a8f1c0139f59fe969539043ee00afc62b9f",
+  "mutation/store.py": "74adc26995d64cf54351b860ef354f5a82337682c82878bfc2374e403d078e59",
   "mutation/validation.py": "ed5665b205c2dceaabbc2f384c74f827b24f50edbe1b43b4961f70828fb79b46",
   "scripts/check_mutation.py": "72b5cc67dd70d1cc9e552a773f05f917deebe4fc8ff59a713edbc14fbfc27148",
   "scripts/mutation_lab.py": "876aada1a61fa5325c7c674d8439582788b3899f0e7ef59faca1d930f4224f71"

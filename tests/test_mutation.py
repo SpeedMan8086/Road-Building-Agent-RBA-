@@ -1,5 +1,6 @@
 """Host/unit tests. Actual Blender qualification is scripts/check_mutation.py."""
 import copy
+from contextlib import closing
 from dataclasses import replace
 import json
 import os
@@ -81,7 +82,7 @@ class AuthorizationTests(unittest.TestCase):
 
     def test_signed_record_and_key_tampering(self):
         r=self.request()
-        with sqlite3.connect(self.root/'authority/journal.sqlite') as db:
+        with closing(sqlite3.connect(self.root/'authority/journal.sqlite')) as db, db:
             db.execute("UPDATE records SET payload='{}' WHERE kind='approval'")
         with self.assertRaises(LabError):self.store.claim(r)
         p=self.root/'authority/synthetic.key';p.write_bytes(b'x'*32)
@@ -89,7 +90,7 @@ class AuthorizationTests(unittest.TestCase):
 
     def test_journal_history_tamper(self):
         self.request()
-        with sqlite3.connect(self.root/'authority/journal.sqlite') as db:db.execute('DELETE FROM events WHERE seq=2')
+        with closing(sqlite3.connect(self.root/'authority/journal.sqlite')) as db, db:db.execute('DELETE FROM events WHERE seq=2')
         with self.assertRaises(LabError):self.store.read('fixture','road001')
 
     def test_concurrent_claim_and_lock(self):

@@ -2,7 +2,7 @@
 
 Same-user host/key custody is a stated lab trust assumption, not CEO authentication.
 """
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 import hashlib
 import hmac
 import json
@@ -72,7 +72,7 @@ class Store:
         with (root/'synthetic.key').open('xb') as f:
             f.write(secrets.token_bytes(32))
         (root/'synthetic.key').chmod(0o600)
-        with sqlite3.connect(root/'journal.sqlite') as db:
+        with closing(sqlite3.connect(root/'journal.sqlite')) as db, db:
             db.executescript('CREATE TABLE records(kind TEXT,id TEXT,payload TEXT,mac TEXT,PRIMARY KEY(kind,id));'
                              'CREATE TABLE events(seq INTEGER PRIMARY KEY,payload TEXT,mac TEXT);')
         (root/'journal.sqlite').chmod(0o600)
