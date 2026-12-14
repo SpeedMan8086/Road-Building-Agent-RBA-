@@ -46,12 +46,14 @@ def restrict():
 def main():
     # Internal fixed stages only. No caller-chosen executable/script.
     root=Path(__file__).resolve().parents[1]
-    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe','construction_source','construction_mutate','construction_inspect','construction_corrupt','boundary_source','boundary_mutate','boundary_inspect','boundary_corrupt','products_source','products_mutate','products_inspect','products_corrupt'):
+    if len(sys.argv)!=3 or sys.argv[1] not in ('mutate','inspect','create_guard','corrupt','interrupted','probe','construction_source','construction_mutate','construction_inspect','construction_corrupt','boundary_source','boundary_mutate','boundary_inspect','boundary_corrupt','products_source','products_mutate','products_inspect','products_corrupt','geo_source','geo_mutate','geo_inspect','geo_corrupt'):
         raise ValueError('Invalid engineering stage')
     stage,workspace=sys.argv[1:]
     restrict()
     if stage.startswith('products_'):
         script=root/'products/blender'/(stage.removeprefix('products_')+'.py')
+    elif stage.startswith('geo_'):
+        script=root/'geo/blender'/(stage.removeprefix('geo_')+'.py')
     elif stage.startswith('boundary_'):
         script=root/'boundary/blender'/(stage.removeprefix('boundary_')+'.py')
     elif stage.startswith('construction_'):
