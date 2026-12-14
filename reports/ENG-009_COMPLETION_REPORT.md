@@ -108,6 +108,15 @@ for suite in mutation construction boundary products geo references; do
 done
 ```
 
+## GitHub verification
+
+[Workflow 49322482143](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49322482143)
+at aeef409ef8ff4b7a21206e7ec46e955e1065f4ce passed before this report
+update. Linux Python 3.12.14 passed 165 with zero skips. Windows Python
+3.12.10 passed 161 with four skips covering Linux worker artifact modes,
+parent death, POSIX key permissions and Linux seccomp/resource controls.
+No failures. These checks do not qualify Windows Blender.
+
 ## Separate release and remaining work
 
 [Draft governance PR #11](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/11)

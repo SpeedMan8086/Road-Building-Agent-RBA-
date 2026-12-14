@@ -3507,5 +3507,23 @@
     "provisional_cross_sections.svg": "17916a9822fa33a9c584d0b29ecf753132f08d143d2e20238ab9a03b4e34d772",
     "provisional_elevation_profiles.svg": "92b727f5459a644b6d84eef699a9b97ddbc88a34638d1d489fb0ccc1c226193f",
     "provisional_map.svg": "0d113598cc6e8c5b59a72229a9580bd3f34cc7f5b534146f8677e3be992e4dca"
+  },
+  "ci": {
+    "commit": "aeef409ef8ff4b7a21206e7ec46e955e1065f4ce",
+    "run": 49322482143,
+    "result": "success",
+    "linux": {
+      "job": 151769305865,
+      "passed": 165,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windows": {
+      "job": 151769306461,
+      "passed": 161,
+      "failed": 0,
+      "skipped": 4,
+      "blender": "not run"
+    }
   }
 }
