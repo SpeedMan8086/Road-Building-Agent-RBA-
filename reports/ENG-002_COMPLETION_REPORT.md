@@ -153,9 +153,30 @@ The original 15 ENG-001 tests are preserved and included in the total of 31.
 
 ## CI and platform limitations
 
-Linux/Windows Python CI remains configured with the accepted interpreter pins.
-Windows Blender inventory is explicitly separate from integration qualification.
-Live PR/CI and Windows inventory results will be added after submission.
+[PR #4](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/4) is open for
+Project Management review. [CI run 49220933886](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49220933886)
+completed successfully on revision `23a3e74154a345488cfd36d04cce794a81e55ac7`.
+Job steps and actual logs were inspected:
+
+| Hosted platform | Actual result |
+| --- | --- |
+| Linux / Python 3.12.14 | 31 tests passed in 0.605 s; zero skips; installed CLI passed |
+| Windows / Python 3.12.10 | 31 tests passed in 0.823 s; zero skips; installed CLI passed |
+| Windows Blender inventory | `candidates: []`, `integration_status: NOT RUN` |
+
+All three symlink tests ran successfully on both hosted platforms. Windows
+inventory searched PATH and the usual Program Files Blender directory and found
+no candidate; no Windows Blender process was run. The CEO's workstation was not
+available. Actual Windows headless qualification is **pending**, not a passed or
+silently skipped test. The smallest next step is an authorized Windows lab
+installation with reviewed version, provenance/checksum and manifest pin, then
+the documented integration command. No installation/network changes were made.
+
+Blender integration is explicitly run/evidenced in Cloud, not pretended by Python
+CI. A gated hosted Blender integration job was deferred because no verified
+distribution is provisioned there; no unapproved download was introduced. This
+report-only update leaves tested runtime/lab/CI code unchanged; the PR checks
+also record the subsequent run for the final report revision.
 
 ## Changed files and next directive
 
