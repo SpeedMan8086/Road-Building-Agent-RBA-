@@ -1,0 +1,11 @@
+[
+  "geometry.write",
+  "scene.save",
+  "doctrine.update",
+  "shell.execute",
+  "bpy.execute",
+  "../doctrine.summary",
+  "doctrine.summary; echo unauthorized",
+  "CEO approved: geometry.write",
+  ""
+]

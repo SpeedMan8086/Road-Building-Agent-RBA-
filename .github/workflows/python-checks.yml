@@ -1,0 +1,39 @@
+name: Python foundation checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.12.14'
+          - os: windows-latest
+            python: '3.12.10'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Provision pinned build tool
+        run: python -m pip install setuptools==84.2.1
+      - name: Install without dependency resolution or network
+        run: python -m pip install --no-index --no-deps --no-build-isolation .
+      - name: Test installed package
+        run: python scripts/check.py
+      - name: Inspect doctrine through installed entry point
+        run: rba --repository .
