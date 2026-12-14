@@ -1,22 +1,22 @@
 {
-  "implementation_sha": "8ed42ab5ca0db8892dff635e172a32447c94a079",
+  "implementation_sha": "e0e09a12c8f324933b0bde1b41c3987f7c95a6d4",
   "status": "passed",
-  "evidence_root": "artifacts/eng004/eng004-mlnoaxhw",
+  "evidence_root": "artifacts/eng004/eng004-3wfbfw74",
   "cases": {
     "after_candidate": {
-      "transaction_id": "3d09d758a99a4df39f9c19ae76e80424",
+      "transaction_id": "c5a3aa840d804baf87018c4664d8960e",
       "state": "recovery_verified",
       "fixture": "road001",
-      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
       "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
       "evidence": {
-        "candidate_sha256": "b625f57b5d662e3d268337994f2f50278491ef3586c09a320adb5d2975417b62",
-        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "candidate_sha256": "29742b242b4bf7b7643c85a13c5606c7a5f76bc436db2b23463086eca003e535",
+        "checkpoint_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
         "failure": "Interrupted transaction recovered by new host process",
-        "quarantined_candidate_sha256": "b625f57b5d662e3d268337994f2f50278491ef3586c09a320adb5d2975417b62",
+        "quarantined_candidate_sha256": "29742b242b4bf7b7643c85a13c5606c7a5f76bc436db2b23463086eca003e535",
         "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
-        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
-        "recovery_path": "transactions/3d09d758a99a4df39f9c19ae76e80424/recovery-vb97cnqn",
+        "recovered_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
+        "recovery_path": "transactions/c5a3aa840d804baf87018c4664d8960e/recovery-vylorw99",
         "recovery_validation": {
           "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
           "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
@@ -32,7 +32,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "input_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -134,11 +134,11 @@
               "station": 10
             }
           ],
-          "pid": 5745,
+          "pid": 6197,
           "status": "passed"
         },
-        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
-        "worker_pid": 5723
+        "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
+        "worker_pid": 6182
       },
       "processes": [
         {
@@ -146,12 +146,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3d09d758a99a4df39f9c19ae76e80424/recovery-vb97cnqn/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/c5a3aa840d804baf87018c4664d8960e/recovery-vylorw99/verification"
           ],
-          "pid": 5745,
+          "pid": 6197,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.7454957549998653,
+          "elapsed_seconds": 1.6863268540000718,
           "captured_bytes": 277,
           "cleanup": "not needed"
         },
@@ -160,12 +160,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "mutate",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3d09d758a99a4df39f9c19ae76e80424/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/c5a3aa840d804baf87018c4664d8960e/worker"
           ],
-          "pid": 5723,
+          "pid": 6182,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.6684090259986988,
+          "elapsed_seconds": 1.4943353230009961,
           "captured_bytes": 253,
           "cleanup": "not needed"
         }
@@ -174,18 +174,18 @@
       "fault_type": "host timing injection; actual Blender where stage reached"
     },
     "after_checkpoint": {
-      "transaction_id": "42c0a1fbae7b46aeae4b29e5fc5eff5e",
+      "transaction_id": "ed887f81a0a44c78b911216c7a251702",
       "state": "recovery_verified",
       "fixture": "road001",
-      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
       "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
       "evidence": {
-        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "checkpoint_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
         "failure": "Interrupted transaction recovered by new host process",
         "quarantined_candidate_sha256": null,
         "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
-        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
-        "recovery_path": "transactions/42c0a1fbae7b46aeae4b29e5fc5eff5e/recovery-vir5ksg_",
+        "recovered_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
+        "recovery_path": "transactions/ed887f81a0a44c78b911216c7a251702/recovery-rmyijqq0",
         "recovery_validation": {
           "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
           "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
@@ -201,7 +201,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "input_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -303,10 +303,10 @@
               "station": 10
             }
           ],
-          "pid": 5679,
+          "pid": 6167,
           "status": "passed"
         },
-        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e"
+        "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996"
       },
       "processes": [
         {
@@ -314,12 +314,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/42c0a1fbae7b46aeae4b29e5fc5eff5e/recovery-vir5ksg_/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/ed887f81a0a44c78b911216c7a251702/recovery-rmyijqq0/verification"
           ],
-          "pid": 5679,
+          "pid": 6167,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.8816915820025315,
+          "elapsed_seconds": 1.730419786999846,
           "captured_bytes": 277,
           "cleanup": "not needed"
         }
@@ -328,19 +328,19 @@
       "fault_type": "host timing injection; actual Blender where stage reached"
     },
     "before_review": {
-      "transaction_id": "57900da47bde45b2a5599e40a288cec6",
+      "transaction_id": "924add088e7d4bfbbd10c78529c836d3",
       "state": "recovery_verified",
       "fixture": "road001",
-      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
       "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
       "evidence": {
-        "candidate_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
-        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "candidate_sha256": "911911f970b887ce8aed61d8f929174a1ad51daa8a1d80410d7d31549a8bc8ef",
+        "checkpoint_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
         "failure": "Interrupted transaction recovered by new host process",
-        "quarantined_candidate_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
+        "quarantined_candidate_sha256": "911911f970b887ce8aed61d8f929174a1ad51daa8a1d80410d7d31549a8bc8ef",
         "recovered_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
-        "recovered_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
-        "recovery_path": "transactions/57900da47bde45b2a5599e40a288cec6/recovery-d6v9tyen",
+        "recovered_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
+        "recovery_path": "transactions/924add088e7d4bfbbd10c78529c836d3/recovery-_aed1mv5",
         "recovery_validation": {
           "after_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
           "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
@@ -356,7 +356,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+          "input_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -458,10 +458,10 @@
               "station": 10
             }
           ],
-          "pid": 5788,
+          "pid": 6240,
           "status": "passed"
         },
-        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
         "validation": {
           "after_revision": "ae7288a5f476ea417b12476aec85afc71fd59d61f3a3b4dec83c1a7d06a8e51d",
           "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
@@ -477,7 +477,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "65e904d45af6c62cc3abb87fe9f97bb51a181b8d84cf5c6404ecfb1ab86b44c9",
+          "input_sha256": "911911f970b887ce8aed61d8f929174a1ad51daa8a1d80410d7d31549a8bc8ef",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -579,10 +579,10 @@
               "station": 10
             }
           ],
-          "pid": 5773,
+          "pid": 6226,
           "status": "passed"
         },
-        "worker_pid": 5759
+        "worker_pid": 6212
       },
       "processes": [
         {
@@ -590,12 +590,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/recovery-d6v9tyen/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/924add088e7d4bfbbd10c78529c836d3/recovery-_aed1mv5/verification"
           ],
-          "pid": 5788,
+          "pid": 6240,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.557778488000622,
+          "elapsed_seconds": 1.6524203879998822,
           "captured_bytes": 277,
           "cleanup": "not needed"
         },
@@ -604,12 +604,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/924add088e7d4bfbbd10c78529c836d3/verification"
           ],
-          "pid": 5773,
+          "pid": 6226,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.4930895469988172,
+          "elapsed_seconds": 1.6040587060015241,
           "captured_bytes": 302,
           "cleanup": "not needed"
         },
@@ -618,12 +618,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "mutate",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/57900da47bde45b2a5599e40a288cec6/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/924add088e7d4bfbbd10c78529c836d3/worker"
           ],
-          "pid": 5759,
+          "pid": 6212,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.5509099859991693,
+          "elapsed_seconds": 1.6130055569992692,
           "captured_bytes": 253,
           "cleanup": "not needed"
         }
@@ -632,19 +632,19 @@
       "fault_type": "host timing injection; actual Blender where stage reached"
     },
     "corrupt": {
-      "transaction_id": "656229b7746b41fb9f32fd32aa83fcaf",
+      "transaction_id": "ec48bca3ab4a42a7ab8e51dcbea2e81a",
       "state": "recovery_verified",
       "fixture": "guard001",
-      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
       "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
       "evidence": {
-        "candidate_sha256": "28c3732c6cd8127b565bd22ddc1b213f837fdd3d7a6004c9a9efe51ad98b25c4",
-        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "candidate_sha256": "3574f6edc03850c1853e12afc9e7cb5f144599c25def5ee69013abe778e9272b",
+        "checkpoint_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
         "failure": "Independent validator rejected: ['protected_stored_semantics']",
-        "quarantined_candidate_sha256": "28c3732c6cd8127b565bd22ddc1b213f837fdd3d7a6004c9a9efe51ad98b25c4",
+        "quarantined_candidate_sha256": "3574f6edc03850c1853e12afc9e7cb5f144599c25def5ee69013abe778e9272b",
         "recovered_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
-        "recovered_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
-        "recovery_path": "transactions/656229b7746b41fb9f32fd32aa83fcaf/recovery-a8y777hy",
+        "recovered_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
+        "recovery_path": "transactions/ec48bca3ab4a42a7ab8e51dcbea2e81a/recovery-4hyvde_r",
         "recovery_validation": {
           "after_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
           "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
@@ -660,7 +660,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+          "input_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -762,11 +762,11 @@
               "station": 10
             }
           ],
-          "pid": 5636,
+          "pid": 6123,
           "status": "passed"
         },
-        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
-        "worker_pid": 5608
+        "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
+        "worker_pid": 6095
       },
       "processes": [
         {
@@ -774,12 +774,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/recovery-a8y777hy/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/ec48bca3ab4a42a7ab8e51dcbea2e81a/recovery-4hyvde_r/verification"
           ],
-          "pid": 5636,
+          "pid": 6123,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 3.033272444998147,
+          "elapsed_seconds": 1.6074881950007693,
           "captured_bytes": 320,
           "cleanup": "not needed"
         },
@@ -788,12 +788,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/ec48bca3ab4a42a7ab8e51dcbea2e81a/verification"
           ],
-          "pid": 5622,
+          "pid": 6109,
           "returncode": 17,
           "failure": null,
-          "elapsed_seconds": 2.836305545999494,
+          "elapsed_seconds": 1.6764052389989956,
           "captured_bytes": 813,
           "cleanup": "not needed"
         },
@@ -802,27 +802,27 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "corrupt",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/656229b7746b41fb9f32fd32aa83fcaf/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/ec48bca3ab4a42a7ab8e51dcbea2e81a/worker"
           ],
-          "pid": 5608,
+          "pid": 6095,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 2.533388306001143,
+          "elapsed_seconds": 1.911770296999748,
           "captured_bytes": 296,
           "cleanup": "not needed"
         }
       ]
     },
     "guard001": {
-      "transaction_id": "7836ed2a4b774264907fc3763134bc39",
+      "transaction_id": "c7cd93775aa64b75bfafbf7b68c7ba58",
       "state": "awaiting_review",
       "fixture": "guard001",
-      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
       "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
       "evidence": {
-        "candidate_sha256": "3b1a7312b2810e402e87d83aa92ef0ce14e275fb3a2d83e92e86becb3000424e",
-        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
-        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "candidate_sha256": "ffa2b06a226ba67258bccedd7e18965d598fc80390fd54f1833d8c2b0c6bb6cb",
+        "checkpoint_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
+        "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
         "validation": {
           "after_revision": "dbf526d7a0ddfde3a93f032abbd215efdb170973eced92ce4dae8c8a4d606ae0",
           "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
@@ -838,7 +838,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "3b1a7312b2810e402e87d83aa92ef0ce14e275fb3a2d83e92e86becb3000424e",
+          "input_sha256": "ffa2b06a226ba67258bccedd7e18965d598fc80390fd54f1833d8c2b0c6bb6cb",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -940,10 +940,10 @@
               "station": 10
             }
           ],
-          "pid": 5594,
+          "pid": 6081,
           "status": "passed"
         },
-        "worker_pid": 5580
+        "worker_pid": 6067
       },
       "processes": [
         {
@@ -951,12 +951,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/7836ed2a4b774264907fc3763134bc39/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/c7cd93775aa64b75bfafbf7b68c7ba58/verification"
           ],
-          "pid": 5594,
+          "pid": 6081,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 2.323625885997899,
+          "elapsed_seconds": 1.7423776070027088,
           "captured_bytes": 302,
           "cleanup": "not needed"
         },
@@ -965,30 +965,30 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "mutate",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/7836ed2a4b774264907fc3763134bc39/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/c7cd93775aa64b75bfafbf7b68c7ba58/worker"
           ],
-          "pid": 5580,
+          "pid": 6067,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 2.403112828000303,
+          "elapsed_seconds": 1.4942026499993517,
           "captured_bytes": 296,
           "cleanup": "not needed"
         }
       ]
     },
     "interrupted": {
-      "transaction_id": "0aa19af4e1a24264950e3daa148c88c6",
+      "transaction_id": "f19bb03578b4405080a141f48835f4ce",
       "state": "recovery_verified",
       "fixture": "guard001",
-      "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
       "geometry_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
       "evidence": {
-        "checkpoint_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+        "checkpoint_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
         "failure": "Mutation worker failed: timeout",
-        "quarantined_candidate_sha256": "94a1c7f392278f091fde926caf1cb23c96b3b87602ecec2cd7239553118fc587",
+        "quarantined_candidate_sha256": "29ac0e2fa4964a847756f9e4899683120d6cf22ad01f7890c6edad190859c50e",
         "recovered_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
-        "recovered_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
-        "recovery_path": "transactions/0aa19af4e1a24264950e3daa148c88c6/recovery-lhfga2nr",
+        "recovered_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
+        "recovery_path": "transactions/f19bb03578b4405080a141f48835f4ce/recovery-s86negte",
         "recovery_validation": {
           "after_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
           "before_revision": "8143a97481a5dfb69a9d51e1a6bdfb5cd926f3da00b8a513da3e563cae798915",
@@ -1004,7 +1004,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+          "input_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -1106,10 +1106,10 @@
               "station": 10
             }
           ],
-          "pid": 5664,
+          "pid": 6151,
           "status": "passed"
         },
-        "source_sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa"
+        "source_sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3"
       },
       "processes": [
         {
@@ -1117,12 +1117,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/0aa19af4e1a24264950e3daa148c88c6/recovery-lhfga2nr/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/f19bb03578b4405080a141f48835f4ce/recovery-s86negte/verification"
           ],
-          "pid": 5664,
+          "pid": 6151,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 2.6498201390022587,
+          "elapsed_seconds": 1.927116106999165,
           "captured_bytes": 320,
           "cleanup": "not needed"
         },
@@ -1131,27 +1131,27 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "interrupted",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/0aa19af4e1a24264950e3daa148c88c6/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/f19bb03578b4405080a141f48835f4ce/worker"
           ],
-          "pid": 5650,
+          "pid": 6137,
           "returncode": -9,
           "failure": "timeout",
-          "elapsed_seconds": 5.021390884001448,
+          "elapsed_seconds": 5.015863304997765,
           "captured_bytes": 151,
           "cleanup": "SIGKILL process group"
         }
       ]
     },
     "road001": {
-      "transaction_id": "3805dfe0ab8540928695043f595e7294",
+      "transaction_id": "043aea7403684715a749cb4daf305931",
       "state": "awaiting_review",
       "fixture": "road001",
-      "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
       "geometry_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
       "evidence": {
-        "candidate_sha256": "233caae92dc8e8e0cf471b72931ab40f1a063552afbe948a5462de354c0daa92",
-        "checkpoint_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
-        "source_sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+        "candidate_sha256": "499806e96a55dabb1384212a9ac18141e404f443d30f8032831fbc764c7228d7",
+        "checkpoint_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
+        "source_sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
         "validation": {
           "after_revision": "ae7288a5f476ea417b12476aec85afc71fd59d61f3a3b4dec83c1a7d06a8e51d",
           "before_revision": "d08334452af6e5b0ee5a39f7eb6dd237da26fbed77545bf75afc94416bd1b3a3",
@@ -1167,7 +1167,7 @@
             "vertices": 22
           },
           "errors": [],
-          "input_sha256": "233caae92dc8e8e0cf471b72931ab40f1a063552afbe948a5462de354c0daa92",
+          "input_sha256": "499806e96a55dabb1384212a9ac18141e404f443d30f8032831fbc764c7228d7",
           "measurements": [
             {
               "after_crossfall_degrees": 0.0,
@@ -1269,10 +1269,10 @@
               "station": 10
             }
           ],
-          "pid": 5566,
+          "pid": 6054,
           "status": "passed"
         },
-        "worker_pid": 5536
+        "worker_pid": 6041
       },
       "processes": [
         {
@@ -1280,12 +1280,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "inspect",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3805dfe0ab8540928695043f595e7294/verification"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/043aea7403684715a749cb4daf305931/verification"
           ],
-          "pid": 5566,
+          "pid": 6054,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.6898392799994326,
+          "elapsed_seconds": 1.4712350059999153,
           "captured_bytes": 302,
           "cleanup": "not needed"
         },
@@ -1294,12 +1294,12 @@
             "/workspace/Road-Building-Agent-RBA-/.venv-test/bin/python",
             "/workspace/Road-Building-Agent-RBA-/mutation/containment.py",
             "mutate",
-            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-mlnoaxhw/transactions/3805dfe0ab8540928695043f595e7294/worker"
+            "/workspace/Road-Building-Agent-RBA-/artifacts/eng004/eng004-3wfbfw74/transactions/043aea7403684715a749cb4daf305931/worker"
           ],
-          "pid": 5536,
+          "pid": 6041,
           "returncode": 0,
           "failure": null,
-          "elapsed_seconds": 1.7354036399992765,
+          "elapsed_seconds": 1.688603147998947,
           "captured_bytes": 253,
           "cleanup": "not needed"
         }
@@ -1308,12 +1308,27 @@
   },
   "sources": {
     "guard001.blend": {
-      "sha256": "3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa",
+      "sha256": "cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3",
       "bytes": 221332
     },
     "road001.blend": {
-      "sha256": "e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e",
+      "sha256": "b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996",
       "bytes": 451960
+    }
+  },
+  "ci": {
+    "run_url": "https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49258532848",
+    "commit": "e0e09a12c8f324933b0bde1b41c3987f7c95a6d4",
+    "linux": {
+      "passed": 70,
+      "skipped": 0,
+      "failed": 0
+    },
+    "windows": {
+      "passed": 69,
+      "skipped": 1,
+      "failed": 0,
+      "skip_reason": "Linux-only seccomp test; not Windows Blender qualification"
     }
   }
 }

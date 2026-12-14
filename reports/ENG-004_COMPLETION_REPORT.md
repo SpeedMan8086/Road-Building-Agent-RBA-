@@ -4,7 +4,7 @@ Status: mandatory Cloud synthetic mutation/recovery qualification completed; sub
 
 ## Implementation and governing integrity
 
-Tested implementation: `8ed42ab5ca0db8892dff635e172a32447c94a079`, package 0.1.1, branch `codex/eng-004-protected-mutation-recovery`, based on current main `ecfaa0c`. The independent complete coordinate/topology/sentinel expectation was committed first in `d2bd92a`, before implementation and testing. This report and sanitized evidence summary are subsequent documentation commits.
+Tested implementation: `e0e09a12c8f324933b0bde1b41c3987f7c95a6d4`, package 0.1.1, branch `codex/eng-004-protected-mutation-recovery`, based on current main `ecfaa0c`. The independent complete coordinate/topology/sentinel expectation was committed first in `d2bd92a`, before implementation and testing. This report and sanitized evidence summary are subsequent documentation commits.
 
 All thirteen governing document pins and NORTH_STAR.md v1.0.0 remain unchanged and verified. Original 47 tests, accepted `lab/` implementation and production dispatcher are unchanged. The existing bounded-process helper gained optional storage monitoring; old calls retain their behavior and pass all prior tests. Its script hash was updated explicitly. New mutation code, fixed worker/verifier, fixture oracle and supporting dependencies have separate reviewed pins.
 
@@ -39,7 +39,7 @@ git diff --check
 .venv-test/bin/python scripts/check_mutation.py --output-parent /workspace/Road-Building-Agent-RBA-/artifacts/eng004
 ```
 
-Offline build/install succeeded using existing setuptools 84.2.1; installed version is 0.1.1. **70 tests passed locally, zero failures and zero skips** (recorded final run 2.536 seconds). All original 47 remain passing. Compile, dependency and whitespace checks passed. The 23 new tests cover typed contract denials, missing/expired/revoked/replayed/altered/wrong-scope approvals, concurrent locks/claims, journal tampering, revision/source/checkpoint/candidate integrity, exact protected semantics, malformed verifier results, storage/path limits, recovery states and no self-acceptance. Controlled verifier/worker doubles are clearly unit-only; real controlled Python subprocess tests cover storage and Linux seccomp behavior. Original tests retain output/timeout and production-mutation denial coverage.
+Offline build/install succeeded using existing setuptools 84.2.1; installed version is 0.1.1. **70 tests passed locally, zero failures and zero skips** (recorded final run 2.351 seconds). All original 47 remain passing. Compile, dependency and whitespace checks passed. The 23 new tests cover typed contract denials, missing/expired/revoked/replayed/altered/wrong-scope approvals, concurrent locks/claims, journal tampering, revision/source/checkpoint/candidate integrity, exact protected semantics, malformed verifier results, storage/path limits, recovery states and no self-acceptance. Controlled verifier/worker doubles are clearly unit-only; real controlled Python subprocess tests cover storage and Linux seccomp behavior. Original tests retain output/timeout and production-mutation denial coverage.
 
 ENG-002 actual construction/save/reopen regression passed, including the actual negative coordinate case exiting17. Evidence: `artifacts/eng004/rba-eng002-hifkhdli` (positive), `artifacts/eng004/rba-eng002-zisw1tgh` (negative).
 
@@ -47,17 +47,17 @@ ENG-003 actual inspection regression passed for both fixtures, unchanged sources
 
 ## Final committed implementation: actual Blender qualification
 
-Fresh evidence root: `artifacts/eng004/eng004-mlnoaxhw`. All seven cases passed. The structured sanitized [qualification summary](ENG-004_QUALIFICATION.json) records exact source/checkpoint/candidate/recovered hashes, semantic revisions, before/after measurements, commands, elapsed times and process identities. Full private source/authority/journal/artifact data remain in the ignored lab root. No keys or proprietary assets are committed.
+Fresh evidence root: `artifacts/eng004/eng004-3wfbfw74`. All seven cases passed. The structured sanitized [qualification summary](ENG-004_QUALIFICATION.json) records exact source/checkpoint/candidate/recovered hashes, semantic revisions, before/after measurements, commands, elapsed times and process identities. Full private source/authority/journal/artifact data remain in the ignored lab root. No keys or proprietary assets are committed.
 
 | Case | Final state | Blender PID:exit (all recorded stages) |
 |---|---|---|
-| after_candidate | recovery_verified | 5745:0, 5723:0 |
-| after_checkpoint | recovery_verified | 5679:0 |
-| before_review | recovery_verified | 5788:0, 5773:0, 5759:0 |
-| corrupt | recovery_verified | 5636:0, 5622:17, 5608:0 |
-| guard001 | awaiting_review | 5594:0, 5580:0 |
-| interrupted | recovery_verified | 5664:0, 5650:-9 |
-| road001 | awaiting_review | 5566:0, 5536:0 |
+| after_candidate | recovery_verified | 6197:0, 6182:0 |
+| after_checkpoint | recovery_verified | 6167:0 |
+| before_review | recovery_verified | 6240:0, 6226:0, 6212:0 |
+| corrupt | recovery_verified | 6123:0, 6109:17, 6095:0 |
+| guard001 | awaiting_review | 6081:0, 6067:0 |
+| interrupted | recovery_verified | 6151:0, 6137:-9 |
+| road001 | awaiting_review | 6054:0, 6041:0 |
 
 Nominal candidates were actually saved and reopened independently, then left awaiting review. The corrupt sentinel verifier exited17 and recovery reopened the checkpoint successfully. The interruption worker saved an actual candidate, printed its saved marker, then deliberately waited; the host killed its process group after five seconds. Recovery independently reopened a byte-identical checkpoint. Three separate host processes deliberately exited86 after checkpoint, after candidate write and after independent validation/before review. Fresh host processes recovered each durable transaction and replayed approvals were rejected. These are labeled host timing injections, not unplanned power-loss tests or mocked Blender execution.
 
@@ -75,8 +75,8 @@ Target Y pairs (6.35,-0.35), (8.60,1.40), (10.40,3.60) passed the independent or
 
 Source identities (identical to every checkpoint and corresponding recovered file):
 
-- `guard001.blend`: `3e6b7bc1b08317375a2fbdbc5aabd497436e9bf1e2f728c3a9605b6ad04e85fa`, 221332 bytes.
-- `road001.blend`: `e0e90411d2a80ba68bc96c3bad06719f131442b26e17044881e23ad02379940e`, 451960 bytes.
+- `guard001.blend`: `cb6768f76d2fd4687ca380a569a9acbe412c06f8d2fd3ebf17c6a5b9347908f3`, 221332 bytes.
+- `road001.blend`: `b5f425d2ca77bbe76d3d72fcc9bd020a6fd46460a497b6d3e3d59f17a4745996`, 451960 bytes.
 
 Each successful transaction contains `worker/candidate.blend`, `verification/snapshot.json`, `validation.json`, process logs and actual reopened-geometry projections under `visual/top.png`, `visual/perspective.png` and SVG equivalents. Recovery artifacts are under exclusive `recovery-*` directories. Projections show measured reopened wireframes; no shaded rendering or simulator qualification is claimed. Failed candidates remain in their transaction worker directory as quarantined evidence, never the active source.
 
@@ -88,7 +88,7 @@ Each successful transaction contains `worker/candidate.blend`, `verification/sna
 - The first independently inspected candidate lost an unused material through ordinary Blender save. The verifier rejected it and recovery succeeded. The writer now explicitly persists known scene/datablock IDs with `bpy.data.libraries.write`, preserving zero-user materials without changing fake-user flags. The validator was not weakened.
 - Direct wheel-building inside the isolated venv failed because setuptools was absent after environment resume. The existing global pinned backend built the wheel offline; the venv installed it without dependency resolution/downloads.
 
-Earlier attempts/evidence remain under `artifacts/eng004/eng004-lfliqa30`, `eng004-ip4xv52t`, `eng004-hcqei9hi` and `eng004-f7hj12rg`. The final fresh committed run above is the qualification basis. No failed trial is counted as a pass.
+Earlier attempts/evidence remain under `artifacts/eng004/eng004-lfliqa30`, `eng004-ip4xv52t`, `eng004-hcqei9hi` and `eng004-f7hj12rg`. The initial full successful run is retained at `artifacts/eng004/eng004-mlnoaxhw`; the final fresh committed run above includes the SQLite lifecycle correction and is the qualification basis. No failed trial is counted as a pass.
 
 ## Security guarantees and limits
 
@@ -104,7 +104,11 @@ Recommend ENG-005 implement small deterministic road seed/span/edge/extrusion/in
 
 ## GitHub review and CI
 
-Submission and live Linux/Windows Python results will be recorded after the review PR is opened. No merge or deployment is authorized.
+[PR #6](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/6) is open and unmerged. Configured Git remote push and the existing Codex GitHub connection worked. The application attachment helper reported no registered handler; the GitHub PR is accessible directly.
+
+[Run 49258532848](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49258532848) passed on tested implementation `e0e09a12c8f324933b0bde1b41c3987f7c95a6d4`. Live logs confirm Linux Python 3.12.14: 70 passed, zero skips/failures (1.950 s); Windows Python 3.12.10: 69 passed, one explicitly skipped Linux-only seccomp test, zero failures (5.288 s). Both installed doctrine CLI checks passed. Windows inventory explicitly says no reviewed Blender binary is pinned; actual Windows Blender is not qualified. The final report-only commit's CI is also verified in PR metadata.
+
+The initial [run 49258285831](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49258285831) passed Linux but failed Windows cleanup with 11 file-lock errors. SQLite connection contexts commit but do not close; initialization and fault-test connections now close explicitly. Both CI and all seven actual Blender cases were rerun successfully after this correction. No tests were disabled to hide the failure.
 
 ## Changed-file inventory
 
