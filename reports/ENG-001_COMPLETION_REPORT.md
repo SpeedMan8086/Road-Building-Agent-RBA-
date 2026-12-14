@@ -78,7 +78,20 @@ No linter/type checker is configured, so neither is claimed as run.
 
 ## GitHub review and CI evidence
 
-PR and CI results will be recorded after submission and live verification.
+[PR #3](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/pull/3) is open
+against main for Project Management review.
+
+Initial run [49213340178](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49213340178)
+on `682f8136e4f744d8568dc8a0a910ad6eff880cdb`: Linux passed all 15 tests with no
+skips; Windows failed during setup-python, before package installation or tests:
+`The version '3.12.14' with architecture 'x64' was not found for Windows 2025.`
+
+Diagnosis: the live `actions/python-versions` manifest has no Windows 3.12.14
+artifact and does have Windows x64 3.12.10. Corrective change pins Windows CI to
+3.12.10 while retaining Cloud/Linux 3.12.14 and Python 3.12 package compatibility.
+The earlier Actions also reported Node 20 deprecation; updated to verified v6
+commit pins and disabled checkout credential persistence. No permission or
+network changes were needed. Follow-up run results will be recorded after testing.
 
 ## Changed files
 
@@ -90,7 +103,9 @@ Implementation: `.gitattributes`, `.github/workflows/python-checks.yml`,
 `src/rba/cli.py`, `src/rba/doctrine.py`, `src/rba/tools.py`,
 `tests/test_foundation.py`, `tests/test_smoke.py`.
 Reporting: `reports/ENG-001_COMPLETION_REPORT.md`.
-Implementation diff: 19 files, 711 added lines; report is additional.
+Initial implementation diff: 19 files, 711 added lines; the report and documented
+CI/platform correction are additional commits. No runtime source changes were
+needed for the platform correction.
 
 ## Gaps, limitations and next directive
 

@@ -6,10 +6,17 @@ Authority: ENG-001 and North Star v1.0.0. Governing documents remain unchanged.
 ## Small installed package
 
 Use `src/rba`, standard-library unittest and setuptools packaging. Pin the
-available CPython 3.12.14 and setuptools 84.2.1 baseline rather than introducing a
+available Cloud CPython 3.12.14 and setuptools 84.2.1 baseline rather than introducing a
 framework, model SDK, database or geometry dependency. The wheel contains harness
 code; doctrine remains an explicit external repository input, never an implicit
 current-directory fallback. No runtime network calls or plugin installation.
+
+Windows CI uses an explicit CPython 3.12.10 compatibility pin: the initial
+3.12.14 Windows setup failed, and the Actions version manifest confirms no
+Windows artifact for that patch but an x64 artifact for 3.12.10. Do not infer
+production security acceptance from the availability of an older patch. ENG-002
+must reconcile the actual Windows target and its supported Python distribution.
+Actions use verified v6 commit pins with checkout credential persistence disabled.
 
 `cli` handles human input/output, `tools` defines the fixed typed contract and
 denial boundary, and `doctrine` validates read-only source documents. Geometry,

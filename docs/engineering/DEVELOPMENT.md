@@ -2,7 +2,10 @@
 
 ## Versions and dependencies
 
-- Verification interpreter: CPython **3.12.14**, pinned in `.python-version` and CI.
+- Cloud/Linux interpreter: CPython **3.12.14**, pinned in `.python-version` and CI.
+- Windows verification interpreter: CPython **3.12.10**, pinned in CI. The Actions
+  version manifest has no Windows 3.12.14 binary; 3.12.10 has an x64 build. This
+  is a compatibility test pin, not production security/version acceptance.
 - Package compatibility: Python 3.12 only (`==3.12.*`). Other patches are not the
   pinned validation target; other minor versions are not qualified.
 - Build backend: **setuptools 84.2.1**, pinned in `pyproject.toml`.
@@ -37,7 +40,7 @@ Cloud networking or add credentials to work around a blocked download.
 
 ## Windows PowerShell
 
-Provision CPython 3.12.14 and the pinned build backend through approved channels.
+Provision CPython 3.12.10 and the pinned build backend through approved channels.
 The following commands use the Python launcher and require no activation script:
 
 ```powershell
@@ -50,7 +53,7 @@ py -3.12 -m venv .venv-test
 .\.venv-test\Scripts\rba.exe --repository .
 ```
 
-`py -3.12` selects a minor version; explicitly verify the patch version. Quote
+`py -3.12` selects a minor version; explicitly verify Windows patch 3.12.10. Quote
 repository paths with spaces. `.gitattributes` preserves LF doctrine bytes across
 Windows and Linux. Do not normalize or edit governing documents to fix a digest
 failure; investigate the checkout/revision and use reviewed engineering updates.
@@ -64,7 +67,7 @@ run outside the checkout to verify package installation, not accidental imports
 from the source directory. Rebuild/reinstall after source changes.
 
 GitHub Actions triggers on pull requests to `main` and pushes to `main`, with
-Linux/Windows jobs, Python 3.12.14 and the pinned build backend. Provisioning that
+Linux Python 3.12.14 / Windows Python 3.12.10 and the pinned build backend. Provisioning that
 backend in GitHub-hosted CI uses PyPI; the subsequent package installation has
 network and dependency resolution disabled. This does not change the Cloud
 sandbox's restricted network policy. Actions are pinned to commit hashes, use
