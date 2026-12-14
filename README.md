@@ -40,3 +40,14 @@ synthetic fixtures, separate from the production tool dispatcher. See
 [Windows onboarding](docs/engineering/RTP_WORKSTATION_ONBOARDING.md) and
 [ENG-003 report](reports/ENG-003_COMPLETION_REPORT.md).
 The previous version references above document earlier accepted milestones.
+
+## ENG-004 synthetic protected mutation (0.1.1)
+
+The production dispatcher remains read-only. The separate engineering lab adds
+externally issued synthetic approvals, exact station-span modification, persistent
+checkpoints, independent Blender validation and restart recovery. Successful
+candidates await review; no production geometry or autonomous writes are enabled.
+
+See [lab procedure and security limits](docs/engineering/PROTECTED_MUTATION_LAB.md),
+[completion report](reports/ENG-004_COMPLETION_REPORT.md) and
+[Windows/local handoff](reports/ENG-004_LOCAL_HANDOFF.md).

@@ -30,7 +30,8 @@ def cleanup(process):
     return message
 
 
-def bounded_process(command, *, cwd, env, timeout, output_limit, report_path=None, report_limit=None):
+def bounded_process(command, *, cwd, env, timeout, output_limit, report_path=None, report_limit=None,
+                    storage_root=None, storage_limit=None):
     """Internal trusted-host transport; never accepts commands from a tool request."""
     if timeout <= 0 or output_limit <= 0:
         raise LabError("Invalid subprocess bounds")
@@ -59,7 +60,15 @@ def bounded_process(command, *, cwd, env, timeout, output_limit, report_path=Non
         reason = None
         cleanup_result = "not needed"
         while process.poll() is None:
-            if exceeded.is_set():
+            if storage_root is not None:
+                try:
+                    from mutation.storage import check_storage
+                    check_storage(storage_root, storage_limit)
+                except (LabError, OSError):
+                    reason = "storage_limit"
+            if reason:
+                pass
+            elif exceeded.is_set():
                 reason = "output_limit"
             elif time.monotonic() - started >= timeout:
                 reason = "timeout"
@@ -77,6 +86,12 @@ def bounded_process(command, *, cwd, env, timeout, output_limit, report_path=Non
             cleanup_result = cleanup(process)
             for thread in threads:
                 thread.join(timeout=1)
+        if storage_root is not None:
+            try:
+                from mutation.storage import check_storage
+                check_storage(storage_root, storage_limit)
+            except (LabError, OSError):
+                reason = reason or "storage_limit"
         if exceeded.is_set():
             reason = reason or "output_limit"
         if report_path and report_path.exists() and report_path.stat().st_size > report_limit:
