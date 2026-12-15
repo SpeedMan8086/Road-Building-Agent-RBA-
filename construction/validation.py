@@ -218,6 +218,10 @@ def validate(before,after,request=None):
         for name in request.scope['create_objects']:errors.extend(created_object_check(a[name]))
         if request.plan_id=='primitives':
             for name,p in request.parameters['primitive_objects'].items():
+                props = a[name]['properties']
+                if (props.get('hide_render') is not False or props.get('hide_viewport') is not False
+                        or props.get('visible_camera') is not True):
+                    errors.append('primitive_visibility:'+name)
                 expected=primitive_expected(name,p);actual=xyz(a[name]);err=max((math.dist(x,y) for x,y in zip(expected,actual)),default=1.)
                 if len(actual)!=len(expected) or err>1e-5:errors.append('primitive_coordinates:'+name)
                 errors.extend(name+':'+e for e in topology_check(a[name]));metrics[name]={'max_coordinate_error_m':err,'vertices':len(actual),'quads':len(a[name]['mesh']['faces'])}

@@ -135,12 +135,22 @@ class PrimitiveProfile(unittest.TestCase):
                 obj["mesh"]["uv"] = []
                 after["objects"].append(obj)
                 after["scenes"][0]["objects"].append(name)
+                return SimpleNamespace()
             spec = importlib.util.spec_from_file_location("primitive_ops",host.ROOT/"construction/blender/operations.py")
             module = importlib.util.module_from_spec(spec)
             with patch.dict(sys.modules, {"bpy":SimpleNamespace()}):
                 spec.loader.exec_module(module)
-            with patch.object(module,"install",install):
+            proxies = {}
+            def capture(name, vertices, faces):
+                proxies[name] = install(name, vertices, faces)
+                return proxies[name]
+            with patch.object(module,"install",capture):
                 module.apply(request)
+            for obj in after["objects"]:
+                if obj["name"] in proxies:
+                    obj["properties"].update(vars(proxies[obj["name"]]))
+            from tests.test_primitive_launch import exercise
+            exercise(self,before,after)
             measured = validation.validate(before,after,request)
             self.assertEqual(measured["errors"], [])
             self.assertEqual(len(measured["metrics"]),11)
@@ -148,6 +158,13 @@ class PrimitiveProfile(unittest.TestCase):
             candidate.write_bytes(b"synthetic candidate")
             ch = digest(candidate)
             confirmed = dict(measured,pid=13,input_sha256=ch)
+            for key, value in (("hide_render",True),("hide_viewport",True),("visible_camera",False)):
+                out = deepcopy(after)
+                out["objects"][-1]["properties"][key] = value
+                rec = dict(validation.validate(before,out,request),pid=13,input_sha256=ch)
+                self.assertEqual(rec["errors"],["primitive_visibility:"+out["objects"][-1]["name"]])
+                with self.subTest(visibility=key), self.assertRaises(LabError):
+                    profile.candidate(before,out,request,rec,pids,h,ch)
             for case in ("reuse","wrong_hash","missing","locked","material","tamper","missing_scene_member","reversed","duplicate"):
                 out, rec, ids = deepcopy(after), deepcopy(confirmed), dict(pids)
                 if case=="reuse": ids["candidate"] = 12
