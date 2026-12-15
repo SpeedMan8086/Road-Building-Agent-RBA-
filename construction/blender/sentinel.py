@@ -44,3 +44,28 @@ def configure(obj, mat, modifier):
         modifier.use_custom_normals = False
         if sys.platform == "win32":
             modifier.use_adaptive_subdivision = False
+
+
+def save_construction(root, *, creating):
+    """Full-project persistence for the proposed Windows primitive pair only."""
+    if sys.platform != "win32":
+        from mutation.blender.common import save
+        return save(root)
+
+    import bpy
+    from lab.contracts import workspace_file
+    from bridge.contracts import bounded_hash
+
+    target = workspace_file(root, "candidate.blend")
+    mats = {m.name: m for m in bpy.data.materials}
+    if set(mats) != {"Material", "Sentinel_Material"} or mats["Sentinel_Material"].use_fake_user:
+        raise LabError("Unexpected primitive material inventory")
+    if creating:
+        mats["Material"].use_fake_user = True
+    if not mats["Material"].use_fake_user:
+        raise LabError("Missing primitive retention flag")
+    bpy.context.preferences.filepaths.save_version = 0
+    status = bpy.ops.wm.save_as_mainfile(filepath=str(target), check_existing=True)
+    if status != {"FINISHED"} or not target.is_file() or not target.stat().st_size:
+        raise LabError("Primitive project save failed")
+    bounded_hash(target, 16*1024*1024)

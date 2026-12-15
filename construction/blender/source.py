@@ -4,8 +4,8 @@ import sys
 import bpy
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from mutation.blender.common import job,save
-from construction.blender.sentinel import configure
+from mutation.blender.common import job
+from construction.blender.sentinel import configure,save_construction
 root,data=job()
 for o in list(bpy.data.objects):bpy.data.objects.remove(o,do_unlink=True)
 for c in list(bpy.data.collections):bpy.data.collections.remove(c)
@@ -28,4 +28,4 @@ for name in ('Interpolation_H','Interpolation_V','Interpolation_L','Interpolatio
  v=[]
  for x,y,z in zip([0,2,5,9],ys,zs):v.extend([(x,y+.5,z),(x,y-.5,z)])
  add(name,v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(3)])
-save(root)
+save_construction(root,creating=True)
