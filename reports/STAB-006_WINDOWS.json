@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "HOLD – awaiting independent review",
+  "status": "Corrections submitted for independent PM review. HOLD.",
   "base": "ffdf2f4ca54a4b78dab1c00a9c964b61dcc7ab20",
   "reviewed_head": "908f5c0b7f1430d961a048b981584f72a309b355",
   "history": {
@@ -167,7 +167,12 @@
     "total_bytes": 875004391,
     "max_bytes": 127372248,
     "probe_bytes": 708,
-    "sizes_sha256": "f289d3f1353d7343e874b99f11c06abbdf9d215fe914ae0b2af1db4b81a02e99"
+    "sizes_sha256": "f289d3f1353d7343e874b99f11c06abbdf9d215fe914ae0b2af1db4b81a02e99",
+    "harness_output_sha256": "8e5db2e468de195e502a82d48b42abce6dbd688d8b7677ae3ec0916801ea6714",
+    "post_exit_file_matches": 6514,
+    "generated_pyc": 273,
+    "retained_bytes": 882837595,
+    "probe_script_sha256": "633232af7356bb509bd0da9ba6145b1ed061f59dc7b8a7a082a70e8ecf50faf9"
   },
   "not_run": [
     "Windows Blender geometry, independent reopen and recovery",
@@ -175,5 +180,86 @@
     "third-party add-on execution",
     "VM containment qualification"
   ],
-  "report_head_evidence": "Issue #14 and PR #18 link the report commit to tested code without a circular hash."
+  "report_head_evidence": "Issue #14 and PR #18 link the report commit to tested code without a circular hash.",
+  "tested_commit": "93349e2e6e4b17f27a82b0a47b8c0101cfc5074e",
+  "tested_tree": "b54b88c7a0d48bca635e802f3bd1483854b27d39",
+  "local": {
+    "discovered": 227,
+    "passed": 208,
+    "skipped": 19,
+    "failed": 0,
+    "log_sha256": "d4357ee0516e11cd971d9c6d4cc558d67affbc5e8c640f4178dee4b2553bd85d",
+    "doctrine_sha256": "dbf06229dafd4ad27d526abef23a7a91020fa937df6b75243c35af17f7f238b3",
+    "skipped_cases": [
+      "test_actual_contained_artifact_private_mode",
+      "test_actual_parent_death_kills_worker",
+      "test_insecure_key_modes_denied",
+      "test_authenticated_switch",
+      "test_envelope",
+      "test_floor_substitution",
+      "test_interruptions",
+      "test_staged_bytes",
+      "test_state_and_journal",
+      "test_actual_seccomp_network_and_process_group_denial",
+      "test_link_substitution",
+      "test_revoked_publication",
+      "test_staging_cannot_resume_after_hold",
+      "test_wrong_chain_before_transition",
+      "test_link_traversal_and_report_preservation",
+      "test_symlink_document_denied",
+      "test_symlink_parent_denied",
+      "test_symlink_workspace_denied",
+      "test_workspace_symlink_rejection"
+    ]
+  },
+  "hosted": {
+    "run": 49484732721,
+    "linux": {
+      "job": 152336552562,
+      "runner": "Python 3.12.14 (ubuntu-latest)",
+      "discovered": 227,
+      "passed": 223,
+      "skipped": 4,
+      "failed": 0,
+      "log_utf8_sha256": "3abf7c03831a31ac92aafb6c5d15b3a0d112a70c8eeeaea6b24d605066b2c0e2",
+      "skipped_cases": [
+        "test_replacement_denied_through_launch",
+        "test_junction_in_scope",
+        "test_storage_rejects_junction",
+        "test_owner_exit_removes_synthetic_child"
+      ]
+    },
+    "windows": {
+      "job": 152336552947,
+      "runner": "Python 3.12.10 (windows-latest)",
+      "discovered": 227,
+      "passed": 213,
+      "skipped": 14,
+      "failed": 0,
+      "log_utf8_sha256": "7ca557f5b92d1f83295d03c05fc27292b66dad34752a3740839a1b909885531f",
+      "skipped_cases": [
+        "test_actual_contained_artifact_private_mode",
+        "test_actual_parent_death_kills_worker",
+        "test_insecure_key_modes_denied",
+        "test_authenticated_switch",
+        "test_envelope",
+        "test_floor_substitution",
+        "test_interruptions",
+        "test_staged_bytes",
+        "test_state_and_journal",
+        "test_actual_seccomp_network_and_process_group_denial",
+        "test_link_substitution",
+        "test_revoked_publication",
+        "test_staging_cannot_resume_after_hold",
+        "test_wrong_chain_before_transition"
+      ]
+    }
+  },
+  "skip_disposition": {
+    "linux": "Four Windows-only cases verified on local and hosted Windows.",
+    "windows": "Nine Linux crypto cases, four Linux/POSIX controls and one Linux symlink substitution test ran on Linux. No Windows crypto or containment equivalence.",
+    "local": "Five additional symlink setup restrictions under local Windows privileges. All five passed on hosted Windows."
+  },
+  "hosted_digest_method": "SHA-256 of the exact UTF-8 text returned by GitHub job log connector, including original line endings.",
+  "linux_followup_issue14": 7726562034
 }

@@ -1,4 +1,44 @@
-# STAB-06 Windows workstation • interim PM review
+# STAB-06 • PM corrections for independent review
+
+**HOLD.** This section supersedes the historical submissions below. Draft #18 compares with the unmerged #17 overlay. No activation, self-merge, new operational capability or production access.
+
+PM review 6344803972 covered 908f5c0b7f1430d961a048b981584f72a309b355. Windows engineering tested corrected commit **93349e2e6e4b17f27a82b0a47b8c0101cfc5074e**, tree b54b88c7a0d48bca635e802f3bd1483854b27d39. See [structured history and evidence](STAB-006_WINDOWS.json) and [CI 49484732721](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49484732721). Issue #14 records the separate report commit and its checks. The active package remains read-only with North Star 1.0.0 and thirteen unchanged hashes.
+
+| Installed Python | Discovered | Passed | Skipped | Failed |
+|---|---:|---:|---:|---:|
+| Local Windows 3.12.10 | 227 | 208 | 19 | 0 |
+| Hosted Windows 3.12.10 | 227 | 213 | 14 | 0 |
+| Hosted Linux 3.12.14 | 227 | 223 | 4 | 0 |
+
+Both hosted logs confirm the tested revision. Linux ran the symlink substitution oracle, POSIX controls and Linux synthetic crypto. Windows ran the junction, replacement and Job Object cases. Hosted Windows ran five symlink cases unavailable under local privileges. See the ledger for all skip names. These results confer no Windows native crypto qualification.
+
+## Findings and checks
+
+The d0234a8 oracles precede corrections. The original CLI failed on byte metadata, invalid TOML values were retained, and a same-directory entry replaced between validation and reading was accepted. An isolated mock of the old preflight copied all 131072 mismatching bytes before denial. The stale structured report failed the reviewed-revision test. Some new test interfaces were absent at red, recorded separately from behavioral failures. Additional custody tests at 0c06f62 preceded the staging correction.
+
+1. **PM-01** • 3bbad68 checks supported field types and UTF-8 byte lengths. Only bounded integer version sequences, strings and typed manifest lists reach the JSON encoder. Malformed records retain unavailable status without metadata. Complete serialization is limited to 4 MiB before writing. The publisher flushes and syncs a private same-directory file then links it exclusively to the destination. Unsupported link publication fails closed. Test 55308fb and fix b407032 preserve entries with empty optional documentation or attribution. Static inventory of 169 files yielded 166 parsed, one syntax failure and two invalid versions. Two invalid-escape warnings were observed. No third-party imports or code edits.
+2. **PM-02** • 3bbad68 rejects links before descending into modules and compares original, opened and final file identity. A bounded 512 KiB snapshot feeds the parser. Tests cover hardlinks, replacement by another regular file, Linux symlink substitution and Windows directory junctions. These application checks still rely on trusted parent directories and cannot isolate hostile same-user processes.
+3. **PM-03** • 133b8e5 validates canonical relative names and duplicate aliases, exact sizes, file count, aggregate and pinned bytes. Caps are 127372248 bytes per runtime file and 875004391 bytes total, plus the separate 708-byte probe and 65536-byte log. The job begins before staging. Oversized inputs fail before destination creation. Growth cannot exceed the declared copy length. Windows handles deny writes and deletion of verified staged files and prevent directory renames through child exit. Workspaces begin quarantined. Only successful validation changes the marker. Never reuse a stage. The dedicated parent allows three retained stages in the single-supervisor model. Preserve interrupted runs and obtain separate disposition before further attempts.
+4. **PM-04** • The ledger now separates the original submission, reviewed 908f5c0 baseline, corrected code tree, native run, raw log hashes and hosted results. The test checks retention of the reviewed baseline. Final publication is linked through #14 to avoid hashing a report containing its own commit.
+
+## Reproduction and limits
+
+Use the approved environment below. From the private source checkout run the installed Python interpreter with `scripts/check.py` and the installed `rba --repository .`. For focused tests use `python -B -m unittest tests.test_stab06_pm tests.test_stab06_custody` with only the reviewed source and src paths on PYTHONPATH. At d0234a8 use the same PM module without the later custody module. The 131072-byte mock used a disposable root, an index entry with an incorrect digest, substituted host and probe identities, and a mocked process launch that was never called. Do not launch the old staging implementation on live inputs.
+
+For the renewed probe use the original approved private runtime-final.json bytes and the same host and executable pins. Derive private/runtime-sizes.json only after each of the 6514 file hashes matches that index. Serialize the same names mapped to exact byte lengths with Python `json.dumps(sizes, sort_keys=True, separators=(',', ':')).encode()` and no trailing newline. Compare SHA-256 against the fixed SIZES constant. Never update the pin to accept a local difference. Run `python -B -S -m lab.windows_profile` with the reviewed base interpreter. Native probe 133b8e5 exited zero with Windows Blender 5.3.1, embedded 3.13.13 and auto-execution disabled. The probe code is unchanged in the tested tree. Independent post-exit reread confirmed the staged probe and all runtime hashes. Blender created 273 cache files in that disposable stage. Retained size was 882837595 bytes including generated files.
+
+The copy budget limits staged inputs. It does not impose a filesystem quota on generated caches or prevent creation of arbitrary new names by another same-user process. No hostile input qualification. The shared Linux diagnostic weakness was routed to STAB-04/09 in [Issue #14](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/issues/14#issuecomment-7726562034). Preserve the traceback regression during that separate change.
+
+## Isolation decision still required
+
+Read-only checks did not establish an approved VM manager, licensed guest or verified patch currency. Private findings and the precise CEO decision package remain outside Git. Prefer a separately licensed, patched, disposable Windows guest. No network adapter, host drives, clipboard, shared integration or passthrough. Provide immutable reviewed inputs, separate standard-user worker, supervisor and verifier, bounded virtual storage and sanitized offline evidence transfer. No system changes authorized.
+
+Before geometry, independently test denial of restricted synthetic file access, absent network route, child limits and cleanup, timeout, log overflow, memory exhaustion and scratch quota. Interrupt only a synthetic worker during save. Require restart, rejected partial output, byte-identical recovery, distinct-process reopen, sentinel and semantic checks, and replay denial. Preserve failures. PM review and exact CEO authorization precede these worker runs. Windows geometry and recovery, add-on execution and native crypto remain open. No pilot F or physics automation.
+
+---
+
+## Historical submission retained for traceability
+
 
 **HOLD.** Qualification branch only. No merge, deployment, operational grants or governance activation. Compare against #17, never merge that overlay. Local operator reviewed the source, isolated a separate clone with no hardlinks and kept the original main checkout clean. Git fsck and live ls-remote succeeded. The initial checkout tracked main 04c98be74963094f7e7599cd1ed0f0bf177ece74. PR heads #11–13, #15–17 agreed with Issue #14. See STAB-006_WINDOWS.json for exact inputs, build identities and log hashes. No change to the thirteen governing hashes, Linux binary manifest, archived doctrine, candidate release or dispatcher.
 
