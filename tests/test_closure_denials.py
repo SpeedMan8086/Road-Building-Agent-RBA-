@@ -57,7 +57,7 @@ class AuthorityRegression(unittest.TestCase):
         with closing(sqlite3.connect(self.path/"journal.sqlite")) as db, db:
             db.execute("""UPDATE records SET payload='{"state":"revoked",' || substr(payload,2)
                          WHERE kind='approval'""")
-        with self.assertRaises(LabError):
+        with patch("mutation.store.time.time", return_value=1001.0), self.assertRaises(LabError):
             self.store.claim(self.request)
 
     def test_retyped_history(self):
