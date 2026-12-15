@@ -10,7 +10,7 @@
   "geo/fixtures/levels.json": "ad20401cbbd1c775dabb1fbceaab9efe0db30cffa02b75a0a7e5966abe0e85cb",
   "geo/fixtures/raster.json": "6adcbf21ea131f687d02aab00d2ae7eae4b03bb3e89f1a22af4e59cefc87a1d3",
   "geo/fixtures/survey.json": "f300a018630295627dfefe805564c1f4249c9aa37c06a7dafd273d182e41a36b",
-  "geo/host.py": "fdceff69990395b0fadd63881fbb683e2e05bdcf43f908740e86017d0af44398",
+  "geo/host.py": "04f60477c88a7d438ae3d8ed5c5ea02057a32fe50466997e3168aa1f00a3cd17",
   "geo/plans.py": "c2519ed65c62cface5a4efaf50a9a51b68bd023cb0b0dc73599f687569da03e8",
   "geo/qualification.py": "404b17345f12aebbf31f4e5c9630190d5b76c99e8f467747904e699076167db4",
   "geo/sources.py": "8f63be8c5612858d61fca1f5d57eeaab302f722e065cc5df99c82a730880891d",

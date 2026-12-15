@@ -20,8 +20,8 @@ class WindowsProbe(unittest.TestCase):
                     build_time="02:50:58", python_executable="private", autoexec_enabled=False)
         line = "RBA_LAB_PROBE=" + json.dumps(data)
         dirty = "Traceback (most recent call last):\nModuleNotFoundError: missing\n" + line
-        # The original version parser by itself cannot attest clean startup.
-        self.assertEqual(validate_probe(dirty, data), data)
+        with self.assertRaises(LabError):
+            validate_probe(dirty, data)
         from lab.windows_profile import clean_probe
         self.assertEqual(clean_probe(0, line, "private"), data)
         for code, output in [(0, dirty), (1, line), (0, line + "\n" + line),

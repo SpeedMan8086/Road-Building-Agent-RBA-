@@ -82,7 +82,7 @@ def prepare(parent):
     store=Store.create(root/'authority')
     probe=stage(root/'preparation/probe','probe')
     if probe['returncode']!=0 or probe['failure']:raise LabError('Contained Blender probe failed')
-    write(root/'preparation/blender.json',validate_probe(probe['stdout'],read_json(ROOT/'lab/manifest.json')))
+    write(root/'preparation/blender.json',validate_probe(probe['stdout'],read_json(ROOT/'lab/manifest.json'),stderr=probe['stderr']))
     original=run_lab(Path('/usr/bin/blender'),root/'preparation')
     road=Path(original['workspace'])/'road001.blend'
     copy(road,root/'sources/road001.blend',digest(road))

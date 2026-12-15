@@ -19,22 +19,50 @@ CHECKS = {"counts", "coordinates", "face_indices_winding", "edge_incidence", "co
           "normals", "areas", "triangles", "identity_transform", "units", "artifact_identity"}
 
 
-def validate_probe(stdout, manifest):
+def validate_probe(stdout, manifest, *, stderr=""):
+    """Accept a single bounded probe record and only the pinned startup banner."""
     import json
-    lines = [line[len("RBA_LAB_PROBE="):] for line in stdout.splitlines() if line.startswith("RBA_LAB_PROBE=")]
+
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise LabError("Duplicate probe field")
+        return dict(pairs)
+
     try:
-        if len(lines) != 1:
-            raise LabError("Missing or ambiguous Blender probe")
-        data = json.loads(lines[0])
-        if (data["blender_version"] != manifest["blender_version"]
-                or data["embedded_python"] != manifest["embedded_python"]
-                or data["autoexec_enabled"] is not False):
-            raise LabError("Wrong Blender/Python version or unsafe auto-execution")
-        if not all(isinstance(data[key], str) and data[key] for key in
-                   ("build_hash", "build_date", "build_time", "platform", "architecture", "python_executable")):
-            raise LabError("Incomplete Blender probe")
-    except (ValueError, KeyError, TypeError) as exc:
-        raise LabError(f"Invalid Blender probe: {exc}") from exc
+        if (type(stdout) is not str or type(stderr) is not str or stderr
+                or len(stdout) > 65536 or len(stdout.encode("utf-8")) > 65536):
+            raise LabError("Unexpected probe streams")
+        version = manifest["blender_version"]
+        banner = f"Blender {version}"
+        if "build_date" in manifest:
+            banner += (f" (hash {manifest['build_hash']} built {manifest['build_date']}"
+                       f" {manifest['build_time']})")
+        marker = "RBA_LAB_PROBE="
+        lines = [line for line in stdout.replace("\r\n", "\n").split("\n") if line]
+        payload = [line for line in lines if line.startswith(marker)]
+        if len(payload) != 1 or lines not in (
+                payload, [banner, *payload], [*payload, banner],
+                [banner, *payload, "Blender quit"], [*payload, banner, "Blender quit"],
+                [*payload, "Blender quit"]):
+            raise LabError("Unrecognized probe transcript")
+        data = json.loads(payload[0][len(marker):], object_pairs_hook=unique)
+        strings = {"blender_version", "embedded_python", "build_hash", "build_date",
+                   "build_time", "platform", "architecture", "python_executable"}
+        if (type(data) is not dict or set(data) != strings | {"autoexec_enabled"}
+                or data["autoexec_enabled"] is not False
+                or any(type(data[k]) is not str or not data[k].strip()
+                       or not data[k].isprintable() for k in strings)
+                or data["blender_version"] != version
+                or data["embedded_python"] != manifest["embedded_python"]):
+            raise LabError("Invalid probe identity")
+        if "candidates" in manifest:
+            candidate = manifest["candidates"].get(data["platform"])
+            if not candidate or candidate["build_hash"] != data["build_hash"]:
+                raise LabError("Unapproved platform or build")
+        if any(data[k] != manifest[k] for k in strings if k in manifest):
+            raise LabError("Probe differs from the reviewed profile")
+    except (ValueError, KeyError, TypeError, RecursionError, AttributeError) as exc:
+        raise LabError("Invalid Blender probe") from exc
     return data
 
 
@@ -158,7 +186,9 @@ def run_lab(executable, output_parent, *, timeout=60, case="nominal"):
         probe = run("probe", [])
         if probe["returncode"] != 0:
             raise LabError("Blender probe failed")
-        report["blender"] = validate_probe((root/"probe.stdout.txt").read_text(encoding="utf-8"), manifest)
+        report["blender"] = validate_probe(
+            (root/"probe.stdout.txt").read_text(encoding="utf-8"), manifest,
+            stderr=(root/"probe.stderr.txt").read_text(encoding="utf-8"))
         create = run("create", [str(root), manifest["fixture_sha256"], case])
         if create["returncode"] != 0:
             raise LabError("Blender creation failed")

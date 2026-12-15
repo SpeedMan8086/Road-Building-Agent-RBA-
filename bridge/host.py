@@ -106,7 +106,7 @@ def inspect_fixture(config_path, request):
         record_process("probe",probe)
         if probe["returncode"]!=0 or probe["failure"]:
             raise LabError("Bounded Blender probe failed")
-        audit["blender"] = validate_probe(probe["stdout"],manifest)
+        audit["blender"] = validate_probe(probe["stdout"],manifest,stderr=probe["stderr"])
         write_json(workspace_file(workspace,"job.json"), {"request":requested,"limits":asdict(limits),"input_sha256":expected})
         report_path = workspace_file(workspace,"inspection.json")
         process = bounded_process(command(binary,"inspect",workspace), cwd=workspace, env=env,
