@@ -15,7 +15,7 @@ REQUEST_TYPE=ConstructionRequest
 
 def verify_code():
     base=engine.verify_code();pins=bounded_json(ROOT/'construction/script_pins.json',65536)
-    expected={str(p.relative_to(ROOT)) for p in (ROOT/'construction').rglob('*.py')}
+    expected={p.relative_to(ROOT).as_posix() for p in (ROOT/'construction').rglob('*.py')}
     expected.update(('construction/fixtures/specification.json','construction/fixtures/QUALIFICATION.md','scripts/construction_lab.py','scripts/check_construction.py'))
     if set(pins)!=expected:raise LabError('Incomplete construction pins')
     for name,digest in pins.items():
