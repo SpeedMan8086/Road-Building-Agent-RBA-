@@ -81,6 +81,8 @@ def transcript(step, script, work, code, output):
     if not re.fullmatch(r"00:[0-5][0-9]\.[0-9]{3}", time):
         raise LabError("Missing read time")
     expected = f' blend            | Read blend: "{work / "input.blend"}"\n'
+    if step in ("create_guard", "corrupt"):
+        expected += 'Info: Saved as "candidate.blend"\r\n'
     if code == 17:
         frames = ["Traceback (most recent call last):"]
         if step == "limit":
@@ -98,6 +100,15 @@ def transcript(step, script, work, code, output):
     expected += "Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)\n\nBlender quit\n"
     if actual != expected:
         raise LabError("Unexpected Blender diagnostic")
+
+
+def check_guard_materials(snapshot):
+    materials = snapshot["materials"]
+    if (len(materials) != 2 or materials[0]["name"] != "Material"
+            or materials[0]["properties"]["use_fake_user"] is not True
+            or materials[1]["name"] != "Protected_Material"
+            or materials[1]["properties"]["use_fake_user"] is not False):
+        raise LabError("Guard material retention mismatch")
 
 
 def check_fault(baseline, snapshot):
@@ -209,6 +220,7 @@ class _Trial:
             job["baseline_revision"] = revision(baseline)
         proc = self._run(mode, root, job, source, baseline)
         snapshot = bounded_json(root / "snapshot.json", LIMITS["report_bytes"])
+        check_guard_materials(snapshot)
         result = bounded_json(root / "validation.json", LIMITS["report_bytes"])
         expected = (qualify_source(snapshot, True) if mode == "source"
                     else validate(baseline, snapshot, changed=mode == "candidate"))
