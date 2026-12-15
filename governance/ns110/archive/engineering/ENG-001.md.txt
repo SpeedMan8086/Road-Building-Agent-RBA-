@@ -1,0 +1,14 @@
+# ENG-001 — Repository foundation and engineering baseline
+Issuer: RBA Project Management; CEO authorized foundation development on 2026-12-14.
+Status: ready for Codex after foundation review/merge; this document is not a running Codex job.
+Goal: establish coherent testable repository skeleton for a persistent RBA. Read AGENTS.md and all governing docs.
+
+Deliverables:
+1. Review existing repository and codex/python-workflow-smoke branch if available; preserve it and main. Reuse proven work only after inspection. Create dedicated engineering branch.
+2. Create minimal Python package src/rba, pyproject.toml, tests, fixtures, scripts, reports and CI configuration. Pin compatible Python/dependencies or document why pending; avoid speculative frameworks. Add .gitignore for credentials, large production assets, generated output and local state.
+3. Implement a minimal doctrine loader and typed placeholder/read-only tool interface; fail closed for mutation. Test missing/invalid doctrine and denied writes. Do not claim runtime policy is complete.
+4. Establish reproducible setup/test instructions and architecture decisions for Windows and cloud. Describe pinned headless Blender setup plan for ENG-002/003. If Blender already available, optional synthetic smoke test clearly labeled; no production scene.
+5. Run tests, lint where configured, record exact commands and results, report failures, gaps, changed files, commit and next directive. Save reports/ENG-001_COMPLETION_REPORT.md.
+6. Submit pull request for management review; no self-merge or deployment.
+
+Acceptance: repository install/test reproducible, documented architecture respects North Star, clear test evidence, no protected or production file changes, no secrets, no unrestricted model execution. No paid API or real-world construction authorized. Do not implement full autonomy in ENG-001.
