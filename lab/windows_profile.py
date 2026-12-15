@@ -1,6 +1,9 @@
 """STAB-06 preflight only. No fixture launch, dispatch or policy changes."""
 import ctypes as c
+import hashlib
 import json
+import threading
+import time
 import os
 from pathlib import Path
 import shutil
@@ -8,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-from lab.contracts import LabError, digest, reject_links
+from lab.contracts import LabError, digest, open_input, reject_links
 from lab.runner import validate_probe
 
 EXPECTED = dict(blender_version="5.3.1", embedded_python="3.13.13", platform="Windows",
@@ -19,6 +22,50 @@ PROBE = "633232af7356bb509bd0da9ba6145b1ed061f59dc7b8a7a082a70e8ecf50faf9"
 PYTHON = "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
 
 
+def runtime_index(path):
+    with open_input(path, 1024 * 1024) as stream:
+        raw = stream.read(1024 * 1024 + 1)
+    if hashlib.sha256(raw).hexdigest() != TREE:
+        raise LabError("Unreviewed runtime index")
+    return json.loads(raw)
+
+
+def capture(child, log, timeout):
+    """Drain only a fixed amount. The job disallows further descendants."""
+    deadline = time.monotonic() + timeout
+    done = threading.Event()
+    data = bytearray()
+
+    def read():
+        while len(data) <= 65536:
+            chunk = child.stdout.read1(min(4096, 65537 - len(data)))
+            if not chunk:
+                break
+            data.extend(chunk)
+        done.set()
+
+    reader = threading.Thread(target=read, daemon=True)
+    try:
+        reader.start()
+        if not done.wait(timeout):
+            raise LabError("Probe timeout or pipe failure")
+        if len(data) > 65536:
+            raise LabError("Probe excessive output")
+        try:
+            return child.wait(timeout=max(0, deadline - time.monotonic()))
+        except subprocess.TimeoutExpired as exc:
+            raise LabError("Probe timeout after pipe close") from exc
+    finally:
+        if child.poll() is None:
+            child.kill()
+            child.wait(timeout=5)
+        reader.join(timeout=5)
+        if reader.is_alive():
+            raise LabError("Probe pipe cleanup failed")
+        with log.open("xb") as stream:
+            stream.write(data[:65536])
+
+
 def clean_probe(code, combined, embedded):
     if code or len(combined) > 65536:
         raise LabError("Failed or excessive Windows probe")
@@ -27,7 +74,15 @@ def clean_probe(code, combined, embedded):
             "Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)", "Blender quit"
         ):
             raise LabError("Unexpected startup diagnostics")
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise LabError("Duplicate probe field")
+        return dict(pairs)
+
     data = validate_probe(combined, EXPECTED)
+    for line in combined.splitlines():
+        if line.startswith("RBA_LAB_PROBE="):
+            json.loads(line.partition("=")[2], object_pairs_hook=unique)
     if data != dict(EXPECTED, python_executable=str(embedded)):
         raise LabError("Unexpected Windows build or Python path")
     return data
@@ -76,12 +131,13 @@ def preflight():
     index = reject_links(root / "private/runtime-final.json")
     script = Path(__file__).parent / "blender/probe.py"
     if (sys.platform != "win32" or digest(sys.executable) != PYTHON
-            or digest(index) != TREE or digest(script) != PROBE):
+            or digest(script) != PROBE):
         raise LabError("Unreviewed host, tree or probe")
+    files = runtime_index(index)
     work = Path(tempfile.mkdtemp(dir=reject_links(root / "engineering_artifacts")))
     # Never load stale caches or user files from a previous launch.
     runtime = work / "runtime"
-    for name, expected in json.loads(index.read_bytes()).items():
+    for name, expected in files.items():
         src = reject_links(root / "runtime" / name)
         target = runtime / name
         target.parent.mkdir(exist_ok=True, parents=True)
@@ -98,15 +154,16 @@ def preflight():
         (work / key).mkdir()
         env[key] = str(work / key)
     job = join_job()
-    with (work / "probe.log").open("xb") as log:
-        result = subprocess.run([str(runtime / "blender.exe"), "--background", "--factory-startup",
-                                 "--disable-autoexec", "--offline-mode", "--threads", "1",
-                                 "--python-exit-code", "17", "--python", str(script)],
-                                cwd=work, env=env, timeout=60, stdin=subprocess.DEVNULL,
-                                stdout=log, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
+    command = [str(runtime / "blender.exe"), "--background", "--factory-startup",
+               "--disable-autoexec", "--offline-mode", "--threads", "1",
+               "--python-exit-code", "17", "--python", str(script)]
+    with subprocess.Popen(command, cwd=work, env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          creationflags=subprocess.CREATE_NO_WINDOW) as child:
+        code = capture(child, work / "probe.log", 60)
     with (work / "probe.log").open("rb") as log:
         output = log.read(65537).decode("utf-8")
-    clean_probe(result.returncode, output, runtime / "5.3/python/bin/python.exe")
+    clean_probe(code, output, runtime / "5.3/python/bin/python.exe")
     print(json.dumps(dict(EXPECTED, log_sha256=digest(work / "probe.log"), probe_only=True)))
 
 
