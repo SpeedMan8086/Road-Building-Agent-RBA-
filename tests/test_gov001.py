@@ -17,9 +17,14 @@ from governance.rehearsal import CONTEXT, Custodian, FAULTS, Interrupted, Rehear
 from governance.review import BUNDLE, POLICY, digest, encode, protection, reconstruct
 
 
-def fresh_worker(lab,pipe):
-    # Fork inherits the independently held witness, never the private key
-    # in a served interface. Exercise fresh startup, not an activation API.
+def fresh_worker(state,root,pipe):
+    # A new interpreter gets only the host's verification context.
+    operator=Custodian.__new__(Custodian)
+    vars(operator).update(state)
+    lab=Rehearsal.__new__(Rehearsal)
+    lab.operator=operator
+    lab.root=root
+    lab.pointer=root/'pointer.json'
     pipe.send((os.getpid(),lab.startup()))
     pipe.close()
 
@@ -109,30 +114,43 @@ class Migration(unittest.TestCase):
         print('GOV_CRYPTO',ssl.OPENSSL_VERSION,flush=True)
         print('GOV_SWITCH',os.getpid(),digest(pair[0]),digest(self.lab.pointer.read_bytes()),flush=True)
 
+    def restart(self,expected):
+        ctx=multiprocessing.get_context('spawn')
+        reader,writer=ctx.Pipe(duplex=False)
+        state={k:vars(self.owner)[k] for k in ('public','revoked_keys','revoked_decisions',
+                                               'db','record','files','code','key_id','witness')}
+        # Re-evaluate durable state independently, without inheriting a prior latch.
+        state['hold']=False
+        child=ctx.Process(target=fresh_worker,args=(state,self.lab.root,writer))
+        child.start()
+        writer.close()
+        child.join(20)
+        if child.is_alive():
+            child.kill()
+            child.join()
+        self.assertEqual(child.exitcode,0)
+        pid,result=reader.recv()
+        reader.close()
+        self.assertEqual(result,expected)
+        return pid
+
     def test_interruptions(self):
         for seq,fault in enumerate(FAULTS,1):
             pair=self.grant()
             with self.assertRaises(Interrupted):
                 self.lab.switch(*pair,fault=fault)
-            ctx=multiprocessing.get_context('fork')
-            reader,writer=ctx.Pipe(duplex=False)
-            child=ctx.Process(target=fresh_worker,args=(self.lab,writer))
-            child.start()
-            writer.close()
-            child.join(10)
-            self.assertEqual(child.exitcode,0)
-            pid,state=reader.recv()
-            reader.close()
-            self.assertEqual(state,'quarantine')
-            print('GOV_RESTART',fault,pid,state,flush=True)
+            pid=self.restart('quarantine')
+            print('GOV_RESTART',fault,pid,'quarantine',flush=True)
             self.assertEqual(self.lab.startup(),'quarantine')
             self.lab.isolate()
             with self.assertRaises(ValueError):
                 self.lab.switch(*pair)
             self.assertEqual(len(self.owner.history()[0]),seq)
-            print('GOV_FAULT',fault,seq,digest(pair[0]),self.lab.startup(),flush=True)
+            print('GOV_FAULT',fault,seq,digest(pair[0]),self.lab.startup(),self.owner.witness,digest(self.lab.pointer.read_bytes()),flush=True)
         self.lab.switch(*self.grant())
         self.assertEqual(len(self.owner.history()[0]),7)
+        print('GOV_RECOVERED',self.restart('simulated'),self.owner.witness,
+              digest(self.lab.pointer.read_bytes()),flush=True)
         self.assertEqual(self.lab.startup(),'simulated')
 
     def test_state_and_journal(self):
