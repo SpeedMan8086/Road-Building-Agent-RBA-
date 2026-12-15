@@ -1,6 +1,8 @@
 """Synthetic diagnostics only. Never start Blender or read workstation artifacts."""
 from pathlib import Path
 import unittest
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from lab.contracts import LabError
 from lab.windows_native import diagnostics
@@ -29,7 +31,7 @@ class NativeLogs(unittest.TestCase):
         log = sample(Path("test lab/coordinate_shift"), "verify")
         for extra in ("WARNING: extra", "warning: extra", "unrelated", "Warning: extra"):
             with self.subTest(extra=extra), self.assertRaises(LabError):
-                diagnostics("coordinate_shift", 17, ["coordinates"], extra + "\n" + log)
+                diagnostics(Path("test lab/coordinate_shift"), "verify", 17, ["coordinates"], extra + "\n" + log)
 
     def test_complete_transcripts(self):
         from lab.windows_native import validate_transcript
