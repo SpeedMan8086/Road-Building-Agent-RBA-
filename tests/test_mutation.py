@@ -31,7 +31,7 @@ def snapshot():
         {'name':'RBA_LAB_Road_001','properties':{'location':[0,0,0],'rotation_euler':[0,0,0],'scale':[1,1,1]},
          'mesh':{'vertices':[{'co':v} for v in vs],'edges':[{'indices':v} for v in edges],
                  'faces':[{'indices':v} for v in faces],'uv':[]},
-         'derived':{'topology':topology(22,edges,faces),'triangles':[[0,1,2]]*20,
+         'derived':{'topology':topology(22,edges,faces),'triangles':[t for a,b,c,d in faces for t in ([a,b,c],[a,c,d])],
                     'face_areas':[1]*10,'triangle_areas':[1]*20,
                     'face_normals':[[0,0,1]]*10,'triangle_normals':[[0,0,1]]*20}}]}
 
@@ -121,6 +121,21 @@ class AuthorizationTests(unittest.TestCase):
 
 
 class MutationValidationTests(unittest.TestCase):
+    def test_coverage_and_scene_required(self):
+        for tris in ([[0,1,3]]*20, [[0,1,3],[0,1,2]], [[0,1,3],[2,3,0]], [[0,1,4],[0,3,2]]):
+            source=snapshot()
+            source['objects'][0]['derived']['triangles'][:len(tris)]=tris
+            with self.subTest(tris=tris),self.assertRaises(LabError):
+                qualify_source(source,False)
+        for scenes in ([],[{'units':{'system':'METRIC','scale_length':True,'length_unit':'METERS'}}]):
+            source=snapshot()
+            source['scenes']=scenes
+            with self.subTest(scenes=scenes),self.assertRaises(LabError):
+                qualify_source(source,False)
+        source=snapshot()
+        source['objects'][0]['derived']['triangles'][:2]=[[1,3,2],[2,0,1]]
+        self.assertEqual(qualify_source(source,False)['status'],'passed')
+
     def test_reopen_evidence_must_be_complete(self):
         source=snapshot()
         for key in ("face_areas","triangle_areas","face_normals","triangle_normals"):

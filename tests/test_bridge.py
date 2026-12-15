@@ -50,6 +50,13 @@ class BridgeTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root=Path(temp.name)
 
+    def test_inconsistent_triangle_or_measurement(self):
+        for field,value in (("triangles",[[0,0,1]]),("triangles",[[0,2,1]]),("face_areas",[True])):
+            result=triangle_result("a"*64)
+            result["objects"][0]["mesh"][field]=value
+            with self.subTest(field=field,value=value),self.assertRaises(LabError):
+                validate_result(result,InspectionRequest(FixtureID.ROAD),"a"*64,Limits())
+
     def test_typed_requests_and_mutation_denial(self):
         self.assertEqual(request_dict(InspectionRequest(FixtureID.ROAD)),{'fixture_id':'road001','mode':'stored'})
         for request in ({'fixture_id':'road001','mode':'stored'},InspectionRequest('road001'),None):
