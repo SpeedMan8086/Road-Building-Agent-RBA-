@@ -142,3 +142,8 @@ class Corrections(unittest.TestCase):
         self.assertIn("908f5c0b7f1430d961a048b981584f72a309b355", ledger["history"])
         self.assertEqual(ledger["history"]["908f5c0b7f1430d961a048b981584f72a309b355"]
                          ["local"]["passed"], 192)
+
+    def test_blank_optional_metadata(self):
+        (self.root / "sample.py").write_text("bl_info={'name':'ok','author':'','doc_url':''}")
+        record, = reader.inventory([self.root])["addons"]
+        self.assertEqual(record["metadata"], {"name": "ok"})
