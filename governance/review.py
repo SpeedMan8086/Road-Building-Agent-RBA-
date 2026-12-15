@@ -84,13 +84,27 @@ def reconstruct():
 
 def protection(operation,target,graph,approved):
     """Undirected closure covers incoming uses of shared mutable data."""
-    if operation!='inspect_for_protection' or target not in approved or target not in graph:
+    def identifier(value):
+        return (type(value) is str and 1 <= len(value) <= 128
+                and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', value) is not None)
+
+    if (type(operation) is not str or operation != 'inspect_for_protection'
+            or not identifier(target) or type(graph) is not dict or not 1 <= len(graph) <= 128
+            or type(approved) not in (tuple, list, set, frozenset)
+            or not 1 <= len(approved) <= 128
+            or not all(map(identifier, approved)) or not all(map(identifier, graph))):
         return False
-    if not 1<=len(graph)<=128:
+    for node in graph.values():
+        if (type(node) is not tuple or len(node) != 2
+                or type(node[0]) is not str or node[0] not in ('visual','physics','unknown')
+                or type(node[1]) is not tuple or len(node[1]) > 128
+                or not all(map(identifier, node[1]))):
+            return False
+    if target not in approved or not set(approved) <= graph.keys():
         return False
     edges={k:set() for k in graph}
-    for key,node in graph.items():
-        if type(node)!=tuple or len(node)!=2 or type(node[1])!=tuple or len(node[1])>128:
+    for key, node in graph.items():
+        if len(set(node[1])) != len(node[1]):
             return False
         for other in node[1]:
             if other not in graph:
