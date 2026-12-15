@@ -15,7 +15,8 @@ from bridge.contracts import LabError
 from geo.plans import Conflict,GUARD,ALIAS,fuse
 from geo.spatial import TIES,register
 from boundary.geometry import BoundaryFit
-from references.intake import LAB,Intake
+from references.intake import LAB,Intake,verify_admission
+from mutation.contracts import revision
 from references.adapters import Mosaic,points,parse_tile
 from references.plans import plan,dependencies
 from references.qualification import numerical
@@ -30,6 +31,47 @@ def local(root,grant=LAB.processing):
 
 
 class IntakeTests(unittest.TestCase):
+    def test_clock_before_open(self):
+        grant=replace(LAB.processing,expires=1)
+        with patch('references.intake.time') as clock, patch('references.intake.regular_file',side_effect=AssertionError) as opened:
+            clock.time.return_value=math.nan
+            with self.subTest(expired=True), self.assertRaises(LabError):
+                LAB.authorize('survey.csv','b','derive',grant)
+            for value in (math.nan,math.inf,-math.inf,-1,True,None,'0',2**53):
+                clock.time.return_value=value
+                with self.subTest(value=value), self.assertRaises(LabError):
+                    LAB.batch('b')
+            for error in (OSError,OverflowError,ValueError):
+                clock.time.side_effect=error
+                with self.subTest(error=error), self.assertRaises(LabError):
+                    LAB.batch('b')
+            opened.assert_not_called()
+
+    def test_receipt_time_at_both_boundaries(self):
+        receipt=LAB.receive('survey.csv','b')
+        data,fresh=LAB.batch('b')
+        now='2025-01-01T00:00:00+00:00'
+        future='2090-01-01T00:00:00+00:00'
+        with patch('references.intake.time') as clock, patch.object(LAB,'batch',return_value=(data,fresh)):
+            clock.time.return_value=1735689600
+            record=dict(fresh,utc=dict.fromkeys(LAB.sources,now))
+            self.assertEqual(verify_admission('b',record,revision(record)),revision(fresh['scope']))
+            self.assertEqual(LAB.admit(replace(receipt,received_utc=now),'b','derive'),receipt.payload)
+            for stamp in (future,'2025-02-30T00:00:00+00:00',now.replace('T',' '),None):
+                record['utc']['survey.csv']=stamp
+                with self.subTest(admit=stamp), self.assertRaises(LabError):
+                    LAB.admit(replace(receipt,received_utc=stamp),'b','derive')
+                with self.subTest(verify=stamp), self.assertRaises(LabError):
+                    verify_admission('b',record,revision(record))
+            record['utc']['survey.csv']=future
+            for value in (math.nan,math.inf):
+                clock.time.return_value=value
+                with self.subTest(late=value), self.assertRaises(LabError):
+                    verify_admission('b',record,revision(record))
+            clock.time.return_value=LAB.processing.expires
+            with self.assertRaises(LabError):
+                LAB.authorize('survey.csv','b','derive',LAB.processing)
+
     def test_preopen(self):
         with patch('references.intake.regular_file') as opened:
             for name in ('foo.csv','survey.csv:stream','../levels.csv','/levels.csv','https://sample'):
