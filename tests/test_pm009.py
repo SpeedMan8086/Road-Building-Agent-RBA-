@@ -53,6 +53,8 @@ class PMTests(unittest.TestCase):
             self.assertEqual(sample['centers'],[[(90 if t=='west' else 120)+10*j,210-10*i] for i,j,w in cells])
             self.assertEqual(sample['source_sha256'],LAB.sources[t+'.xml'].checksum)
             self.assertEqual(sample['blocked'],{(140,160):'nodata',(110,175):'grade break'}.get(p))
+        for row in json.loads(path.read_text()):
+            print('PM_SAMPLE',json.dumps(row,sort_keys=True),flush=True)
         with self.assertRaises(LabError):
             grid.sample((151,150))
 
@@ -68,6 +70,8 @@ class PMTests(unittest.TestCase):
             self.assertEqual(saved['parameters']['admission_sha256'],plan(name)['admission_sha256'])
             audit=saved['admission']
             self.assertEqual(revision(audit),saved['receipt_sha256'])
+            print('PM_RECEIPT',case,saved['parameters']['admission_sha256'],saved['receipt_sha256'],
+                  json.dumps(audit['utc'],sort_keys=True),flush=True)
             self.assertEqual(audit['case'],case)
             self.assertEqual(revision(audit['scope']),saved['parameters']['admission_sha256'])
             self.assertEqual(audit['scope']['processing'],revision(vars(LAB.processing)))
