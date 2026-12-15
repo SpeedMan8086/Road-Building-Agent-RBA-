@@ -6,7 +6,9 @@ import threading
 import time
 import os
 from pathlib import Path
-import shutil
+import re
+from contextlib import contextmanager
+from pathlib import PureWindowsPath
 import subprocess
 import sys
 import tempfile
@@ -125,26 +127,159 @@ def join_job():
     return job
 
 
+SIZES = "f289d3f1353d7343e874b99f11c06abbdf9d215fe914ae0b2af1db4b81a02e99"
+TOTAL = 875004391
+MAX_FILE = 127372248
+PROBE_BYTES = 708
+
+
+def validate_plan(files, sizes):
+    if (type(files) is not dict or type(sizes) is not dict or not 0 < len(files) <= 6514
+            or files.keys() != sizes.keys()):
+        raise LabError("Invalid runtime inventory")
+    seen = set()
+    total = 0
+    for name, sha in files.items():
+        size = sizes[name]
+        if (type(name) is not str or not name.isascii() or len(name) > 200
+                or name.lower() in seen or type(sha) is not str
+                or not re.fullmatch("[a-f0-9]{64}", sha)
+                or type(size) is not int or not 0 <= size <= MAX_FILE):
+            raise LabError("Invalid file specification")
+        for part in name.split("/"):
+            if (part in ("", ".", "..") or part.endswith((".", " "))
+                    or re.search(r'[\\:*?"<>|\x00-\x1f]', part)
+                    or PureWindowsPath(part).is_reserved()):
+                raise LabError("Noncanonical runtime path")
+        seen.add(name.lower())
+        total += size
+        if total > TOTAL:
+            raise LabError("Runtime exceeds staging budget")
+    return total
+
+
+def copy_verified(source, target, size, sha):
+    if type(size) is not int or not 0 <= size <= MAX_FILE:
+        raise LabError("Invalid file size")
+    with open_input(source, size) as reader:
+        before = os.fstat(reader.fileno())
+        if before.st_size != size:
+            raise LabError("Unexpected runtime input size")
+        remaining = size
+        result = hashlib.sha256()
+        with reject_links(target).open("xb") as writer:
+            while remaining:
+                block = reader.read(min(remaining, 1024 * 1024))
+                if not block:
+                    raise LabError("Truncated runtime input")
+                result.update(block)
+                writer.write(block)
+                remaining -= len(block)
+            if (reader.read(1) or result.hexdigest() != sha
+                    or not os.path.samestat(before, reject_links(source).lstat())):
+                raise LabError("Runtime input changed")
+
+
+@contextmanager
+def staging(parent):
+    # Failed and interrupted attempts stay private and are never reused.
+    area = reject_links(parent / "probe-staging")
+    area.mkdir(exist_ok=True)
+    if sum(1 for _ in area.iterdir()) >= 3:
+        raise LabError("Retained stage limit reached, review required")
+    work = Path(tempfile.mkdtemp(dir=area))
+    marker = work / "QUARANTINED"
+    marker.touch(exist_ok=False)
+    yield work
+    marker.rename(work / "VERIFIED")
+
+
+class Custody:
+    """Keep Windows handles alive independently of the CRT file descriptor limit."""
+
+    def __enter__(self):
+        if sys.platform != "win32":
+            raise LabError("Windows custody required")
+        api = self.api = c.WinDLL("kernel32", use_last_error=True)
+        api.CreateFileW.argtypes = (c.c_wchar_p, c.c_uint32, c.c_uint32, c.c_void_p,
+                                    c.c_uint32, c.c_uint32, c.c_void_p)
+        api.CreateFileW.restype = c.c_void_p
+        api.CloseHandle.argtypes = (c.c_void_p,)
+        self.handles = []
+        self.folders = set()
+        return self
+
+    def __exit__(self, *args):
+        for handle in reversed(self.handles):
+            self.api.CloseHandle(handle)
+
+    def _hold(self, path, directory):
+        # OPEN_EXISTING, no reparse traversal on final component. Directories
+        # allow child creation but cannot be renamed. Files share only reads.
+        handle = self.api.CreateFileW(str(reject_links(path)), 0x80 if directory else 0x80000000,
+                                      3 if directory else 1, None, 3,
+                                      0x00200000 | (0x02000000 if directory else 0), None)
+        if handle == c.c_void_p(-1).value:
+            raise c.WinError(c.get_last_error())
+        self.handles.append(handle)
+        if path.lstat().st_file_attributes & 0x400:
+            raise LabError("Reparse point in staged runtime")
+
+    def directory(self, path):
+        if path not in self.folders:
+            self._hold(path, True)
+            if not path.is_dir():
+                raise LabError("Invalid stage directory")
+            self.folders.add(path)
+
+    def file(self, path, size, sha):
+        self._hold(path, False)
+        with open_input(path, size) as stream:
+            if (os.fstat(stream.fileno()).st_size != size
+                    or hashlib.file_digest(stream, "sha256").hexdigest() != sha):
+                raise LabError("Staged bytes changed")
+
+
 def preflight():
-    """Run once as a disposable process in the private lab layout."""
     root = Path(__file__).resolve().parents[2]
-    index = reject_links(root / "private/runtime-final.json")
-    script = Path(__file__).parent / "blender/probe.py"
-    if (sys.platform != "win32" or digest(sys.executable) != PYTHON
-            or digest(script) != PROBE):
-        raise LabError("Unreviewed host, tree or probe")
-    files = runtime_index(index)
-    work = Path(tempfile.mkdtemp(dir=reject_links(root / "engineering_artifacts")))
-    # Never load stale caches or user files from a previous launch.
-    runtime = work / "runtime"
-    for name, expected in files.items():
-        src = reject_links(root / "runtime" / name)
-        target = runtime / name
-        target.parent.mkdir(exist_ok=True, parents=True)
-        with src.open("rb") as reader, target.open("xb") as writer:
-            shutil.copyfileobj(reader, writer)
-        if digest(target) != expected:
-            raise LabError("Runtime content changed")
+    if sys.platform != "win32" or digest(sys.executable) != PYTHON:
+        raise LabError("Unreviewed host")
+    files = runtime_index(root / "private/runtime-final.json")
+    with open_input(root / "private/runtime-sizes.json", 512 * 1024) as stream:
+        raw = stream.read(512 * 1024 + 1)
+    if hashlib.sha256(raw).hexdigest() != SIZES:
+        raise LabError("Unreviewed size index")
+    sizes = json.loads(raw)
+    if validate_plan(files, sizes) != TOTAL or len(files) != 6514:
+        raise LabError("Incomplete runtime")
+    job = join_job()
+    parent = reject_links(root / "engineering_artifacts")
+    with staging(parent) as work, Custody() as custody:
+        for folder in (root, parent, work.parent, work):
+            custody.directory(folder)
+        runtime = work / "runtime"
+        runtime.mkdir()
+        custody.directory(runtime)
+        script = work / "probe.py"
+        copy_verified(Path(__file__).parent / "blender/probe.py", script, PROBE_BYTES, PROBE)
+        custody.file(script, PROBE_BYTES, PROBE)
+        for name, sha in files.items():
+            target = runtime / name
+            folder = runtime
+            for part in name.split("/")[:-1]:
+                folder /= part
+                if folder not in custody.folders:
+                    folder.mkdir()
+                    custody.directory(folder)
+            copy_verified(root / "runtime" / name, target, sizes[name], sha)
+            custody.file(target, sizes[name], sha)
+        if {p.relative_to(runtime).as_posix() for p in runtime.rglob("*") if not p.is_dir()} != set(files):
+            raise LabError("Unexpected staged runtime entries")
+        result = launch_probe(work, runtime, script)
+    print(json.dumps(result))
+
+
+def launch_probe(work, runtime, script):
     env = {key: os.environ[key] for key in ("SYSTEMROOT", "WINDIR", "SYSTEMDRIVE")}
     env.update(PATH=str(runtime) + ";" + env["SYSTEMROOT"] + "\\System32",
                PYTHONNOUSERSITE="1", OMP_NUM_THREADS="1")
@@ -164,7 +299,7 @@ def preflight():
     with (work / "probe.log").open("rb") as log:
         output = log.read(65537).decode("utf-8")
     clean_probe(code, output, runtime / "5.3/python/bin/python.exe")
-    print(json.dumps(dict(EXPECTED, log_sha256=digest(work / "probe.log"), probe_only=True)))
+    return dict(EXPECTED, log_sha256=digest(work / "probe.log"), probe_only=True)
 
 
 if __name__ == "__main__":
