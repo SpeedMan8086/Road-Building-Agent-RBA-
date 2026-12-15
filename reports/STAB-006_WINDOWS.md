@@ -2,6 +2,14 @@
 
 **HOLD.** Qualification branch only. No merge, deployment, operational grants or governance activation. Compare against #17, never merge that overlay. Local operator reviewed the source, isolated a separate clone with no hardlinks and kept the original main checkout clean. Git fsck and live ls-remote succeeded. The initial checkout tracked main 04c98be74963094f7e7599cd1ed0f0bf177ece74. PR heads #11–13, #15–17 agreed with Issue #14. See STAB-006_WINDOWS.json for exact inputs, build identities and log hashes. No change to the thirteen governing hashes, Linux binary manifest, archived doctrine, candidate release or dispatcher.
 
+## Follow-up • Windows probe bounds and CI
+
+The first review package below records the edc72ee submission. This addendum supersedes its probe log limitation and CI trigger status. No change to approval gates.
+
+- W5 P1, Windows engineering. At ba5f79bacbc68c98b57fbe2aec28d41a1c59a2c5 the synthetic duplicate auto-execution field was accepted when its last value was false. Code review also found a second index read after hashing and unbounded disk logging before the size check. The new snapshot and capture tests required missing interfaces. Pre-correction unittest log SHA-256 c3b3dcf40afd1296a00dd186394740aef4f9eb65d77836755bbf5540510244f5.
+- 5124bbd0ff7822bed608b125fd7d8cad8e48dd17 rejects duplicate probe keys, hashes and parses one bounded snapshot, and caps combined output during execution. Real synthetic child tests cover 65536 bytes, overflow and timeout. The fresh job-bound Blender 5.3.1 probe exited zero, auto-execution disabled, log SHA-256 000bfeef0b3ae2b814a2cd5929d268cb1524955b3dfeefc79365f58aeb9ed02c. Only the probe stream is capped. Filesystem quotas, network isolation and independent review remain open.
+- 78cd2629c4d0201b3cd3cb9c82e355ec73568316 extends the existing read-only workflow push filter to this qualification branch. No runner, dependency or permission changes. Local installed Python suite passed 192 of 210 with the same 18 skips. Log SHA-256 028ef60a738134b3cc04d38b03820e098d946282a5fd40c1792beb8931902db2. Hosted status and exact report-head evidence belong in Issue #14.
+
 ## Evidence and defects
 
 | Windows run | Passed | Error | Skipped |
