@@ -55,18 +55,44 @@ def command(work, stage, token):
             str(work), FIXTURE, token]
 
 
-def diagnostics(case, code, errors, output):
-    expected = "ValueError: Synthetic road validation failed: coordinates"
-    if case == "nominal" and code == 0 and errors == []:
-        if not re.search(r"traceback|error|exception|warning|failed", output, re.I):
-            return
-    if (case == "coordinate_shift" and code == 17 and errors == ["coordinates"]
-            and output.splitlines().count(expected) == 1):
-        bad = [line for line in output.splitlines() if line != expected and
-               re.search(r"\w+Error:|ModuleNotFound|ImportError|Warning:", line)]
-        if not bad and output.count("Traceback (most recent call last)") <= 1:
-            return
-    raise LabError("Process and measured failure disagree")
+def validate_transcript(work, stage, output):
+    """Exact observed Blender 5.3.1 Windows transcript, except read time and stage path."""
+    if (work.name not in CASES or stage not in ("create", "verify")
+            or type(output) is not str or len(output.encode("utf-8")) > 65536):
+        raise LabError("Unexpected output context")
+    banner = "Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)"
+    end = f"{banner}\n\nBlender quit\n"
+    if stage == "create":
+        expected = 'Info: Saved as "road001.blend"\r\n' + end
+    else:
+        time, _, output = output.partition(" ")
+        if not re.fullmatch(r"00:[0-5][0-9]\.[0-9]{3}", time):
+            raise LabError("Missing or invalid Blender read time")
+        expected = f' blend            | Read blend: "{work / "road001.blend"}"\n'
+        if work.name == "coordinate_shift":
+            script = work.parent / "fixed/lab/blender/verify_road.py"
+            traceback = [
+                "Traceback (most recent call last):",
+                f'  File "{script}", line 106, in <module>',
+                "    main()",
+                "    ~~~~^^",
+                f'  File "{script}", line 103, in main',
+                '    raise ValueError("Synthetic road validation failed: " + ", ".join(errors))',
+                "ValueError: Synthetic road validation failed: coordinates",
+            ]
+            expected += "\r\n".join(traceback) + "\r\n\n"
+            expected += f"Error: script failed, file: '{script}', exiting.\n"
+        expected += end
+    if output != expected:
+        raise LabError("Unexpected native Blender transcript")
+
+
+def diagnostics(work, stage, code, errors, output):
+    validate_transcript(work, stage, output)
+    refusal = work.name == "coordinate_shift" and stage == "verify"
+    if (type(code) is not int or code != (17 if refusal else 0)
+            or errors != (["coordinates"] if refusal else [])):
+        raise LabError("Process and measured failure disagree")
 
 
 def inventory(root, maximum=256 * 1024**2):
@@ -136,7 +162,7 @@ def one_case(base, case, custody):
     before = inventory(work)
     custody.file(sentinel, sentinel.stat().st_size, before["protected.txt"])
     pid, code, log = run_process(work, "create", case)
-    diagnostics("nominal", code, [], log)
+    diagnostics(work, "create", code, [], log)
     created = inventory(work)
     blend = workspace_file(work, "road001.blend", existing=True)
     sha = created["road001.blend"]
@@ -153,7 +179,7 @@ def one_case(base, case, custody):
     report = validate_result(read_json(work / "verify.json"), "verify", blend, sha, fixture)
     if report["pid"] != other:
         raise LabError("Verifier mismatch")
-    diagnostics(case, rc, report["errors"], output)
+    diagnostics(work, "verify", rc, report["errors"], output)
     check_measurements(report, fixture, case)
     wanted = {"fixture.json", "protected.txt", "create.json", "verify.json",
               "create.log", "verify.log", "road001.blend", "create", "verify"}

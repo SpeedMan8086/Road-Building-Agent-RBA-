@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tests.test_native_logs import sample
 from lab.contracts import LabError, digest
 from lab import windows_native as native
 
@@ -36,16 +37,16 @@ class NativeProfile(unittest.TestCase):
                 native.command(Path("work"), stage, token)
 
     def test_negative_requires_specific_failure(self):
-        error = "ValueError: Synthetic road validation failed: coordinates"
-        native.diagnostics("coordinate_shift", 17, ["coordinates"], error)
-        native.diagnostics("nominal", 0, [], "Blender quit")
+        error = sample(Path("coordinate_shift"), "verify")
+        native.diagnostics(Path("coordinate_shift"), "verify", 17, ["coordinates"], error)
+        native.diagnostics(Path("nominal"), "verify", 0, [], sample(Path("nominal"), "verify"))
         for values in (("nominal", 17, [], ""), ("nominal", 0, [], "Traceback"),
                        ("coordinate_shift", 17, [], error),
                        ("coordinate_shift", 0, ["coordinates"], error),
                        ("coordinate_shift", 17, ["coordinates"], "unrelated"),
                        ("coordinate_shift", 17, ["coordinates", "units"], error)):
             with self.assertRaises(LabError):
-                native.diagnostics(*values)
+                native.diagnostics(Path(values[0]), "verify", *values[1:])
 
     def test_sentinel_and_size(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -98,7 +99,7 @@ class NativeProfile(unittest.TestCase):
                 blend.write_bytes(b"mock")
                 write_json(work / "create.json", dict(common, pid=11, blend_sha256=digest(blend),
                            case=token, status="passed", size_bytes=4))
-                return 11, 0, "mock"
+                return 11, 0, sample(work, stage)
             fixture = native.load_fixture(work / "fixture.json", native.FIXTURE)
             shift = work.name == "coordinate_shift"
             checks = dict.fromkeys(CHECKS, True)
@@ -111,10 +112,10 @@ class NativeProfile(unittest.TestCase):
                        counts=fixture["expected_counts"], max_coordinate_error_m=.01 if shift else 0,
                        status="failed" if shift else "passed"))
             if shift:
-                return 12, 17, "ValueError: Synthetic road validation failed: coordinates"
+                return 12, 17, sample(work, stage)
             for name in native.VIEWS:
                 (work / name).write_bytes(b"mock")
-            return 12, 0, "mock"
+            return 12, 0, sample(work, stage)
 
         with tempfile.TemporaryDirectory() as tmp, patch.object(native, "run_process", simulate):
             base = Path(tmp).absolute()
