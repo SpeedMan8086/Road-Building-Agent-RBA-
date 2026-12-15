@@ -75,6 +75,7 @@ class TestIssuer:
 
 
 def verify(public,message,signature):
+    require(type(message) is bytes)
     require(type(public)==bytes and len(public)==32 and type(signature)==bytes and len(signature)==64)
     lib=backend()
     key=lib.EVP_PKEY_new_raw_public_key_ex(None,b'ED25519',None,public,32)
