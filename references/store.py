@@ -18,15 +18,16 @@ class Store(MutationStore):
             f=self.get(db,'fixture','geo001')
             parameters,audit=admitted_plan(plan_id)
             req=ReferenceRequest(uuid.uuid4().hex,'geo001',f['sha256'],f['revision'],plan_id,parameters,scope(plan_id),audit,revision(audit)).data()
-            a={'request':req,'issuer':operator,'synthetic_only':True,'nonce':secrets.token_hex(16),'issued':time.time(),
-               'expires':time.time()+ttl,'limits':LIMITS,'scope':req['scope'],'state':'issued','transaction':None}
+            issued=self.clock(db)
+            a={'request':req,'issuer':operator,'synthetic_only':True,'nonce':secrets.token_hex(16),'issued':issued,
+               'expires':issued+ttl,'limits':LIMITS,'scope':req['scope'],'state':'issued','transaction':None}
             self.put(db,'approval',req['approval_id'],a);self.event(db,{'event':'approval_issued','approval':req['approval_id'],'plan':plan_id})
         return req
 
     def check(self,db,req,transaction=None):
         req=parse_request(req).data();a=self.get(db,'approval',req['approval_id']);f=self.get(db,'fixture',req['fixture_id'])
         if (a['request']!=req or a['synthetic_only'] is not True or a['issuer']!='SYNTHETIC_ENGINEER_ENG009'
-                or a['expires']<=time.time() or a['limits']!=LIMITS or a['scope']!=req['scope']
+                or not self.current(db,a) or a['limits']!=LIMITS or a['scope']!=req['scope']
                 or f['sha256']!=req['source_sha256'] or f['revision']!=req['geometry_revision']
                 or a['state']!=('consumed' if transaction else 'issued') or a['transaction']!=transaction):
             raise LabError('Geo approval expired/revoked/replayed or scope/revision mismatch')

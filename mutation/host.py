@@ -74,6 +74,22 @@ def inspect(root,source,fixture,mode='source',baseline=None,*,request=None):
     return result,snapshot
 
 
+def contained_identity(process):
+    """Require the exact first line from the pinned Linux wrapper, then the direct probe."""
+    prefix = "ENG004_CONTAINMENT=seccomp_network_and_group_denial,rlimit_fsize_cpu_as_core\n"
+    stdout = process.get("stdout")
+    if (type(process.get("returncode")) is not int or process["returncode"] != 0
+            or process.get("failure", True) is not None
+            or type(stdout) is not str or len(stdout) > 65536
+            or len(stdout.encode("utf-8")) > 65536 or not stdout.startswith(prefix)):
+        raise LabError("Missing containment status or failed probe")
+    identity = validate_probe(stdout[len(prefix):], read_json(ROOT / "lab/manifest.json", 65536),
+                              stderr=process.get("stderr"))
+    if identity["platform"] != "Linux":
+        raise LabError("Unexpected containment platform")
+    return identity
+
+
 def prepare(parent):
     verify_code()
     parent=reject_links(Path(parent))
@@ -81,8 +97,7 @@ def prepare(parent):
     (root/'sources').mkdir();(root/'transactions').mkdir();(root/'preparation').mkdir()
     store=Store.create(root/'authority')
     probe=stage(root/'preparation/probe','probe')
-    if probe['returncode']!=0 or probe['failure']:raise LabError('Contained Blender probe failed')
-    write(root/'preparation/blender.json',validate_probe(probe['stdout'],read_json(ROOT/'lab/manifest.json')))
+    write(root/'preparation/blender.json',contained_identity(probe))
     original=run_lab(Path('/usr/bin/blender'),root/'preparation')
     road=Path(original['workspace'])/'road001.blend'
     copy(road,root/'sources/road001.blend',digest(road))

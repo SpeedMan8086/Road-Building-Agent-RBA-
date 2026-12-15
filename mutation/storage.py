@@ -35,7 +35,12 @@ def copy(source,target,expected):
 
 def check_storage(root,limit=LIMITS['workspace_bytes']):
     total=0;count=0
-    for directory,dirs,files in os.walk(reject_links(Path(root)),followlinks=False):
+    root=reject_links(Path(root))
+    if not root.is_dir():
+        raise LabError('Missing workspace directory')
+    def fail_scan(exc):
+        raise LabError('Incomplete workspace scan') from exc
+    for directory,dirs,files in os.walk(root,followlinks=False,onerror=fail_scan):
         for name in dirs+files:
             count+=1
             if count>256:raise LabError('Workspace entry limit')
@@ -45,7 +50,10 @@ def check_storage(root,limit=LIMITS['workspace_bytes']):
                 # Blender atomically renames temporary save files. A vanished entry
                 # uses no storage; surviving/renamed entries are checked next scan.
                 continue
+            if getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                raise LabError('Reparse workspace entry')
             if stat.S_ISREG(st.st_mode):
+                if st.st_nlink!=1:raise LabError('Aliased workspace artifact')
                 if st.st_size>LIMITS['artifact_bytes']:raise LabError('Artifact byte limit')
                 total+=st.st_size
             elif not stat.S_ISDIR(st.st_mode):raise LabError('Nonregular artifact')

@@ -7,9 +7,9 @@
   "products/blender/snapshot.py": "b69eb3d4cb234f837bef9d3302380531fdcffc676a5bd7864824852de2a9e663",
   "products/blender/source.py": "77d83e6bd8fe67e2912c47d93733fdc190d25ed9320194e52406ecba774e823b",
   "products/contracts.py": "d6921b3c02df8fcfd4f828dba8d63658a53b4739dbe9d52c0d85c0991d78f085",
-  "products/host.py": "fb91223aa509469aa87686b8dba07b2e5269ce428c66c30eafb4c890213e1b2a",
+  "products/host.py": "b40254af99cb2f88c27ff2c97a51c0c210922ba51d1def1975469c8b0e79994b",
   "products/plans.py": "79902636ba93fe8788240695d9eb8c837e74f27ec6b1f5440e9d4ac48f2c7be3",
-  "products/store.py": "61b1f0b642989c2990cb0688572646cdd0c32004cdcd63bc0b7ce03ec1208b1a",
+  "products/store.py": "b92039200aa246f1ad65d24ac9f8b34567d24fc1c5507af8d96bb8364e3c5854",
   "products/surface.py": "c3f082dc50f970e599afaa317cad11b5d30813fd6c6eeebf94632321b3758618",
   "products/validation.py": "4ee82478b5822d62c30f179c2cad979f02d336da072d9ca67ea00fd75cb5cade",
   "scripts/check_products.py": "f8a9f3bc83cfc06f5d3a0e1f7e482e1cfd2733082587f70eb8d51330c026ff88"

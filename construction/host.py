@@ -49,9 +49,7 @@ def prepare(parent):
     for name in ('sources','preparation','transactions'):(root/name).mkdir()
     store=Store.create(root/'authority')
     p=engine.stage(root/'preparation/probe','probe')
-    if p['returncode']!=0 or p['failure']:raise LabError('Contained Blender probe failed')
-    from lab.runner import validate_probe
-    write(root/'preparation/blender.json',validate_probe(p['stdout'],bounded_json(ROOT/'lab/manifest.json',65536)))
+    write(root/'preparation/blender.json',engine.contained_identity(p))
     p=stage(root/'preparation/create','source',{})
     if p['returncode']!=0 or p['failure']:raise LabError('Construction source creation failed')
     source=root/'sources/construction001.blend';candidate=root/'preparation/create/candidate.blend'

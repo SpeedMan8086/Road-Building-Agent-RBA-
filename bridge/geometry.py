@@ -74,3 +74,31 @@ def topology(vertex_count, edges, faces):
 def bounds(vertices):
     return [[min(v[i] for v in vertices) for i in range(3)],
             [max(v[i] for v in vertices) for i in range(3)]] if vertices else None
+
+
+def covers_faces(faces, triangles):
+    """Check Blender's face-ordered loop triangles against each oriented boundary."""
+    if type(triangles) is not list:
+        return False
+    cursor = 0
+    for face in faces:
+        corners = set(face)
+        if len(face) < 3 or len(corners) != len(face) or any(type(i) is not int for i in face):
+            return False
+        end = cursor + len(face) - 2
+        if end > len(triangles):
+            return False
+        edges = Counter()
+        for tri in triangles[cursor:end]:
+            if (type(tri) is not list or len(tri) != 3
+                    or any(type(i) is not int or i not in corners for i in tri)
+                    or len(set(tri)) != 3):
+                return False
+            edges.update(zip(tri, tri[1:] + tri[:1]))
+        for a, b in zip(face, face[1:] + face[:1]):
+            if edges.pop((a, b), 0) != 1 or (b, a) in edges:
+                return False
+        if any(n != 1 or edges[b, a] != 1 for (a, b), n in edges.items()):
+            return False
+        cursor = end
+    return cursor == len(triangles)
