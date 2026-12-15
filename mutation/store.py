@@ -177,6 +177,10 @@ class Store:
             if db.total_changes:
                 self.verify(db)
             db.commit()
+        except LabError:
+            # Preserve the precise policy denial rather than reporting a busy database.
+            db.rollback()
+            raise
         except (sqlite3.Error, ValueError, TypeError, RecursionError) as exc:
             db.rollback()
             raise LabError('Invalid/busy persistent journal') from exc
@@ -243,7 +247,12 @@ class Store:
             a = self.check(db, req)
             for (p,) in db.execute("SELECT payload FROM records WHERE kind='transaction'"):
                 t = json.loads(p)
-                if t['request']['fixture_id'] == req['fixture_id'] and t['state'] not in ('recovery_verified','blocked','awaiting_review'):
+                if t['request']['fixture_id'] != req['fixture_id']:
+                    continue
+                # A blocked recovery is terminal for automation, never permission to retry.
+                if t['state'] == 'blocked':
+                    raise LabError('Fixture blocked by unresolved recovery; independent review required')
+                if t['state'] not in ('recovery_verified','awaiting_review'):
                     raise LabError('Conflicting unfinished transaction; recovery required')
             ident = uuid.uuid4().hex
             a.update(state='consumed', transaction=ident)
