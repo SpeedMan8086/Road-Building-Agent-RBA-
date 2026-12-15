@@ -28,7 +28,7 @@ def inventory(roots):
                     "status":"metadata only; never imported","metadata":{},"enabled":"unknown"}
             try:
                 text=path.read_text(encoding="utf-8")
-                if path.suffix=="toml":
+                if path.suffix.lower()==".toml":
                     info=tomllib.loads(text)
                     keys=("id","name","version","maintainer","license","blender_version_min","blender_version_max","website","wheels")
                 else:

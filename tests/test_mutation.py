@@ -169,11 +169,21 @@ class MutationStorageTests(unittest.TestCase):
             with self.assertRaises(LabError):exclusive_copy(source,root/'wrong','0'*64)
             with self.assertRaises(LabError):exclusive_copy(source,root/'..'/'escape',sha)
 
-    def test_workspace_bounds_and_link_rejection(self):
+    def test_workspace_bounds(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/'file').write_bytes(b'0123456789')
             with self.assertRaises(LabError):check_storage(root,9)
-            (root/'link').symlink_to(root/'file')
+            self.assertEqual(check_storage(root,10),10)
+
+    def test_workspace_symlink_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'file').write_bytes(b'0123456789')
+            try:
+                (root/'link').symlink_to(root/'file')
+            except OSError as exc:
+                if os.name == 'nt' and exc.winerror == 1314:
+                    self.skipTest('Windows symlink privilege unavailable (1314)')
+                raise
             with self.assertRaises(LabError):check_storage(root)
 
     def test_existing_report_and_nonfinite(self):
