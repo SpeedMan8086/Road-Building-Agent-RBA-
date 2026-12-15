@@ -1,0 +1,134 @@
+"""Offline Windows preparation. No Blender, user data or installed add-ons."""
+from copy import deepcopy
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from lab import windows_inspection as profile
+from lab.contracts import LabError, digest, read_json
+from mutation.storage import write
+from tests.test_mutation import snapshot
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class WindowsInspection(unittest.TestCase):
+    def test_pinned_inputs(self):
+        pins = profile.pins()
+        self.assertEqual(len(pins), 13)
+        for name, sha in pins.items():
+            self.assertEqual(digest(ROOT / name), sha)
+        self.assertEqual(set(profile.SCRIPTS.values()), {
+            "bridge/blender/inspect_scene.py", "mutation/blender/create_guard.py",
+            "mutation/blender/corrupt.py", "mutation/blender/inspect.py"})
+
+    def test_no_fallback_or_wrong_order(self):
+        with self.assertRaises(LabError), profile.native._stage("arbitrary"):
+            self.fail()
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "fixed").mkdir()
+            trial = profile._Trial(base, None, {"missing": "x"})
+            with patch.object(profile.subprocess, "Popen") as launch:
+                for step in ("corrupt", "read", "read", "recovery", "unknown"):
+                    with self.assertRaises(LabError):
+                        trial._run(step, base, {}, None)
+                launch.assert_not_called()
+
+    def test_unverified_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            parent = base / "engineering_artifacts/native/probe-staging"
+            parent.mkdir(parents=True)
+            with self.assertRaises(LabError):
+                profile.original(base)
+            folder = parent / "one"
+            folder.mkdir()
+            (folder / "VERIFIED").touch()
+            (folder / "native.json").write_bytes(b"{}")
+            with self.assertRaises(LabError):
+                profile.original(base)
+            (parent / "two").mkdir()
+            with self.assertRaises(LabError):
+                profile.original(base)
+
+    def test_logs(self):
+        work = Path("lab inputs")
+        banner = "Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)\n\nBlender quit\n"
+        head = f'00:00.123  blend            | Read blend: "{work / "input.blend"}"\n'
+        for step, script in profile.SCRIPTS.items():
+            lines = (ROOT / script).read_text().splitlines()
+            trace = ""
+            if step in ("limit", "candidate"):
+                trace = "Traceback (most recent call last):\r\n"
+                if step == "limit":
+                    trace += (f'  File "{script}", line 121, in <module>\r\n    {lines[120].strip()}\r\n'
+                              '             ~~~~~~~^^^^^^\r\n'
+                              f'  File "{script}", line 39, in inspect\r\n    {lines[38].strip()}\r\n'
+                              f"lab.contracts.LabError: {profile.LIMIT_ERROR}\r\n")
+                else:
+                    line = lines[20]
+                    offset = line.index("raise")
+                    trace += (f'  File "{script}", line 21, in <module>\r\n    {line}\r\n'
+                              + " "*(offset+4) + "^"*(len(line)-offset) + "\r\n"
+                              + "lab.contracts.LabError: Independent rejection: ['protected_stored_semantics']\r\n")
+                trace += f"\nError: script failed, file: '{script}', exiting.\n"
+            output = head + trace + banner
+            rc = 17 if trace else 0
+            profile.transcript(step, script, work, rc, output)
+            for bad, code in [(output, 17-rc), (output, False), ("warning\n"+output, rc),
+                              (head+trace+"extra\n"+banner, rc), (output+" ", rc),
+                              (output.replace("input.blend", "other.blend"), rc)]:
+                with self.assertRaises(LabError):
+                    profile.transcript(step, script, work, code, bad)
+
+    def test_synthetic_host_transaction(self):
+        # Simulated child products only. Use the actual journal, checkpoint and rollback.
+        spec = read_json(ROOT / "mutation/fixtures/span_expected.json")
+        g = spec["guard"]
+        baseline = snapshot()
+        baseline["objects"].append(dict(name=g["object"], derived={}, materials=[g["material"]],
+            properties=dict(location=g["location"]), collections=[g["collection"]], custom=g["custom_property"],
+            mesh=dict(vertices=[dict(co=v) for v in g["vertices"]], uv=[dict(values=g["uv"])],
+                      faces=[dict(indices=f) for f in g["faces"]])))
+        failed = deepcopy(baseline)
+        for v, point in zip(failed["objects"][0]["mesh"]["vertices"], spec["expected_vertices"], strict=True):
+            v["co"] = point
+        failed["objects"][1]["mesh"]["vertices"][0]["co"][2] = 0.25
+        profile.check_fault(baseline, failed)
+        for bad in (0.24, 0, -0.25):
+            altered = deepcopy(failed)
+            altered["objects"][1]["mesh"]["vertices"][0]["co"][2] = bad
+            with self.assertRaises(LabError):
+                profile.check_fault(baseline, altered)
+        altered = deepcopy(failed)
+        altered["objects"][1]["materials"] = []
+        with self.assertRaises(LabError):
+            profile.check_fault(baseline, altered)
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            trial = profile._Trial(base, None, {})
+            trial.records = {"read": {}, "limit": {}}
+            trial.next = "create_guard"
+
+            def fake(step, root, job, source, before=None):
+                self.assertEqual(trial.next, step)
+                trial.next = None
+                root.mkdir()
+                pid = len(trial.records)+1
+                if step in ("create_guard", "corrupt"):
+                    (root / "candidate.blend").write_bytes(step.encode())
+                else:
+                    snap = failed if step == "candidate" else baseline
+                    result = (profile.qualify_source(snap, True) if before is None
+                              else profile.validate(before, snap, changed=step == "candidate"))
+                    write(root / "snapshot.json", snap)
+                    write(root / "validation.json", dict(result, pid=pid, input_sha256=job["input_sha256"]))
+                trial.records[step] = dict(pid=pid, returncode=17 if step == "candidate" else 0, failure=None)
+                return trial.records[step]
+
+            with patch.object(trial, "_run", fake):
+                tx = trial.recovery(base / "fake")
+            self.assertEqual(tx["state"], "recovery_verified")
+            self.assertEqual(tx["evidence"]["checkpoint_sha256"], tx["evidence"]["recovered_sha256"])
