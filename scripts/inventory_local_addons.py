@@ -38,7 +38,8 @@ def metadata(raw, manifest):
     if type(info) is not dict:
         raise ValueError("Invalid metadata object")
     fields = TOML_FIELDS if manifest else PY_FIELDS
-    result = {k: string(info[k], n) for k, n in fields.items() if k in info}
+    result = {k: string(info[k], n) for k, n in fields.items()
+              if k in info and not (k in ('author', 'doc_url', 'website') and info[k] == '')}
     if manifest:
         for key, count, length in (("license", 16, 256), ("wheels", 64, 512)):
             if key in info:
