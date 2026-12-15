@@ -63,8 +63,8 @@ class WindowsInspection(unittest.TestCase):
             if step in ("limit", "candidate"):
                 trace = "Traceback (most recent call last):\r\n"
                 if step == "limit":
+                    # Embedded 3.13 suppresses carets for a simple name assigned the entire call.
                     trace += (f'  File "{script}", line 121, in <module>\r\n    {lines[120].strip()}\r\n'
-                              '             ~~~~~~~^^^^^^\r\n'
                               f'  File "{script}", line 39, in inspect\r\n    {lines[38].strip()}\r\n'
                               f"lab.contracts.LabError: {profile.LIMIT_ERROR}\r\n")
                 else:
@@ -77,6 +77,10 @@ class WindowsInspection(unittest.TestCase):
             output = head + trace + banner
             rc = 17 if trace else 0
             profile.transcript(step, script, work, rc, output)
+            if step == "limit":
+                altered = output.replace("inspect(root)\r\n", "inspect(root)\r\n             ~~~~~~~^^^^^^\r\n")
+                with self.assertRaises(LabError):
+                    profile.transcript(step, script, work, rc, altered)
             for bad, code in [(output, 17-rc), (output, False), ("warning\n"+output, rc),
                               (head+trace+"extra\n"+banner, rc), (output+" ", rc),
                               (output.replace("input.blend", "other.blend"), rc)]:
