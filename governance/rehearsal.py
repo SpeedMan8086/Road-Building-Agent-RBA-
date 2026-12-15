@@ -1,5 +1,5 @@
 """Isolated synthetic rehearsal. No installation or dispatcher entry point."""
-from contextlib import closing
+from contextlib import closing, contextmanager
 from dataclasses import dataclass,field
 import json
 import os
@@ -13,6 +13,12 @@ from governance.review import (ROOT,BUNDLE,RELEASE,POLICY,check,digest,encode,
 
 CONTEXT=b'RTP/GOV-001/REHEARSAL-ONLY/v1\0'
 FAULTS=('before_stage','during_stage','after_stage','before_switch','during_switch','after_switch')
+
+
+SCHEMA='CREATE TABLE journal(seq INTEGER PRIMARY KEY, body BLOB, sig BLOB, phase TEXT)'
+MAX_ROWS=16
+STATE_ERRORS=(ValueError,TypeError,AttributeError,IndexError,KeyError,OverflowError,
+              OSError,RuntimeError,sqlite3.Error)
 
 
 class Interrupted(Exception):
@@ -65,7 +71,7 @@ class Custodian:
         self.code=pins()
         self.key_id=digest(self.public)
         with closing(sqlite3.connect(self.db)) as db,db:
-            db.execute('CREATE TABLE journal(seq INTEGER PRIMARY KEY, body BLOB, sig BLOB, phase TEXT)')
+            db.execute(SCHEMA)
         self.db.chmod(0o600)
         # Retained by the independent synthetic operator across worker restarts.
         # A fresh process cannot bootstrap trust from a copied SQLite file.
@@ -79,18 +85,57 @@ class Custodian:
     def close(self):
         self.private.cleanup()
 
-    def history(self):
-        safe(self.db.parent,True)
-        safe(self.db,True)
-        with closing(sqlite3.connect(self.db)) as db:
-            rows=db.execute('SELECT * FROM journal ORDER BY seq').fetchall()
-        check(self.anchor(rows)==self.witness)
+    @contextmanager
+    def guarded(self):
+        """Persist the denial in the live custodian without repairing its storage."""
+        try:
+            yield
+        except STATE_ERRORS as exc:
+            self.hold=True
+            raise ValueError('Custody unavailable or inconsistent') from exc
+
+    @contextmanager
+    def database(self,write=False):
+        with self.guarded():
+            safe(self.db.parent,True)
+            safe(self.db,True)
+            check(self.db.stat().st_size>0)
+            mode='rw' if write else 'ro'
+            with closing(sqlite3.connect(self.db.as_uri()+'?mode='+mode,uri=True,
+                                         timeout=1)) as db,db:
+                db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 40000)
+                db.execute('PRAGMA trusted_schema=OFF')
+                if write:
+                    db.execute('PRAGMA synchronous=FULL')
+                    db.execute('PRAGMA max_page_count=16')
+                db.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
+                yield db
+
+    def validated(self,db):
+        schema=db.execute('SELECT type,name,sql FROM sqlite_schema LIMIT 2').fetchall()
+        check(schema==[('table','journal',SCHEMA)])
+        check(db.execute('PRAGMA quick_check(1)').fetchall()==[('ok',)])
+        rows=db.execute('SELECT seq,body,sig,phase FROM journal ORDER BY seq LIMIT 17').fetchall()
+        check(len(rows)<=MAX_ROWS)
         previous=digest(encode(self.record['original']))
         for i,(seq,body,sig,phase) in enumerate(rows,1):
-            check(i==seq and phase in ('staging','published','quarantine'))
+            check(type(seq) is int and i==seq and type(phase) is str
+                  and phase in ('staging','published','quarantine')
+                  and (i==len(rows) or phase=='quarantine'))
+            check(type(body) is bytes and 0<len(body)<=32768)
+            check(type(sig) is bytes and len(sig)==64)
             self.authenticate(body,sig,seq,previous,current=False)
             previous=digest(body)
         return rows,previous
+
+    def snapshot(self,db):
+        rows,previous=self.validated(db)
+        check(self.anchor(rows)==self.witness)
+        return rows,previous
+
+    def history(self):
+        with self.database() as db:
+            return self.snapshot(db)
 
     def envelope(self,seq,previous,start,end):
         return dict(schema=1,context='GOV-001 disposable simulation',sequence=seq,
@@ -116,23 +161,27 @@ class Custodian:
         return data
 
     def change(self,seq,phase,body=None,sig=None):
-        safe(self.db,True)
-        with closing(sqlite3.connect(self.db)) as db,db:
-            db.execute('PRAGMA synchronous=FULL')
-            db.execute('BEGIN IMMEDIATE')
-            rows=db.execute('SELECT * FROM journal ORDER BY seq').fetchall()
-            check(self.anchor(rows)==self.witness)
+        check(type(seq) is int and 1<=seq<=MAX_ROWS)
+        check(type(phase) is str and phase in ('staging','published','quarantine'))
+        # Incoming grant denial alone is not evidence of storage corruption.
+        if phase=='staging':
+            rows,previous=self.history()
+            check(seq==len(rows)+1 and (not rows or rows[-1][3]=='quarantine'))
+            self.authenticate(body,sig,seq,previous)
+        with self.database(write=True) as db:
+            rows,previous=self.snapshot(db)
             if phase=='staging':
-                rows,previous=self.history()
                 check(seq==len(rows)+1 and (not rows or rows[-1][3]=='quarantine'))
                 self.authenticate(body,sig,seq,previous)
                 db.execute('INSERT INTO journal VALUES(?,?,?,?)',(seq,body,sig,phase))
             else:
-                check(phase in ('published','quarantine'))
-                old=db.execute('SELECT seq,phase FROM journal ORDER BY seq DESC LIMIT 1').fetchone()
-                check(old and old[0]==seq and (phase=='quarantine' or old[1]=='staging'))
+                check(rows and rows[-1][0]==seq)
+                if phase=='published':
+                    _,raw,signature,old=rows[-1]
+                    check(old=='staging')
+                    self.authenticate(raw,signature,seq,parse(raw)['previous'])
                 db.execute('UPDATE journal SET phase=? WHERE seq=?',(phase,seq))
-            updated=self.anchor(db.execute('SELECT * FROM journal ORDER BY seq').fetchall())
+            updated=self.anchor(self.validated(db)[0])
         self.witness=updated
 
 
@@ -166,7 +215,7 @@ class Rehearsal:
     def startup(self):
         try:
             return self.audit()
-        except (ValueError,OSError,RuntimeError,sqlite3.Error,KeyError,RecursionError):
+        except STATE_ERRORS:
             self.operator.hold=True
             return 'quarantine'
 
@@ -187,13 +236,19 @@ class Rehearsal:
 
     def switch(self,body,sig,fault=None):
         check(os.name=='posix' and fault in (None,*FAULTS))
-        safe(self.root,True)
-        rows,previous=self.operator.history()
+        with self.operator.guarded():
+            safe(self.root,True)
+            safe(self.pointer,True)
+            rows,previous=self.operator.history()
+            if not rows:
+                check(self.audit()=='read-only')
         seq=len(rows)+1
-        check(seq<=16)
-        if not rows:
-            check(self.audit()=='read-only')
+        check(seq<=MAX_ROWS)
         self.operator.change(seq,'staging',body,sig)
+        with self.operator.guarded():
+            self._publish(seq,body,sig,previous,fault)
+
+    def _publish(self,seq,body,sig,previous,fault):
         def step(name):
             self.operator.authenticate(body,sig,seq,previous)
             if fault==name:
@@ -223,6 +278,12 @@ class Rehearsal:
     def inspect(self,operation,target,graph):
         if self.startup()!='simulated':
             return False
-        rows,_=self.operator.history()
-        grant=parse(rows[-1][1])
-        return protection(operation,target,graph,grant['protection_inspection'])
+        try:
+            rows,_=self.operator.history()
+            seq,body,sig,phase=rows[-1]
+            check(phase=='published' and not self.operator.hold)
+            grant=self.operator.authenticate(body,sig,seq,parse(body)['previous'])
+            return protection(operation,target,graph,grant['protection_inspection'])
+        except STATE_ERRORS:
+            self.operator.hold=True
+            return False
