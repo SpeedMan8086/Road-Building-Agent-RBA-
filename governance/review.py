@@ -48,12 +48,16 @@ def inventory(base,private=False):
         safe(p,private)
         if p.is_file():
             result[p.relative_to(base).as_posix()]=digest(p.read_bytes())
+    directories={str(Path(name).parent.as_posix()) for name in result}
+    directories.update(a.as_posix() for name in result for a in Path(name).parents)
+    check(all(d.relative_to(base).as_posix() in directories for d in base.rglob('*') if d.is_dir()))
     return result
 
 
 def reconstruct():
     check(load_doctrine(ROOT).version=='1.0.0')
     files=inventory(BUNDLE)
+    check(digest(encode(files))=='d79815fd29cd86b4e67569e6d47c3284589c56cabff7f59f1f36ec71b6fe89f3')
     check(files['release.json']==RELEASE)
     record=json.loads((BUNDLE/'release.json').read_bytes())
     check(record['original']==dict(DOCUMENT_PINS) and record['version']=='1.1.0')

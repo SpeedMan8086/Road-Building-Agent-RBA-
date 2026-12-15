@@ -7,7 +7,9 @@ import sqlite3
 import sys
 import time
 import unittest
-from unittest.mock import patch
+import multiprocessing
+import ssl
+from governance.rehearsal import pins
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from governance.ed25519 import TestIssuer, Unavailable
@@ -15,11 +17,19 @@ from governance.rehearsal import CONTEXT, Custodian, FAULTS, Interrupted, Rehear
 from governance.review import BUNDLE, POLICY, digest, encode, protection, reconstruct
 
 
+def fresh_worker(lab,pipe):
+    # Fork inherits the independently held witness, never the private key
+    # in a served interface. Exercise fresh startup, not an activation API.
+    pipe.send((os.getpid(),lab.startup()))
+    pipe.close()
+
+
 class Integrity(unittest.TestCase):
     def test_reconstruct(self):
         record,files=reconstruct()
         self.assertEqual(len(record['candidate']),13)
         self.assertEqual(len(files),29)
+        print('GOV_CODE',json.dumps(pins(),sort_keys=True),flush=True)
         print('GOV_BUNDLE',digest(encode(files)),flush=True)
 
     def test_dependency_exclusion(self):
@@ -96,6 +106,7 @@ class Migration(unittest.TestCase):
             self.lab.switch(*pair)
         self.lab.switch(*self.grant())
         self.assertEqual(self.lab.startup(),'simulated')
+        print('GOV_CRYPTO',ssl.OPENSSL_VERSION,flush=True)
         print('GOV_SWITCH',os.getpid(),digest(pair[0]),digest(self.lab.pointer.read_bytes()),flush=True)
 
     def test_interruptions(self):
@@ -103,6 +114,17 @@ class Migration(unittest.TestCase):
             pair=self.grant()
             with self.assertRaises(Interrupted):
                 self.lab.switch(*pair,fault=fault)
+            ctx=multiprocessing.get_context('fork')
+            reader,writer=ctx.Pipe(duplex=False)
+            child=ctx.Process(target=fresh_worker,args=(self.lab,writer))
+            child.start()
+            writer.close()
+            child.join(10)
+            self.assertEqual(child.exitcode,0)
+            pid,state=reader.recv()
+            reader.close()
+            self.assertEqual(state,'quarantine')
+            print('GOV_RESTART',fault,pid,state,flush=True)
             self.assertEqual(self.lab.startup(),'quarantine')
             self.lab.isolate()
             with self.assertRaises(ValueError):
@@ -125,20 +147,36 @@ class Migration(unittest.TestCase):
         db.close()
         self.assertEqual(self.lab.startup(),'quarantine')
 
+    def test_floor_substitution(self):
+        self.lab.switch(*self.grant())
+        self.lab.isolate()
+        self.lab.switch(*self.grant())
+        with sqlite3.connect(self.owner.db) as db:
+            db.execute('DELETE FROM journal WHERE seq=2')
+        db.close()
+        self.assertEqual(self.lab.startup(),'quarantine')
+        with self.assertRaises(ValueError):
+            self.owner.history()
+
     def test_staged_bytes(self):
         self.lab.switch(*self.grant())
         folder=self.lab.root/'1'
         target=folder/'candidate/NORTH_STAR.md.txt'
         old=target.read_bytes()
         target.chmod(0o600)
-        self.assertEqual(self.lab.startup(),'quarantine')
+        with self.assertRaises(ValueError):
+            self.lab.verify_stage(1)
         target.write_bytes((folder/'archive/NORTH_STAR.md.txt').read_bytes())
+        # Exercise each verification independently even after quarantine latches.
         target.chmod(0o400)
-        self.assertEqual(self.lab.startup(),'quarantine')
+        with self.assertRaises(ValueError):
+            self.lab.verify_stage(1)
         target.unlink()
-        self.assertEqual(self.lab.startup(),'quarantine')
+        with self.assertRaises(ValueError):
+            self.lab.verify_stage(1)
         target.symlink_to(BUNDLE/'candidate/NORTH_STAR.md.txt')
-        self.assertEqual(self.lab.startup(),'quarantine')
+        with self.assertRaises(ValueError):
+            self.lab.verify_stage(1)
         target.unlink()
         target.write_bytes(old)
         target.chmod(0o400)

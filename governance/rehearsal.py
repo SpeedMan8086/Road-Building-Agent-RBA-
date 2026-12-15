@@ -67,6 +67,14 @@ class Custodian:
         with closing(sqlite3.connect(self.db)) as db,db:
             db.execute('CREATE TABLE journal(seq INTEGER PRIMARY KEY, body BLOB, sig BLOB, phase TEXT)')
         self.db.chmod(0o600)
+        # Retained by the independent synthetic operator across worker restarts.
+        # A fresh process cannot bootstrap trust from a copied SQLite file.
+        self.witness=digest(encode([]))
+        self.hold=False
+
+    @staticmethod
+    def anchor(rows):
+        return digest(encode([[seq,digest(body),digest(sig),phase] for seq,body,sig,phase in rows]))
 
     def close(self):
         self.private.cleanup()
@@ -76,6 +84,7 @@ class Custodian:
         safe(self.db,True)
         with closing(sqlite3.connect(self.db)) as db:
             rows=db.execute('SELECT * FROM journal ORDER BY seq').fetchall()
+        check(self.anchor(rows)==self.witness)
         previous=digest(encode(self.record['original']))
         for i,(seq,body,sig,phase) in enumerate(rows,1):
             check(i==seq and phase in ('staging','published','quarantine'))
@@ -111,6 +120,8 @@ class Custodian:
         with closing(sqlite3.connect(self.db)) as db,db:
             db.execute('PRAGMA synchronous=FULL')
             db.execute('BEGIN IMMEDIATE')
+            rows=db.execute('SELECT * FROM journal ORDER BY seq').fetchall()
+            check(self.anchor(rows)==self.witness)
             if phase=='staging':
                 rows,previous=self.history()
                 check(seq==len(rows)+1 and (not rows or rows[-1][3]=='quarantine'))
@@ -121,6 +132,8 @@ class Custodian:
                 old=db.execute('SELECT seq,phase FROM journal ORDER BY seq DESC LIMIT 1').fetchone()
                 check(old and old[0]==seq and (phase=='quarantine' or old[1]=='staging'))
                 db.execute('UPDATE journal SET phase=? WHERE seq=?',(phase,seq))
+            updated=self.anchor(db.execute('SELECT * FROM journal ORDER BY seq').fetchall())
+        self.witness=updated
 
 
 class Rehearsal:
@@ -137,6 +150,7 @@ class Rehearsal:
     def audit(self):
         safe(self.root,True)
         safe(self.pointer,True)
+        check(not self.operator.hold)
         check(self.operator.code==pins() and reconstruct()==(self.operator.record,self.operator.files))
         rows,previous=self.operator.history()
         if not rows:
@@ -153,12 +167,14 @@ class Rehearsal:
         try:
             return self.audit()
         except (ValueError,OSError,RuntimeError,sqlite3.Error,KeyError,RecursionError):
+            self.operator.hold=True
             return 'quarantine'
 
     def isolate(self):
         rows,_=self.operator.history()
         check(rows)
         self.operator.change(len(rows),'quarantine')
+        self.operator.hold=True
 
     def pointer_data(self,seq,head):
         return dict(sequence=seq,version='1.1.0',head=head,release=RELEASE,mode='simulated')
@@ -201,6 +217,7 @@ class Rehearsal:
         self.verify_stage(seq)
         step('after_switch')
         self.operator.change(seq,'published')
+        self.operator.hold=False
         check(self.audit()=='simulated')
 
     def inspect(self,operation,target,graph):
