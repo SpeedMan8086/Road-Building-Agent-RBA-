@@ -21,7 +21,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def verify_code():
     load_doctrine(ROOT);verify_bridge()
     pins=read_json(ROOT/'mutation/script_pins.json')
-    expected={str(p.relative_to(ROOT)) for p in (ROOT/'mutation').rglob('*.py')}
+    expected={p.relative_to(ROOT).as_posix() for p in (ROOT/'mutation').rglob('*.py')}
     expected.update(('mutation/fixtures/span_expected.json','lab/fixtures/road001.json',
                      'lab/manifest.json','lab/contracts.py','lab/runner.py','lab/visuals.py',
                      'scripts/mutation_lab.py','scripts/check_mutation.py'))

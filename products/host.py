@@ -16,7 +16,7 @@ REQUEST_TYPE=ProductRequest
 def verify_code():
     from boundary.host import verify_code as prior_code
     base=prior_code();pins=bounded_json(ROOT/'products/script_pins.json',65536)
-    expected={str(p.relative_to(ROOT)) for p in (ROOT/'products').rglob('*.py')}
+    expected={p.relative_to(ROOT).as_posix() for p in (ROOT/'products').rglob('*.py')}
     expected.update(('products/ORACLE.md','scripts/check_products.py'))
     if set(pins)!=expected:raise LabError('Incomplete products pins')
     for name,digest in pins.items():

@@ -16,7 +16,7 @@ REQUEST_TYPE=BoundaryRequest
 def verify_code():
     from construction.host import verify_code as prior_code
     base=prior_code();pins=bounded_json(ROOT/'boundary/script_pins.json',65536)
-    expected={str(p.relative_to(ROOT)) for p in (ROOT/'boundary').rglob('*.py')}
+    expected={p.relative_to(ROOT).as_posix() for p in (ROOT/'boundary').rglob('*.py')}
     expected.update(('boundary/fixtures/observations.json','boundary/fixtures/QUALIFICATION.md','scripts/boundary_lab.py','scripts/check_boundary.py'))
     if set(pins)!=expected:raise LabError('Incomplete boundary pins')
     for name,digest in pins.items():
