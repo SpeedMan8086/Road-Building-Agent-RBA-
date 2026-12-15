@@ -2,7 +2,7 @@
 import bpy
 from boundary.geometry import BoundaryFit
 from construction.blender.operations import install
-from products.blender.operations import directional
+from products.uv import directional
 from mutation.contracts import canonical
 from geo.plans import ROAD,MAT,GUARD,ALIAS,package,dependencies
 from bridge.contracts import LabError
