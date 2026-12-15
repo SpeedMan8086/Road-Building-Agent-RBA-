@@ -42,3 +42,9 @@ class WorkstationTests(unittest.TestCase):
         finally:
             link.rmdir()
         self.assertTrue(sibling.is_dir())
+
+    def test_utf8_bom_module_metadata(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (root / "sample.py").write_text("bl_info = {'name': 'Example'}", encoding="utf-8-sig")
+        entry, = inventory([root])["addons"]
+        self.assertEqual(entry["metadata"], {"name": "Example"})
