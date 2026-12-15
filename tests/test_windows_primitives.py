@@ -22,6 +22,27 @@ from tests.test_visual_source import fixture, strip
 
 
 class PrimitiveProfile(unittest.TestCase):
+    def test_complete_initial_strips(self):
+        from boundary import validation as boundary
+        for module in (validation, boundary):
+            for windows in (False, True):
+                with patch.object(validation, "sys", SimpleNamespace(platform="win32" if windows else "linux")):
+                    source = fixture(module, windows)
+                    self.assertEqual(module.qualify_source(source)["status"], "passed")
+                    for i, obj in enumerate(source["objects"]):
+                        if obj["name"] == "Protected_Sentinel":
+                            continue
+                        pts = validation.xyz(obj)
+                        edits = [pts + [[13,1,1],[13,-1,1]], [[*pts[0][:2],pts[0][2]+.25]] + pts[1:]]
+                        if len(pts)>4:
+                            edits.append(pts[:-2])
+                        for changed in edits:
+                            altered = deepcopy(source)
+                            altered["objects"][i] = strip(obj["name"],changed)
+                            with self.subTest(module=module.__name__, windows=windows, name=obj["name"], count=len(changed)):
+                                with self.assertRaises(LabError):
+                                    module.qualify_source(altered)
+
     def test_strict_logs(self):
         work = Path("synthetic stage")
         read = f'00:00.500  blend            | Read blend: "{work / "input.blend"}"\n'

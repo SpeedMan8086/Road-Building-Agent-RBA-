@@ -3,7 +3,7 @@ import copy,json,math
 from types import SimpleNamespace
 from bridge.contracts import LabError,finite_tree
 from mutation.contracts import revision
-from construction.validation import qualify_sentinel,xyz,named,stored,topology_check,created_object_check,protected_diff
+from construction.validation import qualify_interpolation,qualify_sentinel,xyz,named,stored,topology_check,created_object_check,protected_diff
 from boundary.fixtures.oracle import reference,frame,length
 
 
@@ -151,15 +151,16 @@ def qualify_source(snapshot):
     if set(objects)!=names:raise LabError('Unknown boundary source')
     pair=[reference('d',0,side) for side in ('left','right')];t=frame('d',0)[2]
     expected=[[p[0]-4*t[0],p[1]-4*t[1],p[2]] for p in pair]+pair
-    if max(math.dist(a,b) for a,b in zip(expected,xyz(objects['Protected_Road'])))>1e-5:raise LabError('Wrong protected translated/rotated source')
+    if len(xyz(objects['Protected_Road']))!=len(expected) or max(math.dist(a,b) for a,b in zip(expected,xyz(objects['Protected_Road'])))>1e-5:raise LabError('Wrong protected translated/rotated source')
     for name in names-{'Protected_Sentinel'}:
         if topology_check(objects[name]):raise LabError('Source topology')
+    qualify_interpolation(objects)
     for name in ('Axis_H','Axis_V'):
         expected=[reference('b',s,side) for s in (0,10,20,40) for side in ('left','right')]
         for i in (2,3,4,5):
             if name=='Axis_H':expected[i][0]+=.2;expected[i][1]+=.1
             else:expected[i][2]+=.2
-        if max(math.dist(a,b) for a,b in zip(expected,xyz(objects[name])))>1e-5:raise LabError('Wrong constrained source geometry')
+        if len(xyz(objects[name]))!=len(expected) or max(math.dist(a,b) for a,b in zip(expected,xyz(objects[name])))>1e-5:raise LabError('Wrong constrained source geometry')
     for scene in snapshot['scenes']:
         if scene['units']['system']!='METRIC' or scene['units']['scale_length']!=1.:raise LabError('Source units')
     return validate(snapshot,snapshot)
