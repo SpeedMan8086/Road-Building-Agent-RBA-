@@ -1,37 +1,154 @@
 {
-  "status": "HOLD - preflight only",
-  "revisions": {
-    "04c98be": "04c98be74963094f7e7599cd1ed0f0bf177ece74",
-    "5243389": "524338907a7417741baa96bd4bd675953ff3e369",
-    "31596c5": "31596c567bfdbbb44ac97f5f3177460bfc20dfb2",
-    "7dc4ccf": "7dc4ccfa2f66e9d147514d31c35a520e6f6d327a",
-    "dfa7823": "dfa782338ea5322c2391e04e797ee1d471a07890",
-    "8521ae7": "8521ae7a94ffb7b68bdb8d30aeaff50d895a80bb",
-    "ffdf2f4": "ffdf2f4ca54a4b78dab1c00a9c964b61dcc7ab20",
-    "9e213cd": "9e213cd4e2d234d6b93ed27ef5071225392ccd74",
-    "775e3f0": "775e3f086134450af3569868ec42ff44fe7e2f4a",
-    "bb18d07": "bb18d07385d8bf8d13e5b898d398a4778956d625",
-    "c1f59f1": "c1f59f12a43702c1fb89f8a555578f502c4bd73e",
-    "194cf80": "194cf8091c50d932531e1f053a92afeeab13e729",
-    "3041ebd": "3041ebdc9eab5a344d1815eb8c5f8d58c200c85f",
-    "2fcbfd0": "2fcbfd02e98469e53130b89d814dbb122555adbf",
-    "7a40361": "7a403613e5b0876bd770e26b4ce2df58bbcec51a"
+  "schema_version": 2,
+  "status": "HOLD – awaiting independent review",
+  "base": "ffdf2f4ca54a4b78dab1c00a9c964b61dcc7ab20",
+  "reviewed_head": "908f5c0b7f1430d961a048b981584f72a309b355",
+  "history": {
+    "7a403613e5b0876bd770e26b4ce2df58bbcec51a": {
+      "status": "HOLD - preflight only",
+      "revisions": {
+        "5243389": "524338907a7417741baa96bd4bd675953ff3e369",
+        "04c98be": "04c98be74963094f7e7599cd1ed0f0bf177ece74",
+        "31596c5": "31596c567bfdbbb44ac97f5f3177460bfc20dfb2",
+        "7dc4ccf": "7dc4ccfa2f66e9d147514d31c35a520e6f6d327a",
+        "dfa7823": "dfa782338ea5322c2391e04e797ee1d471a07890",
+        "8521ae7": "8521ae7a94ffb7b68bdb8d30aeaff50d895a80bb",
+        "ffdf2f4": "ffdf2f4ca54a4b78dab1c00a9c964b61dcc7ab20",
+        "9e213cd": "9e213cd4e2d234d6b93ed27ef5071225392ccd74",
+        "775e3f0": "775e3f086134450af3569868ec42ff44fe7e2f4a",
+        "bb18d07": "bb18d07385d8bf8d13e5b898d398a4778956d625",
+        "c1f59f1": "c1f59f12a43702c1fb89f8a555578f502c4bd73e",
+        "194cf80": "194cf8091c50d932531e1f053a92afeeab13e729",
+        "3041ebd": "3041ebdc9eab5a344d1815eb8c5f8d58c200c85f",
+        "2fcbfd0": "2fcbfd02e98469e53130b89d814dbb122555adbf",
+        "7a40361": "7a403613e5b0876bd770e26b4ce2df58bbcec51a"
+      },
+      "tested_tree": "9aad3e81447b9402efc02acbdc1bb7b651956b99",
+      "windows": "10 build 19045 AMD64",
+      "git": "2.56.1.windows.1",
+      "python": "3.12.10",
+      "openssl": "3.0.16",
+      "sqlite": "3.49.1",
+      "pip": "25.0.1",
+      "sha256": {
+        "git.exe": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+        "python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+        "blender.exe": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+        "bundled-python.exe": "42aafd42212ef6c3014f8b0ca657e6221f95a5a6c0745bc616c0bfb057b6cd5d",
+        "runtime-final.json": "d1d15eb34fc590ad9bb03ca96210723831078e4f3d3ba514f6d282a01fd53f14",
+        "setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "rtp_rba-0.3.1-py3-none-any.whl": "75f754c4d613baed9e5cf4dca512b4e73be10b832ab7db068040cf3485b0c093"
+      },
+      "native_probe": {
+        "blender_version": "5.3.1",
+        "embedded_python": "3.13.13",
+        "platform": "Windows",
+        "architecture": "AMD64",
+        "build_hash": "6dba84d904e6",
+        "build_date": "2026-12-08",
+        "build_time": "02:50:58",
+        "autoexec_enabled": false,
+        "log_sha256": "6e031ba957452746b1033ddc35a892298afb73563c8c745a55800986d6369026",
+        "probe_only": true
+      },
+      "governing_pins": 13,
+      "mutation_enabled": false,
+      "installed_tests": {
+        "passed": 189,
+        "skipped": 18,
+        "failed": 0
+      },
+      "native_blender_geometry": "NOT RUN",
+      "native_blender_recovery": "NOT RUN",
+      "private_log_sha256": {
+        "baseline.txt": "31630b3b130da3f66f556e83a58b77b6adba9b85526cafe5a366822501d7cd72",
+        "oracle.txt": "4d67111b568fefd1f3f977824f0149afe22c43f88be6210218cafffc2bac7314",
+        "fixed.txt": "bcf83af6b209fba00cae0635c8cb76f69cca90c1d74539145a99c3b87a13b7f3",
+        "profile-before.txt": "4c50ead9cd007b5f01210f3b1eb50f884025c508db1b8e5e8d75ebc2439f0108",
+        "profile-tests.txt": "e678163de7aa2f3b5426c16422cba54fa2bcc655bc8c2279040fc3a73d37168e",
+        "pins-before.txt": "4a2d1d025d1ef3fe093a7f804e725e1043297eeb5f42ca0a038e3812e034c321",
+        "windows-tests.txt": "3bb992d47b30617dcec54078975a9f69644587929e7cfcdf993583abb846144f",
+        "bom-before.txt": "7914ff565e133e4744b2e28a277e175083a80ea22aec5fc331c0efdfa8e98152",
+        "final-suite.txt": "b11acf56b00253e982cc3bcd1f6826ccf199fa5c9172041d0b7a5eee55a15486",
+        "probe.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "probe2.txt": "01368c22d33a15cb565bc9cb04275fbbf14d5b054d9a38a55cd62157306355ad",
+        "probe3.txt": "f1823181e8a4e5778aff1f408033c8ddf0d861848342c1c914822b7b2963f862",
+        "probe4.txt": "bbdeaf1f8292d9573684922e797dcb750c22fc85ff00ad4805373030b5ee2268",
+        "job-probe.txt": "c95d8ee7a19acffd3b98910ca80491382cb07984ba55e5aab8e67035c554beb8",
+        "verified-doctrine.json": "dbf06229dafd4ad27d526abef23a7a91020fa937df6b75243c35af17f7f238b3"
+      }
+    },
+    "908f5c0b7f1430d961a048b981584f72a309b355": {
+      "tree": "43524c64350a217a309b93e278ff7d82fdf0c72e",
+      "review": 6344803972,
+      "local": {
+        "passed": 192,
+        "skipped": 18,
+        "failed": 0,
+        "sha256": "b142eedd9f75252095db6640b5067277814f9fa4e069dc91cf62df99119d9515"
+      },
+      "hosted": {
+        "run": 49467389043,
+        "linux": {
+          "job": 152279085660,
+          "passed": 208,
+          "skipped": 2,
+          "failed": 0
+        },
+        "windows": {
+          "job": 152279086041,
+          "passed": 197,
+          "skipped": 13,
+          "failed": 0
+        }
+      },
+      "probe": {
+        "revision": "5124bbd0ff7822bed608b125fd7d8cad8e48dd17",
+        "probe_only": true,
+        "log_sha256": "000bfeef0b3ae2b814a2cd5929d268cb1524955b3dfeefc79365f58aeb9ed02c"
+      }
+    }
   },
-  "tested_tree": "9aad3e81447b9402efc02acbdc1bb7b651956b99",
-  "windows": "10 build 19045 AMD64",
-  "git": "2.56.1.windows.1",
-  "python": "3.12.10",
-  "openssl": "3.0.16",
-  "sqlite": "3.49.1",
-  "pip": "25.0.1",
-  "sha256": {
-    "git.exe": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
-    "python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
-    "blender.exe": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
-    "bundled-python.exe": "42aafd42212ef6c3014f8b0ca657e6221f95a5a6c0745bc616c0bfb057b6cd5d",
-    "runtime-final.json": "d1d15eb34fc590ad9bb03ca96210723831078e4f3d3ba514f6d282a01fd53f14",
-    "setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
-    "rtp_rba-0.3.1-py3-none-any.whl": "75f754c4d613baed9e5cf4dca512b4e73be10b832ab7db068040cf3485b0c093"
+  "governing_pins": 13,
+  "north_star": "1.0.0",
+  "mutation_enabled": false,
+  "environment": {
+    "windows": "10 build 19045 AMD64",
+    "git": "2.56.1.windows.1",
+    "python": "3.12.10",
+    "openssl": "3.0.16",
+    "sqlite": "3.49.1",
+    "pip": "25.0.1",
+    "sha256": {
+      "git.exe": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+      "python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+      "blender.exe": "ec3f3c8b219a91de7bd6afe48d2e5dd46ce2b4e39d057b9ce6a39ba6a2df6820",
+      "bundled-python.exe": "42aafd42212ef6c3014f8b0ca657e6221f95a5a6c0745bc616c0bfb057b6cd5d",
+      "runtime-final.json": "d1d15eb34fc590ad9bb03ca96210723831078e4f3d3ba514f6d282a01fd53f14",
+      "setuptools-84.2.1-py3-none-any.whl": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "rtp_rba-0.3.1-py3-none-any.whl": "75f754c4d613baed9e5cf4dca512b4e73be10b832ab7db068040cf3485b0c093"
+    }
+  },
+  "corrections": {
+    "oracle": "d0234a84bf417afbcc2037f99e1c962eca9b8d8b",
+    "custody_oracle": "0c06f62c6d146da18ee8044f8bbc519706959e7b",
+    "inventory": "3bbad68f69bb85e9be3b48660210034ae9cbc07e",
+    "optional_oracle": "55308fb33490a5db381bfa472654054a8d72c313",
+    "optional_fix": "b4070327087873635bb0374f219913d87db98d90",
+    "runtime": "133b8e5c9d5c5c6756b209d37d06eaba8863d42b",
+    "before_log_sha256": {
+      "inventory_and_staging": "a8fcd5c8265a95538587810b0b8a85eed960a76d1c31876bda15e6613b01e19c",
+      "mocked_copy": "7249e44d9b63c9206d697f0429135eef9282ac5f90dbf99ba82f7c3714e95527",
+      "custody": "0d8461603f90bc31aa5d2393e3e58e173bca548cb64f6ae6ceb0b7fb08d14018",
+      "optional": "f51f4274d84f9039d91a0c7c16d0d3a5d2e778385c2938424b49957688ca4096"
+    }
+  },
+  "inventory": {
+    "files": 169,
+    "parsed": 166,
+    "syntax_unavailable": 1,
+    "invalid_version": 2,
+    "third_party_imports": 0
   },
   "native_probe": {
     "blender_version": "5.3.1",
@@ -42,33 +159,21 @@
     "build_date": "2026-12-08",
     "build_time": "02:50:58",
     "autoexec_enabled": false,
-    "log_sha256": "6e031ba957452746b1033ddc35a892298afb73563c8c745a55800986d6369026",
-    "probe_only": true
+    "log_sha256": "a3e827cf94880c5d57e40dbca2996acd3d6ccadda14193bda32c17e83f42cc21",
+    "probe_only": true,
+    "commit": "133b8e5c9d5c5c6756b209d37d06eaba8863d42b",
+    "tree": "5fcbf2acc4753f09e0d2b85197de7c9248395744",
+    "files": 6514,
+    "total_bytes": 875004391,
+    "max_bytes": 127372248,
+    "probe_bytes": 708,
+    "sizes_sha256": "f289d3f1353d7343e874b99f11c06abbdf9d215fe914ae0b2af1db4b81a02e99"
   },
-  "governing_pins": 13,
-  "mutation_enabled": false,
-  "installed_tests": {
-    "passed": 189,
-    "skipped": 18,
-    "failed": 0
-  },
-  "native_blender_geometry": "NOT RUN",
-  "native_blender_recovery": "NOT RUN",
-  "private_log_sha256": {
-    "baseline.txt": "31630b3b130da3f66f556e83a58b77b6adba9b85526cafe5a366822501d7cd72",
-    "oracle.txt": "4d67111b568fefd1f3f977824f0149afe22c43f88be6210218cafffc2bac7314",
-    "fixed.txt": "bcf83af6b209fba00cae0635c8cb76f69cca90c1d74539145a99c3b87a13b7f3",
-    "profile-before.txt": "4c50ead9cd007b5f01210f3b1eb50f884025c508db1b8e5e8d75ebc2439f0108",
-    "profile-tests.txt": "e678163de7aa2f3b5426c16422cba54fa2bcc655bc8c2279040fc3a73d37168e",
-    "pins-before.txt": "4a2d1d025d1ef3fe093a7f804e725e1043297eeb5f42ca0a038e3812e034c321",
-    "windows-tests.txt": "3bb992d47b30617dcec54078975a9f69644587929e7cfcdf993583abb846144f",
-    "bom-before.txt": "7914ff565e133e4744b2e28a277e175083a80ea22aec5fc331c0efdfa8e98152",
-    "final-suite.txt": "b11acf56b00253e982cc3bcd1f6826ccf199fa5c9172041d0b7a5eee55a15486",
-    "probe.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "probe2.txt": "01368c22d33a15cb565bc9cb04275fbbf14d5b054d9a38a55cd62157306355ad",
-    "probe3.txt": "f1823181e8a4e5778aff1f408033c8ddf0d861848342c1c914822b7b2963f862",
-    "probe4.txt": "bbdeaf1f8292d9573684922e797dcb750c22fc85ff00ad4805373030b5ee2268",
-    "job-probe.txt": "c95d8ee7a19acffd3b98910ca80491382cb07984ba55e5aab8e67035c554beb8",
-    "verified-doctrine.json": "dbf06229dafd4ad27d526abef23a7a91020fa937df6b75243c35af17f7f238b3"
-  }
+  "not_run": [
+    "Windows Blender geometry, independent reopen and recovery",
+    "Windows native governance crypto",
+    "third-party add-on execution",
+    "VM containment qualification"
+  ],
+  "report_head_evidence": "Issue #14 and PR #18 link the report commit to tested code without a circular hash."
 }
