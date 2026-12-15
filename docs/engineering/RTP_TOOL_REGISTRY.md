@@ -55,3 +55,7 @@ are archived under historical_research by CEO-2026-12-14-PHYSICS-SCOPE.
 The CEO exclusively owns physics. Protect existing, suspected and shared
 data. ENG-008 adds [registered visual evidence](GEO_REFERENCE.md).
 The operational dispatcher remains read-only.
+
+ENG-009 adds [offline package intake](REFERENCE_PACKAGES.md) under
+rtp.eng009.package. Only fixed synthetic inputs are qualified. No operational
+retrieval, real dataset use or production mutation is enabled.
