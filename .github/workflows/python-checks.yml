@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, codex/stab-006-windows, codex/stab-001-closure, codex/stab-006-visual-imports, codex/stab-003-reference-time, codex/stab-006-visual-sentinels, codex/stab-006-guard-project, codex/stab-006-sentinel-bounds, codex/stab-001-integrated-recovery, codex/stab-006-primitive-profile]
+    branches: [main, codex/stab-006-windows, codex/stab-001-closure, codex/stab-006-visual-imports, codex/stab-003-reference-time, codex/stab-006-visual-sentinels, codex/stab-006-guard-project, codex/stab-006-sentinel-bounds, codex/stab-001-integrated-recovery, codex/stab-006-primitive-profile, codex/stab-006-cloud-persistence]
 
 permissions:
   contents: read

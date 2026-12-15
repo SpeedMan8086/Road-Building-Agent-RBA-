@@ -10,7 +10,11 @@ from mutation.contracts import revision
 from boundary.contracts import parse_request
 from boundary.validation import qualify_source,validate
 root,data=job();open_input(root,data);snapshot=json.loads(json.dumps(capture(construction=True),sort_keys=True,allow_nan=False))
-if data['mode']=='source':result=qualify_source(snapshot)
+if data['mode']=='source':
+ if sys.platform=='linux':
+  from construction.blender.cloud_source import retention
+  retention(bpy,creating=False)
+ result=qualify_source(snapshot)
 else:
  before=bounded_json(root/'baseline.json',2*1024*1024)
  if revision(before)!=data['baseline_revision']:raise LabError('Baseline revision mismatch')
