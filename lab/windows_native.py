@@ -199,7 +199,7 @@ def one_case(base, case, custody):
 def _stage(profile):
     if profile not in ("native", "inspection"):
         raise LabError("Unknown Windows profile")
-    checkout = "source" if profile == "native" else "closure"
+    checkout = "source" if profile == "native" else "integrated"
     root = reject_links(HERE.parents[1])
     if (not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
             or sys.platform != "win32" or digest(sys.executable) != win.PYTHON

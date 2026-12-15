@@ -5,6 +5,7 @@ import bpy
 sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from mutation.blender.common import job,save
+from construction.blender.sentinel import configure
 root,data=job()
 for o in list(bpy.data.objects):bpy.data.objects.remove(o,do_unlink=True)
 for c in list(bpy.data.collections):bpy.data.collections.remove(c)
@@ -17,6 +18,7 @@ s.location=(300,300,5);s['rtp_protected']='ENG005 synthetic sentinel'
 mat=bpy.data.materials.new('Sentinel_Material');s.data.materials.append(mat)
 u=s.data.uv_layers.new(name='Sentinel_UV')
 for x,v in zip(u.data,[(0,0),(1,0),(1,1),(0,1)]):x.uv=v
+configure(s,mat,None)
 from geo.plans import GUARD,ALIAS
 guard=add(GUARD,[(0,0,0),(1,0,0),(0,0,1)],[(0,1,2)])
 guard.location=(310,310,0)

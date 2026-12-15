@@ -97,38 +97,53 @@ def fixture(module, windows=False):
                              units=dict(system="METRIC", scale_length=1., length_unit="METERS"))])
 
 
+def replay_source(module, source):
+    """Offline replay for the measured source, before any registration. Never mutate the input."""
+    windows = construction.sys.platform == "win32"
+    if module.qualify_source(source)["status"] != "passed":
+        raise AssertionError("positive source denied")
+    cases = [("material","diffuse_color",[1.,0.,0.,1.]), ("material","metallic",1.),
+             ("material","roughness",0.), ("material","specular_intensity",0.),
+             ("material","use_nodes",not windows), ("material","use_backface_culling",True),
+             ("object","hide_render",True), ("object","hide_viewport",True),
+             ("object","visible_camera",False), ("object","visible_shadow",False)]
+    if module in (construction,boundary):
+        cases.extend([("modifier","render_levels",5), ("modifier","show_render",False),
+                      ("modifier","subdivision_type","SIMPLE"), ("modifier","quality",1),
+                      ("modifier","uv_smooth","NONE"), ("modifier","use_creases",False),
+                      ("modifier","use_limit_surface",False), ("modifier","use_custom_normals",True),
+                      ("modifier","boundary_smooth","PRESERVE_CORNERS")])
+        if windows:
+            cases.append(("modifier","use_adaptive_subdivision",True))
+    if windows:
+        cases.extend([("shader","default_value",[1.,0.,0.,1.]), ("graph","links",[])])
+    for kind, field, value in cases:
+        bad = deepcopy(source)
+        mat = next(m for m in bad["materials"] if m["name"] == "Sentinel_Material")
+        obj = next(o for o in bad["objects"] if o["name"] == "Protected_Sentinel")
+        if kind == "object": target = obj["properties"]
+        elif kind == "material": target = mat["properties"]
+        elif kind == "modifier": target = obj["modifiers"][0]["properties"]
+        elif kind == "shader": target = next(v for node in mat["nodes"]["nodes"] for v in node["inputs"] if v["name"] == "Base Color")
+        else: target = mat["nodes"]
+        target[field] = value
+        try:
+            module.qualify_source(bad)
+        except LabError:
+            continue
+        raise AssertionError((module.__name__, kind, field, "accepted"))
+    return len(cases)
+
+
 class VisualSource(unittest.TestCase):
     def test_pm_26_01(self):
         for module in (construction, boundary, geo, references):
             for windows in (False, True):
                 platform = "win32" if windows else "linux"
-                with patch.object(construction, "sys", SimpleNamespace(platform=platform), create=True):
+                with patch.object(construction, "sys", SimpleNamespace(platform=platform)):
                     source = fixture(module, windows)
-                    self.assertEqual(module.qualify_source(source)["status"], "passed")
-                    cases = [("material","diffuse_color",[1.,0.,0.,1.]), ("material","metallic",1.),
-                             ("material","roughness",0.), ("material","specular_intensity",0.),
-                             ("material","use_nodes",not windows), ("material","use_backface_culling",True),
-                             ("object","hide_render",True), ("object","hide_viewport",True),
-                             ("object","visible_camera",False), ("object","visible_shadow",False)]
-                    if module in (construction,boundary):
-                        cases.extend([("modifier","render_levels",5), ("modifier","show_render",False),
-                                      ("modifier","subdivision_type","SIMPLE"), ("modifier","quality",1),
-                                      ("modifier","uv_smooth","NONE"), ("modifier","use_creases",False),
-                                      ("modifier","use_limit_surface",False)])
-                    if windows:
-                        cases.extend([("shader","default_value",[1.,0.,0.,1.]), ("graph","links",[])])
-                    for kind, field, value in cases:
-                        bad = deepcopy(source)
-                        mat = bad["materials"][0]
-                        obj = bad["objects"][0]
-                        if kind == "object": target = obj["properties"]
-                        elif kind == "material": target = mat["properties"]
-                        elif kind == "modifier": target = obj["modifiers"][0]["properties"]
-                        elif kind == "shader": target = mat["nodes"]["nodes"][0]["inputs"][0]
-                        else: target = mat["nodes"]
-                        target[field] = value
-                        with self.subTest(group=module.__name__, platform=platform, field=field), self.assertRaises(LabError):
-                            module.qualify_source(bad)
+                    count = replay_source(module, source)
+                    self.assertEqual(count, 10 + 2*windows + (9+windows)*(module in (construction,boundary)))
 
     def test_initial_sentinel(self):
         for module in (construction, boundary, geo, references):

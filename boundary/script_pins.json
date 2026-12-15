@@ -4,7 +4,7 @@
   "boundary/blender/inspect.py": "4bb1460eeb518de99034a2cff27f30b6a6481f51eeeb3198d01ed4f5cff366e8",
   "boundary/blender/mutate.py": "7629abc4a76801f419c2ddf963e59b6a5bf58f43ecab976f4260f9ce47a3b5ab",
   "boundary/blender/operations.py": "03ec8e94d2dcc2488b8afd2b29134da56dd8a00da299090d97e545e582a1a054",
-  "boundary/blender/source.py": "a35d105503d34b1d25062d06fac9973a463b639b02ceefa36ca2cf54cf735806",
+  "boundary/blender/source.py": "e6d3310b6ea7ce0929b6e8fe28c2fad31d87a02e6116aa4ba4b079f93c71e647",
   "boundary/contracts.py": "22d2def458d7e799652781217faef049589e0af10be2a91c5833879eef349e5b",
   "boundary/fixtures/QUALIFICATION.md": "9ee5f15b4931c327abdda16ccd8cc53a0c2042e3545c6720f4835b99735d2d9b",
   "boundary/fixtures/observations.json": "1cd68b946ff0a7f29512e958aa645e4ed17d45f2863d5a8667235acf0f29b32e",
