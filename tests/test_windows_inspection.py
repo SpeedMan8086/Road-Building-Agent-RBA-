@@ -3,7 +3,10 @@ from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
+from types import SimpleNamespace
+import importlib.util
+import sys
 
 from lab import windows_inspection as profile
 from lab.contracts import LabError, digest, read_json
@@ -22,6 +25,49 @@ class WindowsInspection(unittest.TestCase):
         self.assertEqual(set(profile.SCRIPTS.values()), {
             "bridge/blender/inspect_scene.py", "mutation/blender/create_guard.py",
             "mutation/blender/corrupt.py", "mutation/blender/inspect.py"})
+
+    def test_windows_guard_writer(self):
+        # Offline API spy. Model the previously observed loss of unreferenced material.
+        spec = importlib.util.spec_from_file_location("guard_io", ROOT / "mutation/blender/common.py")
+        worker = importlib.util.module_from_spec(spec)
+        bpy = Mock()
+        with patch.dict(sys.modules, {"bpy": bpy}):
+            spec.loader.exec_module(worker)
+        worker.sys = SimpleNamespace(platform="win32")
+        orphan = SimpleNamespace(name="Material", use_fake_user=False, users=0)
+        protected = SimpleNamespace(name="Protected_Material", use_fake_user=False, users=1)
+        bpy.data.materials = [orphan, protected]
+        def save(*, filepath, check_existing):
+            self.assertTrue(check_existing)
+            self.assertEqual(Path(filepath).name, "candidate.blend")
+            keep = [m.name for m in bpy.data.materials if m.users or m.use_fake_user]
+            Path(filepath).write_text(",".join(keep))
+            return {"FINISHED"}
+        bpy.ops.wm.save_as_mainfile.side_effect = save
+        for creating in (True, False):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                worker.save_guard(root, creating=creating)
+                self.assertEqual((root/"candidate.blend").read_text(), "Material,Protected_Material")
+                self.assertFalse(protected.use_fake_user)
+                with self.assertRaises(LabError):
+                    worker.save_guard(root, creating=creating)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            orphan.use_fake_user = False
+            with self.assertRaises(LabError):
+                worker.save_guard(root, creating=False)
+            self.assertFalse(orphan.use_fake_user)
+            orphan.use_fake_user = True
+            bpy.ops.wm.save_as_mainfile.side_effect = None
+            bpy.ops.wm.save_as_mainfile.return_value = {"CANCELLED"}
+            with self.assertRaises(LabError):
+                worker.save_guard(root, creating=False)
+            bpy.data.libraries.write.assert_not_called()
+            worker.sys = SimpleNamespace(platform="linux")
+            with patch.object(worker, "save") as cloud:
+                worker.save_guard(root, creating=True)
+                cloud.assert_called_once_with(root)
 
     def test_no_fallback_or_wrong_order(self):
         with self.assertRaises(LabError), profile.native._stage("arbitrary"):
@@ -74,7 +120,15 @@ class WindowsInspection(unittest.TestCase):
                               + " "*(offset+4) + "^"*(len(line)-offset) + "\r\n"
                               + "lab.contracts.LabError: Independent rejection: ['protected_stored_semantics']\r\n")
                 trace += f"\nError: script failed, file: '{script}', exiting.\n"
+            if step in ("create_guard", "corrupt"):
+                trace = 'Info: Saved as "candidate.blend"\r\n'
+                for wrong in ("", trace*2, trace.replace("candidate", "input")):
+                    with self.subTest(step=step, wrong=wrong), self.assertRaises(LabError):
+                        profile.transcript(step, script, work, 0, head+wrong+banner)
             output = head + trace + banner
+            with self.assertRaises(LabError):
+                profile.transcript(step, script, work, rc,
+                                   head+"Warning: Library file, loading empty scene\n"+trace+banner)
             rc = 17 if trace else 0
             profile.transcript(step, script, work, rc, output)
             if step == "limit":
@@ -87,6 +141,13 @@ class WindowsInspection(unittest.TestCase):
                 with self.assertRaises(LabError):
                     profile.transcript(step, script, work, code, bad)
 
+    def test_source_material_retention(self):
+        for materials in ([], [{"name":"Protected_Material","properties":{"use_fake_user":False}}],
+                          [{"name":"Material","properties":{"use_fake_user":False}},
+                           {"name":"Protected_Material","properties":{"use_fake_user":False}}]):
+            with self.subTest(materials=materials), self.assertRaises(LabError):
+                profile.check_guard_materials({"materials":materials})
+
     def test_synthetic_host_transaction(self):
         # Simulated child products only. Use the actual journal, checkpoint and rollback.
         spec = read_json(ROOT / "mutation/fixtures/span_expected.json")
@@ -96,6 +157,9 @@ class WindowsInspection(unittest.TestCase):
             properties=dict(location=g["location"]), collections=[g["collection"]], custom=g["custom_property"],
             mesh=dict(vertices=[dict(co=v) for v in g["vertices"]], uv=[dict(values=g["uv"])],
                       faces=[dict(indices=f) for f in g["faces"]])))
+        baseline["materials"] = [
+            dict(name="Material", properties=dict(use_fake_user=True)),
+            dict(name=g["material"], properties=dict(use_fake_user=False))]
         failed = deepcopy(baseline)
         for v, point in zip(failed["objects"][0]["mesh"]["vertices"], spec["expected_vertices"], strict=True):
             v["co"] = point
