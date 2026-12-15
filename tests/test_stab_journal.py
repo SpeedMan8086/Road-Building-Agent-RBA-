@@ -109,3 +109,35 @@ class Journal(unittest.TestCase):
             owner.change(1,'published')
         self.assertTrue(owner.hold)
         self.assertEqual(owner.witness,floor)
+
+    def test_truncated_restart(self):
+        self.owner.db.write_bytes(self.owner.db.read_bytes()[:128])
+        self.assert_denied()
+        # Simulate dropping only the worker's volatile latch.
+        self.owner.hold = False
+        self.assert_denied()
+
+    def test_extraneous_storage(self):
+        side = self.owner.db.with_name(self.owner.db.name + '-wal')
+        side.write_bytes(b'unrecognized')
+        self.assert_denied()
+        self.assertEqual(side.read_bytes(), b'unrecognized')
+
+    def test_staging_cannot_resume_after_hold(self):
+        try:
+            signer = self.enterContext(TestIssuer())
+        except Unavailable as exc:
+            self.skipTest(str(exc))
+        owner = Custodian(signer.public)
+        self.addCleanup(owner.close)
+        lab = Rehearsal(owner)
+        self.addCleanup(lab.close)
+        now = int(time.time())
+        raw = encode(owner.envelope(1, owner.history()[1], now-1, now+60))
+        with self.assertRaises(Interrupted):
+            lab.switch(raw, signer.sign(CONTEXT+raw), fault='before_stage')
+        self.assertEqual(lab.startup(), 'quarantine')
+        floor = owner.witness
+        with self.assertRaises(ValueError):
+            owner.change(1, 'published')
+        self.assertEqual(owner.witness, floor)
