@@ -1032,6 +1032,43 @@
       "qualification_status": "ENG-008 Cloud synthetic only",
       "integration_strategy": "D",
       "exposed_to_agent": false
+    },
+    {
+      "tool_id": "rtp.eng009.package",
+      "name": "Registered synthetic package intake",
+      "construction_purpose": "Compare terrain and independently measured edges",
+      "input_requirements": "ReferenceRequest v6, signed geo001, reviewed intake and processing grants",
+      "output_format": "Separate candidate, numerical validation and persistent transaction record",
+      "supported_blender_versions": [],
+      "research_versions": [
+        "Cloud Blender 4.3.2"
+      ],
+      "applicable_phases": [
+        1
+      ],
+      "implementation_reference": "references/plans.py",
+      "required_geometry_selection": "Create only isolated visual strip and ledger. Protect all existing data.",
+      "execution_context": "Fixed synthetic engineering worker only",
+      "parameters": "REFERENCE_PACKAGES.md",
+      "expected_effects": "Registered visual strip and provenance",
+      "potential_side_effects": "Selection/context changes, topology or UV changes; dependencies and indices may be invalidated. No production execution permitted.",
+      "authorization_requirements": "Separate synthetic issuer, one-use exact evidence/plan approval through shared transaction engine",
+      "validation_requirements": "Quarantine hashes, control residuals, reopened anchors, tile coverage, shared data and recovery",
+      "failure_conditions": [
+        "missing authority or context",
+        "stale revision",
+        "out-of-scope selection",
+        "non-finite/invalid parameters",
+        "validation mismatch"
+      ],
+      "approved_example_references": [
+        "references/fixtures/ORACLE.md"
+      ],
+      "example_status": "Synthetic only; no founder project comparison",
+      "implementation_status": "Implemented engineering library; no production dispatcher registration",
+      "qualification_status": "Synthetic Cloud only. No provider qualification",
+      "integration_strategy": "D",
+      "exposed_to_agent": false
     }
   ],
   "historical_research": [
