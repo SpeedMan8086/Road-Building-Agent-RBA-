@@ -120,6 +120,7 @@ class WindowsInspection(unittest.TestCase):
                               + " "*(offset+4) + "^"*(len(line)-offset) + "\r\n"
                               + "lab.contracts.LabError: Independent rejection: ['protected_stored_semantics']\r\n")
                 trace += f"\nError: script failed, file: '{script}', exiting.\n"
+            rc = 17 if trace else 0
             if step in ("create_guard", "corrupt"):
                 trace = 'Info: Saved as "candidate.blend"\r\n'
                 for wrong in ("", trace*2, trace.replace("candidate", "input")):
@@ -129,7 +130,6 @@ class WindowsInspection(unittest.TestCase):
             with self.assertRaises(LabError):
                 profile.transcript(step, script, work, rc,
                                    head+"Warning: Library file, loading empty scene\n"+trace+banner)
-            rc = 17 if trace else 0
             profile.transcript(step, script, work, rc, output)
             if step == "limit":
                 altered = output.replace("inspect(root)\r\n", "inspect(root)\r\n             ~~~~~~~^^^^^^\r\n")
