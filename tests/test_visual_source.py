@@ -74,7 +74,9 @@ class VisualSource(unittest.TestCase):
             source = fixture(module)
             self.assertEqual(module.qualify_source(source)["status"], "passed")
             for case in ("slot", "material", "uv", "layer", "corner", "face", "edge", "location",
-                         "world", "marker", "modifier", "duplicate", "unlinked", "missing"):
+                         "world", "marker", "modifier", "duplicate", "unlinked", "missing",
+                         "slot_index", "extra_layer", "layer_name", "mesh_name", "bool_coord",
+                         "short_uv", "scene_type", "extra_scene", "missing_face", "duplicate_material"):
                 bad = deepcopy(source)
                 obj = bad["objects"][0]
                 mesh = obj["mesh"]
@@ -92,5 +94,15 @@ class VisualSource(unittest.TestCase):
                 if case == "duplicate": bad["objects"].append(deepcopy(obj))
                 if case == "unlinked": bad["scenes"][0]["objects"].remove(obj["name"])
                 if case == "missing": del mesh["uv"]
+                if case == "slot_index": mesh["faces"][0]["properties"]["material_index"] = 1
+                if case == "extra_layer": mesh["uv"].append(deepcopy(mesh["uv"][0]))
+                if case == "layer_name": mesh["uv"][0]["name"] = "WrongUV"
+                if case == "mesh_name": mesh["name"] = "WrongMesh"
+                if case == "bool_coord": mesh["vertices"][0]["co"][0] = False
+                if case == "short_uv": mesh["uv"][0]["values"].pop()
+                if case == "scene_type": bad["scenes"][0]["objects"] = obj["name"]
+                if case == "extra_scene": bad["scenes"].append(deepcopy(bad["scenes"][0]))
+                if case == "missing_face": mesh["faces"].clear()
+                if case == "duplicate_material": bad["materials"] *= 2
                 with self.subTest(module=module.__name__, case=case), self.assertRaises(LabError):
                     module.qualify_source(bad)

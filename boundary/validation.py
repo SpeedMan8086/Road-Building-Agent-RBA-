@@ -3,7 +3,7 @@ import copy,json,math
 from types import SimpleNamespace
 from bridge.contracts import LabError,finite_tree
 from mutation.contracts import revision
-from construction.validation import xyz,named,stored,topology_check,created_object_check,protected_diff
+from construction.validation import qualify_sentinel,xyz,named,stored,topology_check,created_object_check,protected_diff
 from boundary.fixtures.oracle import reference,frame,length
 
 
@@ -145,6 +145,7 @@ def validate(before,after,request=None):
 
 
 def qualify_source(snapshot):
+    qualify_sentinel(snapshot, subdivision=True)
     objects=named(snapshot)
     names={'Protected_Road','Protected_Sentinel','Interpolation_H','Interpolation_V','Interpolation_L','Interpolation_Sharp','Axis_H','Axis_V'}
     if set(objects)!=names:raise LabError('Unknown boundary source')

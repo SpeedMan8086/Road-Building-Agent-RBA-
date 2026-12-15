@@ -4,7 +4,7 @@ import json
 import math
 import struct
 from bridge.contracts import LabError
-from construction.validation import named,xyz
+from construction.validation import qualify_sentinel,named,xyz
 from boundary.validation import validate as baseline,stats
 from boundary.fixtures.oracle import frame,reference
 from mutation.contracts import revision
@@ -13,6 +13,7 @@ from geo.sources import Grid,read,REGISTRY
 
 
 def qualify_source(snapshot):
+    qualify_sentinel(snapshot, subdivision=False)
     objects=named(snapshot)
     if (set(objects)!={GUARD,ALIAS,'Protected_Sentinel'} or
             objects[GUARD]['mesh']!=objects[ALIAS]['mesh'] or

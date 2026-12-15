@@ -234,7 +234,53 @@ def validate(before,after,request=None):
     return {'status':'failed' if errors else 'passed','errors':sorted(set(errors)),'before_revision':revision(before),'after_revision':revision(after),'metrics':metrics}
 
 
+def qualify_sentinel(snapshot, *, subdivision):
+    """Bind the initial protected quad before any self-comparison or registration."""
+    def vector(actual, expected):
+        return (type(actual) is list and len(actual)==len(expected)
+                and all(type(a) in (int,float) and a==b for a,b in zip(actual,expected)))
+
+    try:
+        obj, = (o for o in snapshot['objects'] if o['name']=='Protected_Sentinel')
+        scene, = snapshot['scenes']
+        mesh = obj['mesh']
+        face, = mesh['faces']
+        uv, = mesh['uv']
+        points = [[0,0,0],[2,0,0],[2,2,0],[0,2,0]]
+        world = [[1,0,0,300],[0,1,0,300],[0,0,1,5],[0,0,0,1]]
+        corners = [[0,0],[1,0],[1,1],[0,1]]
+        edges = [e['indices'] for e in mesh['edges']]
+        if (type(scene['objects']) is not list or scene['objects'].count(obj['name'])!=1
+                or mesh['name']!='Protected_Sentinel_Mesh'
+                or obj['custom']!={'rtp_protected':'ENG005 synthetic sentinel'}
+                or not vector(obj['properties']['location'],[300,300,5])
+                or not all(vector(a,b) for a,b in zip(obj['world_matrix'],world,strict=True))
+                or not all(vector(a,b) for a,b in zip(xyz(obj),points,strict=True))
+                or any(type(i) is not int for e in edges for i in e)
+                or sorted(sorted(e) for e in edges)!=[[0,1],[0,3],[1,2],[2,3]]
+                or face['indices']!=[0,1,2,3] or any(type(i) is not int for i in face['indices'])
+                or type(face['properties']['material_index']) is not int or face['properties']['material_index']!=0
+                or obj['materials']!=['Sentinel_Material']
+                or [m['name'] for m in snapshot['materials']].count('Sentinel_Material')!=1
+                or uv['name']!='Sentinel_UV'
+                or not all(vector(a,b) for a,b in zip(uv['values'],corners,strict=True))):
+            raise LabError('Unexpected visual sentinel')
+        if subdivision:
+            mod, = obj['modifiers']
+            if (mod['name']!='Sentinel_Subdivision' or mod['type']!='SUBSURF'
+                    or type(mod['properties']['levels']) is not int or mod['properties']['levels']!=1
+                    or mod['properties']['show_viewport'] is not False):
+                raise LabError('Unexpected sentinel subdivision')
+        elif obj['modifiers']!=[]:
+            raise LabError('Unexpected sentinel modifier')
+    except LabError:
+        raise
+    except (KeyError,TypeError,ValueError,IndexError,AttributeError) as exc:
+        raise LabError('Malformed visual sentinel') from exc
+
+
 def qualify_source(snapshot):
+    qualify_sentinel(snapshot, subdivision=True)
     objects=named(snapshot)
     expected={'Protected_Road','Protected_Sentinel','Interpolation_H','Interpolation_V','Interpolation_L','Interpolation_Sharp'}
     if set(objects)!=expected:raise LabError('Unknown construction source inventory')
