@@ -121,6 +121,31 @@ class AuthorizationTests(unittest.TestCase):
 
 
 class MutationValidationTests(unittest.TestCase):
+    def test_reopen_evidence_must_be_complete(self):
+        source=snapshot()
+        for key in ("face_areas","triangle_areas","face_normals","triangle_normals"):
+            for change in ("empty","truncated","extra","wrong_type"):
+                after=copy.deepcopy(source)
+                data=after["objects"][0]["derived"][key]
+                if change=="empty":data.clear()
+                elif change=="truncated":data.pop()
+                elif change=="extra":data.append(data[0])
+                else:data[0]=[0,0,True] if key.endswith("normals") else True
+                with self.subTest(key=key,change=change):
+                    self.assertIn(key,validate(source,after,changed=False)["errors"])
+
+    def test_reopen_indices_and_coordinates(self):
+        for indices in ([0,0,1],[0,1,22],[0,1,False],[0,1,2,3]):
+            source=snapshot()
+            source["objects"][0]["derived"]["triangles"][0]=indices
+            with self.subTest(indices=indices),self.assertRaises(LabError):
+                qualify_source(source,False)
+        for point in ([0,2.9,0,1],[False,2.9,0]):
+            source=snapshot()
+            source["objects"][0]["mesh"]["vertices"][0]["co"]=point
+            with self.subTest(point=point),self.assertRaises(LabError):
+                qualify_source(source,False)
+
     def test_independent_numeric_oracle(self):
         b=snapshot();a=copy.deepcopy(b)
         expected=json.loads((ROOT/'mutation/fixtures/span_expected.json').read_text())
