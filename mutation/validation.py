@@ -18,6 +18,11 @@ def stored(s):
     return r
 
 
+def vector3(values):
+    return (type(values) is list and len(values)==3
+            and all(type(x) in (int,float) and math.isfinite(x) for x in values))
+
+
 def validate(before, after, *, changed):
     finite_tree(before); finite_tree(after)
     expected=bounded_json(ROOT/'mutation/fixtures/span_expected.json',65536)
@@ -26,6 +31,8 @@ def validate(before, after, *, changed):
         b,a=stored(before),stored(after)
         bv,av=vertices(b),vertices(a)
         if len(av)!=22 or len(bv)!=22: raise LabError('Wrong road vertex count')
+        if not all(vector3(v) for v in bv+av):
+            raise LabError('Malformed position')
         for i,(old,new) in enumerate(zip(bv,av)):
             if changed and i in range(8,14):
                 if old[0]!=new[0] or old[2]!=new[2]: errors.append(f'locked_axis:{i}')
@@ -41,11 +48,21 @@ def validate(before, after, *, changed):
         for key,value in {'vertices':22,'edges':31,'faces':10,'boundary_edges':22,'interior_edges':9,
                           'components':1,'loose_vertices':0,'loose_edges':0}.items():
             if counts.get(key)!=value: errors.append('counts:'+key)
-        if len(d['triangles'])!=20: errors.append('triangles')
-        for key in ('face_areas','triangle_areas'):
-            if not all(x>0 for x in d[key]): errors.append(key)
-        for key in ('face_normals','triangle_normals'):
-            if not all(n[2]>0 for n in d[key]): errors.append(key)
+        triangles=d['triangles']
+        if (type(triangles) is not list or len(triangles)!=20 or any(
+                type(t) is not list or len(t)!=3 or
+                any(type(i) is not int or not 0<=i<22 for i in t) or len(set(t))!=3
+                for t in triangles)):
+            errors.append('triangles')
+        for kind,count in (('face',10),('triangle',20)):
+            areas=d[kind+'_areas']
+            normals=d[kind+'_normals']
+            if (type(areas) is not list or len(areas)!=count or
+                    not all(type(x) in (int,float) and x>0 for x in areas)):
+                errors.append(kind+'_areas')
+            if (type(normals) is not list or len(normals)!=count or
+                    not all(vector3(n) and n[2]>0 for n in normals)):
+                errors.append(kind+'_normals')
         # Recheck the fixture's complete explicit coordinate oracle, independent of worker formula.
         oracle=expected['expected_vertices'] if changed else bounded_json(ROOT/'lab/fixtures/road001.json',65536)['expected_vertices']
         actual=vertices(after)
@@ -58,7 +75,7 @@ def validate(before, after, *, changed):
                           'center_y':(l[1]+r[1])/2,'delta_z':l[2]-r[2],
                           'before_crossfall_degrees':math.degrees(math.atan2(bl[2]-br[2],bl[1]-br[1])),
                           'after_crossfall_degrees':math.degrees(math.atan2(l[2]-r[2],l[1]-r[1]))})
-    except (KeyError,TypeError,ValueError,StopIteration,IndexError) as exc:
+    except (KeyError,TypeError,ValueError,StopIteration,IndexError,OverflowError) as exc:
         raise LabError('Malformed semantic snapshot') from exc
     return {'status':'failed' if errors else 'passed','errors':sorted(set(errors)),
             'before_revision':revision(before),'after_revision':revision(after), 'measurements':spans,
