@@ -6,9 +6,8 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import stat
 
-from lab.contracts import LabError, read_json, reject_links
+from lab.contracts import LabError, check_input, open_input, read_json, reject_links
 
 
 class FixtureID(str, Enum):
@@ -63,9 +62,7 @@ def parse_request(data):
 def regular_file(path, limit):
     path = reject_links(Path(path))
     try:
-        info = path.lstat()
-        if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
-            raise LabError("Input is non-regular or oversized")
+        check_input(path.lstat(), limit)
     except OSError as exc:
         raise LabError("Missing or unreadable input") from exc
     return path
@@ -74,7 +71,7 @@ def regular_file(path, limit):
 def bounded_hash(path, limit):
     path = regular_file(path, limit)
     result, total = hashlib.sha256(), 0
-    with path.open("rb") as stream:
+    with open_input(path, limit) as stream:
         while block := stream.read(min(limit + 1, 65536)):
             total += len(block)
             if total > limit:
@@ -85,7 +82,7 @@ def bounded_hash(path, limit):
 
 def bounded_json(path, limit):
     regular_file(path, limit)
-    return read_json(path)
+    return read_json(path, limit)
 
 
 def finite_tree(value):

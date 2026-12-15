@@ -3,6 +3,8 @@
 import hashlib
 import json
 import math
+import os
+import stat
 from pathlib import Path
 
 
@@ -15,7 +17,39 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def read_json(path):
+def check_input(info, limit):
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            or info.st_size > limit):
+        raise LabError("Input is linked, non-regular or oversized")
+
+
+def open_input(path, limit):
+    """Verify the opened file as well as its directory entry."""
+    path = reject_links(Path(path).absolute())
+    before = path.lstat()
+    check_input(before, limit)
+    flags = getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    stream = path.open("rb") if not flags else open(
+        path, "rb", opener=lambda name, mode: os.open(name, mode | flags))
+    try:
+        actual = os.fstat(stream.fileno())
+        check_input(actual, limit)
+        if not os.path.samestat(before, actual):
+            raise LabError("Input replaced during open")
+        return stream
+    except BaseException:
+        stream.close()
+        raise
+
+
+def read_json(path, limit=16 * 1024 * 1024):
+    def finite(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise LabError("Floating point overflow")
+        return value
+
     def reject_constant(value):
         raise LabError(f"Non-finite JSON value: {value}")
 
@@ -28,9 +62,23 @@ def read_json(path):
         return result
 
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"),
-                          parse_constant=reject_constant, object_pairs_hook=unique_keys)
-    except (OSError, ValueError) as exc:
+        with open_input(path, limit) as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise LabError("JSON grew beyond limit")
+        result = json.loads(raw.decode("utf-8"), parse_float=finite,
+                            parse_constant=reject_constant, object_pairs_hook=unique_keys)
+
+        def bound_depth(value, depth):
+            if depth > 64:
+                raise LabError("Excessive JSON nesting")
+            if isinstance(value, (list, dict)):
+                for item in value.values() if isinstance(value, dict) else value:
+                    bound_depth(item, depth + 1)
+
+        bound_depth(result, 0)
+        return result
+    except (OSError, ValueError, RecursionError) as exc:
         raise LabError(f"Invalid/missing JSON: {Path(path).name}: {exc}") from exc
 
 
