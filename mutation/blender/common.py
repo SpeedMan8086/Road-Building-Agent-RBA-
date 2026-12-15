@@ -34,6 +34,27 @@ def save(root):
     bounded_hash(p,16*1024*1024)
 
 
+def save_guard(root, *, creating):
+    """Only the two fixed ENG-004 guard workers. Preserve the Cloud writer."""
+    if sys.platform != 'win32':
+        return save(root)
+    p=workspace_file(root,'candidate.blend')
+    mats={material.name:material for material in bpy.data.materials}
+    if set(mats)!={'Material','Protected_Material'} or mats['Protected_Material'].use_fake_user:
+        raise LabError('Unexpected guard materials')
+    # Establish the new synthetic fixture before the signed baseline. Never
+    # repair or re-flag a material during the challenge transaction.
+    if creating:
+        mats['Material'].use_fake_user=True
+    if not mats['Material'].use_fake_user:
+        raise LabError('Guard material retention missing')
+    bpy.context.preferences.filepaths.save_version=0
+    saved=bpy.ops.wm.save_as_mainfile(filepath=str(p),check_existing=True)
+    if saved!={'FINISHED'} or not p.is_file() or not p.stat().st_size:
+        raise LabError('Guard project save failed')
+    bounded_hash(p,16*1024*1024)
+
+
 def write(root,name,data):
     with workspace_file(root,name).open('xb') as f: f.write(encode_report(data,2*1024*1024))
 
