@@ -85,7 +85,7 @@ def transcript(step, script, work, code, output):
         frames = ["Traceback (most recent call last):"]
         if step == "limit":
             frames.extend([f'  File "{script}", line 121, in <module>',
-                           "    result = inspect(root)", "             ~~~~~~~^^^^^^",
+                           "    result = inspect(root)",
                            f'  File "{script}", line 39, in inspect',
                            f'    raise LabError("{LIMIT_ERROR}")',
                            f"lab.contracts.LabError: {LIMIT_ERROR}"])
