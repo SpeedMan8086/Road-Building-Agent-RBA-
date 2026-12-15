@@ -1,6 +1,7 @@
 """Independent fresh-process source/candidate/recovery verifier."""
 from pathlib import Path
 import sys,os
+sys.dont_write_bytecode = True
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from mutation.blender.common import job,open_input,write
 from mutation.blender.snapshot import capture

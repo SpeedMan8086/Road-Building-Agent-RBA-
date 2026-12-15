@@ -68,9 +68,9 @@ class WindowsInspection(unittest.TestCase):
                               f'  File "{script}", line 39, in inspect\r\n    {lines[38].strip()}\r\n'
                               f"lab.contracts.LabError: {profile.LIMIT_ERROR}\r\n")
                 else:
-                    line = lines[20]
+                    line = lines[21]
                     offset = line.index("raise")
-                    trace += (f'  File "{script}", line 21, in <module>\r\n    {line}\r\n'
+                    trace += (f'  File "{script}", line 22, in <module>\r\n    {line}\r\n'
                               + " "*(offset+4) + "^"*(len(line)-offset) + "\r\n"
                               + "lab.contracts.LabError: Independent rejection: ['protected_stored_semantics']\r\n")
                 trace += f"\nError: script failed, file: '{script}', exiting.\n"

@@ -7,7 +7,7 @@
   "products/blender/snapshot.py": "b69eb3d4cb234f837bef9d3302380531fdcffc676a5bd7864824852de2a9e663",
   "products/blender/source.py": "77d83e6bd8fe67e2912c47d93733fdc190d25ed9320194e52406ecba774e823b",
   "products/contracts.py": "d6921b3c02df8fcfd4f828dba8d63658a53b4739dbe9d52c0d85c0991d78f085",
-  "products/host.py": "a245d5bd9aa3fdaa7ae7794939cc31a16f7da44950da1a68b26a4a8434d51a6b",
+  "products/host.py": "b40254af99cb2f88c27ff2c97a51c0c210922ba51d1def1975469c8b0e79994b",
   "products/plans.py": "79902636ba93fe8788240695d9eb8c837e74f27ec6b1f5440e9d4ac48f2c7be3",
   "products/store.py": "b92039200aa246f1ad65d24ac9f8b34567d24fc1c5507af8d96bb8364e3c5854",
   "products/surface.py": "c3f082dc50f970e599afaa317cad11b5d30813fd6c6eeebf94632321b3758618",

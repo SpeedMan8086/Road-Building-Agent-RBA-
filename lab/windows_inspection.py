@@ -90,7 +90,7 @@ def transcript(step, script, work, code, output):
                            f'    raise LabError("{LIMIT_ERROR}")',
                            f"lab.contracts.LabError: {LIMIT_ERROR}"])
         else:
-            frames.extend([f'  File "{script}", line 21, in <module>',
+            frames.extend([f'  File "{script}", line 22, in <module>',
                            "    if result['status']!='passed': raise LabError('Independent rejection: '+str(result['errors']))",
                            "    " + " "*31 + "^"*63,
                            f"lab.contracts.LabError: Independent rejection: {PROTECTED}"])
@@ -153,6 +153,8 @@ class _Trial:
             rc = win.capture(child, log, 60)
         with open_input(log, 65536) as stream:
             transcript(step, script, root, rc, stream.read(65537).decode("utf-8"))
+        if native.inventory(self.base / "fixed") != self.fixed:
+            raise LabError("Changed fixed tree after child")
         if child.pid in [r["pid"] for r in self.records.values()]:
             raise LabError("Reused process identity")
         outputs = {"snapshot.json", "validation.json"}

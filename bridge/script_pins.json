@@ -1,6 +1,6 @@
 {
   "bridge/blender/create_scene.py": "be473da5d9df32f33b386cf2acbda9fb7d8c1b1934a1259fe5a592aaa7d19747",
-  "bridge/blender/inspect_scene.py": "0a13409d9b6ecfadc24712ea3ddfea036ff22d6b2c17b669b3deb94e7403a558",
+  "bridge/blender/inspect_scene.py": "dacf40f07dd6ea09384eccfeb0bd3324418419857cec2dc0e8e9d374e3201d28",
   "bridge/contracts.py": "aaceb34d22b923b8ed252143f05ebf29a1fcb01db95da130c8c19f8575dfc45a",
   "bridge/geometry.py": "9e8d711ef6b66d4b0a89f7fb33c73c117ffb2d1f70905b759ce119569f567267",
   "bridge/validation.py": "5f749a641ff73df38058f43451f436369a7abf19912b995578865dea2a6face3",

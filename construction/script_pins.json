@@ -10,7 +10,7 @@
   "construction/fixtures/oracle.py": "0a78cf7d292e29679c383a6da7e512a03677992d37937ee1e6daff53afcc2722",
   "construction/fixtures/specification.json": "713e783ad1fc04fb1ef9377e50538ba3b0178ee1e9b45e00b1027c82edd30ddd",
   "construction/geometry.py": "f3563e2c3ad3d0bf87568bf25f88f36217482205e2b3b7db6cbb1d10e1715bf3",
-  "construction/host.py": "39d195975f648a1daae7b3e616f93c8eee0443f26f1299e0e3b7b6adc0bda8cd",
+  "construction/host.py": "adee30d27a8b8d036e46c9d9c48ab1d4bd0442ec207da1f56cdcd6c0322648b5",
   "construction/plans.py": "e5342765ddb27b2f08149f0b7ea2e89a1d092525c4df29d2b9938ed99c1c5b0f",
   "construction/store.py": "eebe97a9f724d54ad9d9119a3c0e8dfe777e0f6890668f9af763cc167e71be6d",
   "construction/validation.py": "830b6abcd646fb62617d63de30abfacacfd88634c57b1a1d6da72b129e511352",
