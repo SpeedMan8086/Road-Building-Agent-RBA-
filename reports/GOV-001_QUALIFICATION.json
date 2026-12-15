@@ -1,0 +1,369 @@
+{
+  "status": "Inactive synthetic rehearsal only. NOT deployed or production-qualified.",
+  "main": "57dc975600e621cc60140fedfb4eb8a4ebea619d",
+  "oracle": "23fd0c5d0909bd1681bc26c29beca8e46a8daa87",
+  "reviewed_pr11": "524338907a7417741baa96bd4bd675953ff3e369",
+  "reviewed_release_sha256": "620e98b4c3be992822e9b09380ebec3ea9b74e94443e5d04d82e6d993bc146d3",
+  "reviewed_blobs": {
+    "tests/test_ns110_candidate.py": {
+      "sha": "77aad8e6b4840d8a9823daa134a7fedef79a5699"
+    },
+    "governance/ns110/release.json": {
+      "sha": "e9a5c33e5ace120996ef5ab07410b4654df6a2e2"
+    },
+    "governance/ns110/README.md": {
+      "sha": "6e88c0de0bb55dbf917e39df881cb9482f8d706e"
+    },
+    "governance/ns110/.gitattributes": {
+      "sha": "ae35d5c2a88fc564d5318d6b90beae827451ff99"
+    },
+    "governance/ns110/archive/AGENTS.md.txt": {
+      "sha": "bc240bb149eba82bf50d4b764d74a6cc89713df2"
+    },
+    "governance/ns110/candidate/ROADMAP.md.txt": {
+      "sha": "bb83fb478297381a97c60f4d4bec59bc58af1918"
+    },
+    "governance/ns110/candidate/AGENTS.md.txt": {
+      "sha": "bc240bb149eba82bf50d4b764d74a6cc89713df2"
+    },
+    "governance/ns110/archive/ROADMAP.md.txt": {
+      "sha": "70baf44f446600a06fce578a507f9fedf56b0054"
+    },
+    "governance/ns110/candidate/NORTH_STAR.md.txt": {
+      "sha": "4134af845aecb9e66b21febc39bd4d1125f4b8d6"
+    },
+    "governance/ns110/archive/NORTH_STAR.md.txt": {
+      "sha": "06e5570ffa031cf548f61cb4ba85d2c8bf56156d"
+    },
+    "governance/ns110/candidate/docs/MANAGER_AUTHORITY.md.txt": {
+      "sha": "42dcfd5a2095dc3ddf57c70e6789a3d06ac3133b"
+    },
+    "governance/ns110/archive/docs/OPERATING_DOCTRINE.md.txt": {
+      "sha": "1176a4a41e09ec47e5c9b03cbc899bd65443dce9"
+    },
+    "governance/ns110/archive/docs/RBA_CONSTITUTION.md.txt": {
+      "sha": "0f4053f078b8f8930e4bbe8bd1490ef04a48babc"
+    },
+    "governance/ns110/candidate/docs/RBA_CONSTITUTION.md.txt": {
+      "sha": "7f59a53e5ec5ee1f02d2f680a4a492f9c78c4c71"
+    },
+    "governance/ns110/archive/docs/MANAGER_AUTHORITY.md.txt": {
+      "sha": "42dcfd5a2095dc3ddf57c70e6789a3d06ac3133b"
+    },
+    "governance/ns110/candidate/docs/QUALITY_STANDARDS.md.txt": {
+      "sha": "c4ee0246ca4a71b055f4e426e4d01534874ef1ac"
+    },
+    "governance/ns110/candidate/docs/OPERATING_DOCTRINE.md.txt": {
+      "sha": "e77afc6ed7cf515e23cadabe2ceb00feebbaa2c8"
+    },
+    "governance/ns110/candidate/docs/ARCHITECTURE.md.txt": {
+      "sha": "3469474da09d99141829ee87f1902bf722e84845"
+    },
+    "governance/ns110/archive/docs/ARCHITECTURE.md.txt": {
+      "sha": "c4458375a5f246c443a2914af9d29aebea1ee5c2"
+    },
+    "governance/ns110/archive/docs/QUALITY_STANDARDS.md.txt": {
+      "sha": "5cd9696688d92f5f0d88858ad29cb8ac88d1f19b"
+    },
+    "governance/ns110/candidate/docs/CEO_RATIFICATION.md.txt": {
+      "sha": "128110a25b5156e9fc79b82d4bf0f0b3b0291bfc"
+    },
+    "governance/ns110/archive/docs/CEO_RATIFICATION.md.txt": {
+      "sha": "128110a25b5156e9fc79b82d4bf0f0b3b0291bfc"
+    },
+    "governance/ns110/archive/engineering/ENG-001.md.txt": {
+      "sha": "7a59b8de5a296a8b463e90e32715846e1ff13208"
+    },
+    "governance/ns110/candidate/docs/construction/RTP_TECHNICAL_BASELINE.md.txt": {
+      "sha": "623a15f74ed0d9476fcaa0a9bf8ed6bdb0db5e91"
+    },
+    "governance/ns110/archive/docs/construction/RTP_TECHNICAL_BASELINE.md.txt": {
+      "sha": "bdd7a57bc10067c09969255466fe49d05c005c45"
+    },
+    "governance/ns110/archive/projects/hakone_turnpike/PROJECT_INTENT.md.txt": {
+      "sha": "cf875a7f87f7bec51ae752e5bfaabc4f854dc5c7"
+    },
+    "governance/ns110/candidate/projects/hakone_turnpike/PROJECT_INTENT.md.txt": {
+      "sha": "58789008469b6fa8518445e20fb7b4ac6fd78e91"
+    },
+    "governance/ns110/archive/knowledge_base/README.md.txt": {
+      "sha": "3cb1e4d1cc7ee7b025b4bb39bcef48a292198961"
+    },
+    "governance/ns110/candidate/knowledge_base/README.md.txt": {
+      "sha": "3cb1e4d1cc7ee7b025b4bb39bcef48a292198961"
+    },
+    "governance/ns110/candidate/engineering/ENG-001.md.txt": {
+      "sha": "7a59b8de5a296a8b463e90e32715846e1ff13208"
+    }
+  },
+  "record": {
+    "version": "1.1.0",
+    "status": "proposal only",
+    "proposal_blob": "a830ffe5cc14f7af619e3b25a3bac8127ada0b25",
+    "approval_in_principle": "CEO-ENG008-NS110-PRINCIPLE",
+    "original": {
+      "AGENTS.md": "1a16327dcdd75ce30c1b68293a0e5e4995a50308a2051d21e794b0e40dad1c5d",
+      "NORTH_STAR.md": "be8b3c50febbc8602ae85e74575ad2c15e83631734e3f9cb240c60cbeefff4b4",
+      "ROADMAP.md": "9d3eea57c549ad6e55f13ba096fafce5a0bfa19bb115cbff54a314b423c405e8",
+      "docs/RBA_CONSTITUTION.md": "b4815e8ee53f00c9b6388ac429044d862f154953712b92cec32185f628501f67",
+      "docs/MANAGER_AUTHORITY.md": "4b52fcf201e6aac305c75c32e54dff60ff0433c15d02ac00198b906325c8624c",
+      "docs/OPERATING_DOCTRINE.md": "923a6e42368971d529616282c3afdf9541e530af4ccc8b561e43cb0a02dfc3be",
+      "docs/QUALITY_STANDARDS.md": "99a12307426e33f32a98b4aad9e71e1dff2fd801044e4a0ee72f5f453c706e59",
+      "docs/ARCHITECTURE.md": "c476269d0f8e0127a1fbbe0f8848e1f708f696dd622be1452d7222b8af8a3e6d",
+      "docs/CEO_RATIFICATION.md": "e273ad4910979356764ee96dd531f0a3adcb4dd1912ed7de484b408e11871314",
+      "docs/construction/RTP_TECHNICAL_BASELINE.md": "9e3031e6c8f189e63701602522e0c1b339a4146a05e03661a020c3e9d111b8cd",
+      "engineering/ENG-001.md": "3ad67fa7df3fa10048d8110af1bff8fb3cc49b5c9e5f8ddb6563a21d2c44c18b",
+      "projects/hakone_turnpike/PROJECT_INTENT.md": "c99d602909e69519cc50ce00ca74f704be1894eb014419476ad44726141ab5e7",
+      "knowledge_base/README.md": "ce4ea0ca68b8a8cb0426fb918cae8721c81e62ee5ccc5c1996f81168d56ac98b"
+    },
+    "candidate": {
+      "AGENTS.md": "1a16327dcdd75ce30c1b68293a0e5e4995a50308a2051d21e794b0e40dad1c5d",
+      "NORTH_STAR.md": "def8b8ca6484d1f1a3c4cf9e8e504f586789a744a06e141d4ea25e85a6de5a48",
+      "ROADMAP.md": "36d2847d3bd39aef4178a9d5c904d64f2fd84c1a3f1a4e7d47c6690b81f06ba5",
+      "docs/RBA_CONSTITUTION.md": "0edecb722eb7960eadfe6e1e8d695bf09f0c422ab9540451dfb9cb3fb9e3daea",
+      "docs/MANAGER_AUTHORITY.md": "4b52fcf201e6aac305c75c32e54dff60ff0433c15d02ac00198b906325c8624c",
+      "docs/OPERATING_DOCTRINE.md": "52a9391ef9ddfe10c3e750779e9653c33b06cd6c329cceecaeb5b7b22ed3b6e8",
+      "docs/QUALITY_STANDARDS.md": "4e0e0af3f35d1752f5c33fb6fd102571619b4a86a2ba54d92d310990ec6ecc64",
+      "docs/ARCHITECTURE.md": "cbe427184093a20f181652a413027a920d69ee904cd132d9b9509efd435c5569",
+      "docs/CEO_RATIFICATION.md": "e273ad4910979356764ee96dd531f0a3adcb4dd1912ed7de484b408e11871314",
+      "docs/construction/RTP_TECHNICAL_BASELINE.md": "80ca20a408dfaf49911c89899e9c1628eaad0c5ce47b246bd69b84ec8058268f",
+      "engineering/ENG-001.md": "3ad67fa7df3fa10048d8110af1bff8fb3cc49b5c9e5f8ddb6563a21d2c44c18b",
+      "projects/hakone_turnpike/PROJECT_INTENT.md": "4cfdef227bb9b365e785c54d8f36ad5e8ae270f6b42ebdfc6a34cf054abe925d",
+      "knowledge_base/README.md": "ce4ea0ca68b8a8cb0426fb918cae8721c81e62ee5ccc5c1996f81168d56ac98b"
+    },
+    "signature": null,
+    "effective": null,
+    "release_authorization": null,
+    "reviewer": null,
+    "deployment": null
+  },
+  "substitutions": 19,
+  "active": "1.0.0",
+  "implementation": "890725206aa0d18dd1299d3e1aaeb3c3704211f8",
+  "commands": [
+    "python scripts/check.py",
+    "rba --repository ."
+  ],
+  "run": 49434528568,
+  "linux": {
+    "job": 152167922797,
+    "python": "3.12.14",
+    "passed": 155,
+    "failed": 0,
+    "skipped": 0
+  },
+  "windows": {
+    "job": 152167922199,
+    "python": "3.12.10",
+    "passed": 145,
+    "failed": 0,
+    "skipped": 10,
+    "limitations": "4 historical platform-specific checks, 6 Linux migration tests"
+  },
+  "bundle_sha256": "d79815fd29cd86b4e67569e6d47c3284589c56cabff7f59f1f36ec71b6fe89f3",
+  "pins": {
+    "docs/decisions/CEO-2026-12-14-PHYSICS-SCOPE.md": "53efd78d1c5fb263468a2ea7fc4ec00a964b4477bc79b1b44e1db82e730b22fd",
+    "docs/decisions/CEO-2026-12-15-PM-ENG009-GOV001.md": "2fe7f20e1c890ed3e6f47710fa652cdf7700b5e6bf1ff7c4c7fa37baca6f0e07",
+    "governance/GOV-001_ORACLE.md": "fa096ff4ad83b42e8e4feda803e46b9e9a43be882d5390bf8eb761f2adc71887",
+    "governance/ed25519.py": "9fda5ce56de2524a44693a88a646191b74c1cbe3d46bdab83c1ce8d72e436c4a",
+    "governance/rehearsal.py": "dbb55f2b97ab0e6a50ac71146fd40266d2184e92326f29804ca04911db0372a7",
+    "governance/review.py": "d27095b005c3621c6205c45ae617510f3389bf7241777b3540cb91ec54b338f0",
+    "src/rba/_doctrine_pins.py": "2b4d1c90471b1d8603cadd376cffe45c0ebab5fc2de929b1a8ce1536fccfdd6f",
+    "src/rba/doctrine.py": "1de7443b9c08619e2487ec653a4b85ab9dd071e872830ff84d97d1a68d357fe6"
+  },
+  "crypto": "OpenSSL 3.5.5 27 Jan 2026",
+  "synthetic_switch": {
+    "pid": 2369,
+    "first_grant_sha256": "5055a48d6ace1af0d01e86d4685c4f56dfa154a2abba30eab9ec8ec54ea2e159",
+    "second_pointer_sha256": "2b127fdd8f7861a8a3dcc0721201d442dfdb512dd0d1222f7e62f6b301980723"
+  },
+  "faults": [
+    {
+      "phase": "before_stage",
+      "sequence": 1,
+      "envelope_sha256": "5353f4c7d2e471cea0f02dc1dece60d8a7fc63593e403d752a1b52570ec11ab3",
+      "state": "quarantine",
+      "witness_sha256": "2fd30809e38215294f76da2fd7fb81536a7e293bbb8bc948150c9e416f083f2c",
+      "pointer_sha256": "564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+      "restart_pid": 2397
+    },
+    {
+      "phase": "during_stage",
+      "sequence": 2,
+      "envelope_sha256": "9b71f887f91576120f96f194be642fe1d0ecc559917c05804a9b6a2006d576bf",
+      "state": "quarantine",
+      "witness_sha256": "37e4ec84e4db19827e0e068bdb7e38c2c72a66d5411ce8e2711e1b717d3dcc49",
+      "pointer_sha256": "564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+      "restart_pid": 2398
+    },
+    {
+      "phase": "after_stage",
+      "sequence": 3,
+      "envelope_sha256": "36d6f1c1713a036c62f3dedac261eebb73e0e2a5fe44bbd9e0d6f313306df04d",
+      "state": "quarantine",
+      "witness_sha256": "58096949270e2fff4ddb5c15c45ecbcd89ed1bade86a71755bf97ca9e2ecc5e4",
+      "pointer_sha256": "564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+      "restart_pid": 2399
+    },
+    {
+      "phase": "before_switch",
+      "sequence": 4,
+      "envelope_sha256": "dd2da97bd97580f78e3b240d83be3ac2d2ade614d1a10e9b2cbbb0ba7a899668",
+      "state": "quarantine",
+      "witness_sha256": "af205b01010c8f512f8fc7daf8e0a5d1f0706201e879e0524940695d1cd4f029",
+      "pointer_sha256": "564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+      "restart_pid": 2400
+    },
+    {
+      "phase": "during_switch",
+      "sequence": 5,
+      "envelope_sha256": "de440bef4a905face6f9f8284ca6b93b40cd0d7451ae85b971241751931cfb97",
+      "state": "quarantine",
+      "witness_sha256": "ffedb9dd0f1d315b897662c4a78beb1f65cbe5d5a2f94d6e986809689a319816",
+      "pointer_sha256": "e798a3b520915dbea549439de78a7753f4b6994f4d4c66177e53a170c7cf4203",
+      "restart_pid": 2401
+    },
+    {
+      "phase": "after_switch",
+      "sequence": 6,
+      "envelope_sha256": "8b466fad7d721703342facbc38f189776658ca38bd0ea3abee0885617a91f23f",
+      "state": "quarantine",
+      "witness_sha256": "fc9fa12639f889db7f98330ec6b9d05a3dec659c7bbea09f59a388c26f9cca0e",
+      "pointer_sha256": "59e6a5256e1b3e17b0068a46f57f19197d920dfb698f5508bcb920db2525bf44",
+      "restart_pid": 2402
+    }
+  ],
+  "forward_recovery": {
+    "sequence": 7,
+    "worker": 2403,
+    "witness_sha256": "57e1b7cb2b63e84d085f283c4f52365f673c28b4104234fd3512066942d44028",
+    "pointer_sha256": "70cf0425c237be09563d42eda76bd3146225eb588a3a40b80f88153ae754c00a",
+    "result": "simulated"
+  },
+  "deployment": false,
+  "production_key": false,
+  "real_authorization": false,
+  "remaining": [
+    "authenticated identity",
+    "independent durable witness",
+    "credential custody",
+    "power loss and hostile filesystem",
+    "Windows migration and policy service",
+    "administrative approvals"
+  ],
+  "stabilization": {
+    "branch": "codex/gov-001-trusted-release",
+    "baseline": "4c1a44a99565197c78afed1db046e41c5cca5b6e",
+    "oracles": [
+      "bc4976e52d0c9e59d615cb1aca717bc567aa4e7d",
+      "11920975670d4b2fa3be8a3ede977cc7f10acb0b",
+      "b6cd4a50485983b74d2a8c76d173b55e14d4657d"
+    ],
+    "tested": "5e66909af7b7717532bd59acbf207bb895d125c9",
+    "changes": [
+      "governance/rehearsal.py",
+      "governance/review.py",
+      "tests/test_stab_graph.py",
+      "tests/test_stab_journal.py"
+    ],
+    "linux_31214": {
+      "passed": 159,
+      "skipped": 9
+    },
+    "sha256": {
+      "before.log": "0e8286b8af083810791cb0e285e68482ca02d50e30b55464cd35c50cf569a2b4",
+      "build.log": "90d49eb8b7b6a88d6ffc5c8a62b51fdb625c8e95cc92ca234030de8b25e09887",
+      "check.log": "0e7fb4019a9aa8b58bba1247bc8699ba214c3d603b1b2bb9d9e3326b65959df3",
+      "cli.log": "1c7e485c7c4a65d014a5e1a5ac1a36dafe58ac46fa9ca478e4893d4eb734573f",
+      "journal.log": "808ec9e7499e91546592b950d09f12393ef47ceaf3ff95c289e23916697f2ee0",
+      "native-before.log": "701b668ee316ab2a30f1e8abbb762ed43f0628c6336cc3c8992f60c3edc42e29",
+      "red.log": "9e8340296ffd2a7c3298ba235d2364f1a955ef88a17c783e682b625866201cc8",
+      "red2.log": "0c6f016aba444cfe65f746346b1cbbe46039331928070e8c818de614d07e9e81",
+      "rtp_rba-0.3.0-py3-none-any.whl": "56dbca8724da7ce9cfc7dfad6085c1f176d147a4ae665d2eb76f0b0ff141d2ef",
+      "test_gov001.log": "0d9e3d479fdaa7806de0e08c9385797b37e1cce36948547620169014c9216056",
+      "test_stab.log": "e8f3a69c2afc8986f40cdec423b4377f0c45d1ccff8328966d41c265569d8e55"
+    },
+    "active": {
+      "document_hashes": [
+        [
+          "AGENTS.md",
+          "1a16327dcdd75ce30c1b68293a0e5e4995a50308a2051d21e794b0e40dad1c5d"
+        ],
+        [
+          "NORTH_STAR.md",
+          "be8b3c50febbc8602ae85e74575ad2c15e83631734e3f9cb240c60cbeefff4b4"
+        ],
+        [
+          "ROADMAP.md",
+          "9d3eea57c549ad6e55f13ba096fafce5a0bfa19bb115cbff54a314b423c405e8"
+        ],
+        [
+          "docs/RBA_CONSTITUTION.md",
+          "b4815e8ee53f00c9b6388ac429044d862f154953712b92cec32185f628501f67"
+        ],
+        [
+          "docs/MANAGER_AUTHORITY.md",
+          "4b52fcf201e6aac305c75c32e54dff60ff0433c15d02ac00198b906325c8624c"
+        ],
+        [
+          "docs/OPERATING_DOCTRINE.md",
+          "923a6e42368971d529616282c3afdf9541e530af4ccc8b561e43cb0a02dfc3be"
+        ],
+        [
+          "docs/QUALITY_STANDARDS.md",
+          "99a12307426e33f32a98b4aad9e71e1dff2fd801044e4a0ee72f5f453c706e59"
+        ],
+        [
+          "docs/ARCHITECTURE.md",
+          "c476269d0f8e0127a1fbbe0f8848e1f708f696dd622be1452d7222b8af8a3e6d"
+        ],
+        [
+          "docs/CEO_RATIFICATION.md",
+          "e273ad4910979356764ee96dd531f0a3adcb4dd1912ed7de484b408e11871314"
+        ],
+        [
+          "docs/construction/RTP_TECHNICAL_BASELINE.md",
+          "9e3031e6c8f189e63701602522e0c1b339a4146a05e03661a020c3e9d111b8cd"
+        ],
+        [
+          "engineering/ENG-001.md",
+          "3ad67fa7df3fa10048d8110af1bff8fb3cc49b5c9e5f8ddb6563a21d2c44c18b"
+        ],
+        [
+          "projects/hakone_turnpike/PROJECT_INTENT.md",
+          "c99d602909e69519cc50ce00ca74f704be1894eb014419476ad44726141ab5e7"
+        ],
+        [
+          "knowledge_base/README.md",
+          "ce4ea0ca68b8a8cb0426fb918cae8721c81e62ee5ccc5c1996f81168d56ac98b"
+        ]
+      ],
+      "mutation_enabled": false,
+      "north_star_version": "1.0.0"
+    },
+    "native_3135": {
+      "retained": 8,
+      "additional": 13,
+      "skipped": 0,
+      "records": [
+        "GOV_CODE {\"docs/decisions/CEO-2026-12-14-PHYSICS-SCOPE.md\": \"53efd78d1c5fb263468a2ea7fc4ec00a964b4477bc79b1b44e1db82e730b22fd\", \"docs/decisions/CEO-2026-12-15-PM-ENG009-GOV001.md\": \"2fe7f20e1c890ed3e6f47710fa652cdf7700b5e6bf1ff7c4c7fa37baca6f0e07\", \"governance/GOV-001_ORACLE.md\": \"fa096ff4ad83b42e8e4feda803e46b9e9a43be882d5390bf8eb761f2adc71887\", \"governance/ed25519.py\": \"9fda5ce56de2524a44693a88a646191b74c1cbe3d46bdab83c1ce8d72e436c4a\", \"governance/rehearsal.py\": \"466a18a9e296564420d4afefa8158c561bca0e761b312b119cf55eb025127310\", \"governance/review.py\": \"c9f281fab4180827c9c3ce37facb3dc6c0b60eb824464a7ef9d81d0293d62372\", \"src/rba/_doctrine_pins.py\": \"2b4d1c90471b1d8603cadd376cffe45c0ebab5fc2de929b1a8ce1536fccfdd6f\", \"src/rba/doctrine.py\": \"1de7443b9c08619e2487ec653a4b85ab9dd071e872830ff84d97d1a68d357fe6\"}",
+        "GOV_BUNDLE d79815fd29cd86b4e67569e6d47c3284589c56cabff7f59f1f36ec71b6fe89f3",
+        "GOV_CRYPTO OpenSSL 3.5.7 9 Jun 2026",
+        "GOV_SWITCH 12632 9de4c3c26b269bcd80732a9537d0c47193b743e9525df92a00a12a311da897e6 f690783fdfe966f2d67575de7e96827e69d446004ee35774dacae8bc2748b38a",
+        "GOV_RESTART before_stage 12636 quarantine",
+        "GOV_FAULT before_stage 1 8c9de80e8130c85bd6a9e413cb3eec2995a269cb747cf15f35d3b82103ca977b quarantine 8692120fe0518d4a1a3b228465cb7f0c2ddbf884044c9ef5af8fd9e6dfbe4174 564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+        "GOV_RESTART during_stage 12637 quarantine",
+        "GOV_FAULT during_stage 2 d1a94295451a407dc7cab2bc04645ebe4c3adcd5d83045b6e854a5ce9ceb3b45 quarantine 93ba2fd48f754abb10b66e597fc124152249973812a394434c12e9f407e1d834 564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+        "GOV_RESTART after_stage 12638 quarantine",
+        "GOV_FAULT after_stage 3 060330773fd2001a279211d78449994f1aca37ec0cd8c432c4da248d66d1fd35 quarantine b314dba3fde650e432170f884842e44224d313e0efc7555986ba8d33fb21931f 564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+        "GOV_RESTART before_switch 12640 quarantine",
+        "GOV_FAULT before_switch 4 d0aed59f8b5fff6a74d3329654621430a406ba68bf3f18d370bd7812715ca06a quarantine dc6e198f6868f7d1b7665fd5516e6cde1ca9e5f33382b341a6e59e4f67da8190 564276b8a12f60d359020c0659a0f31fbbeeae2d9b950258b8649a6a7c9e6222",
+        "GOV_RESTART during_switch 12641 quarantine",
+        "GOV_FAULT during_switch 5 4f4d872887ba3e55b402ca49fb626ff9890dd0ff9cbc9f611a18cdab3bdb0e09 quarantine bd303dfc64aeb38bb3632433421ac046ea038a90f8b2f1ad0c8b032ceef8dc8c 22425106d224451c395e4768df02b1657586a195fc460d27a4a86d2ff41cba29",
+        "GOV_RESTART after_switch 12642 quarantine",
+        "GOV_FAULT after_switch 6 820688bf054dc01d45211b165f3bc9e9e8077a4dba772b076d6a21b699ed624c quarantine 9301128bcb334e4b9216c86615600d50ae14ad3463fd4d42bb3f94e40a929ca9 034aeff51c995b0afa3437f9330e721a42dcb2a7a5432f7b47612ba4b7875a9e",
+        "GOV_RECOVERED 12644 6f803948a2e2384001136c9a07e9d45e4f0eb5855080c30ffdc805f339afd85d 72d918559315c502ab7837314d26694ded114fae4f3423be71649afbe9d32c00"
+      ]
+    }
+  }
+}

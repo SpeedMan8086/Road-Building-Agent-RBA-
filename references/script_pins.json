@@ -1,0 +1,23 @@
+{
+  "references/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "references/adapters.py": "7702d6ee1464dbf0b9520c8f5eb749629be605257181b959362fa6c65cf0cf9a",
+  "references/blender/corrupt.py": "47fb2e74226801919b6efa6964fcc459b86378e74583d94e5f336c56f03dabc6",
+  "references/blender/inspect.py": "b7bd0cad59447d926183fbcc3357b35d35ca0d0edd9e815767ad96a4fdb7dd22",
+  "references/blender/mutate.py": "f901620c8ead9ed7c5ddcfe0859b7b708adbf76bdefafe6e6a77fca4d0fd5faa",
+  "references/blender/operations.py": "c21af485f677a5e677a5bb8436188ce131b530fe5e2deaf29225066775c286c1",
+  "references/contracts.py": "3fd8cdd31f1b64d7284685e87ea000c1a97f22462b6deddb29d5c8e4215d306a",
+  "references/fixtures/ORACLE.md": "93527dff1a24ba25cb7d63b7280bf3e94886f675b059d8032531125b2d39565d",
+  "references/fixtures/controls.json": "8db46b23e6524b043d740aa8346dd719d20bb747828857222c58bc68769516c4",
+  "references/fixtures/east.xml": "a210db6365112b2ca5a4c94980c7e22bb427395b1397a2272629613848ad8e35",
+  "references/fixtures/levels.csv": "effaea94c18e6e8f6f147800fcb8b3894155144b5769c824c13de6a683bf1dfd",
+  "references/fixtures/survey.csv": "9edbc0e842c929aa7d66fd8f8057ce4977e757cd9a34a56cef88fc36bc688b90",
+  "references/fixtures/west.xml": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+  "references/host.py": "ede8bc02858487f41491100d70fb7fc7c269d939640ec3453f37aaa9d18f8ea6",
+  "references/intake.py": "96ac599b9bb6eeabd0f2a5f99c50646e7d5dc7ccb7033bf364542d104a69091b",
+  "references/plans.py": "dc7bfdc10cac2d7d3ba87c3ca053eea9d68000f1f64a03ec1e313bd0071b4aff",
+  "references/qualification.py": "b65624ca5e0234f16468992e1d63cf47a4bd47fab4f52e366e7f02f4bbcb6df5",
+  "references/spatial.py": "e8224992ec636da1fd3870530491fc0f74eaa7f7b24731a029c1164d6dc95cca",
+  "references/store.py": "cd8a7853c55cd34e0ec610e6ea4ee1b8550c393e1c364516a21097b28915422c",
+  "references/validation.py": "4ea14629567af3102638b9837e364c980e05f43b49bb757903cedf44974c20bc",
+  "scripts/check_references.py": "25e02432246203155ab6546eae2d5297584081ad9f69aa24ae876053f9b0fb4f"
+}

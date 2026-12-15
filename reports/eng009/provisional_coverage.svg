@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590"><rect width="960" height="590" fill="#101e2a"/>
+<text x="24" y="30" font-size="14" fill="white" font-family="sans-serif">ENG-009 / provisional   •   representative terrain vs reopened visual surface (m)</text>
+<text x="24" y="55" font-size="14" fill="white" font-family="sans-serif">Teal = terrain sample     White = reopened edge     Amber = blocked terrain sample     Horizontal = survey parameter</text>
+<text x="20" y="140" font-size="14" fill="white" font-family="sans-serif">axis</text>
+<text x="78" y="209" font-size="14" fill="white" font-family="sans-serif">-4</text>
+<path d="M110 205h805" stroke="#32495e"/>
+<text x="78" y="189" font-size="14" fill="white" font-family="sans-serif">0</text>
+<path d="M110 185h805" stroke="#32495e"/>
+<text x="78" y="159" font-size="14" fill="white" font-family="sans-serif">6</text>
+<path d="M110 155h805" stroke="#32495e"/>
+<text x="78" y="129" font-size="14" fill="white" font-family="sans-serif">12</text>
+<path d="M110 125h805" stroke="#32495e"/>
+<text x="78" y="99" font-size="14" fill="white" font-family="sans-serif">18</text>
+<path d="M110 95h805" stroke="#32495e"/>
+<circle cx="110.00" cy="190.00" r="3" fill="#47ddc9"/>
+<circle cx="190.50" cy="187.00" r="3" fill="#47ddc9"/>
+<circle cx="271.00" cy="184.00" r="3" fill="#47ddc9"/>
+<circle cx="378.33" cy="180.00" r="3" fill="#47ddc9"/>
+<circle cx="432.00" cy="178.00" r="3" fill="#47ddc9"/>
+<circle cx="512.50" cy="175.00" r="3" fill="#47ddc9"/>
+<circle cx="593.00" cy="172.00" r="3" fill="#47ddc9"/>
+<circle cx="646.67" cy="170.00" r="3" fill="#47ddc9"/>
+<circle cx="754.00" cy="215.00" r="3" fill="#ffae23"/>
+<circle cx="834.50" cy="215.00" r="3" fill="#ffae23"/>
+<circle cx="915.00" cy="140.00" r="3" fill="#47ddc9"/>
+<text x="20" y="295" font-size="14" fill="white" font-family="sans-serif">left</text>
+<text x="78" y="364" font-size="14" fill="white" font-family="sans-serif">-4</text>
+<path d="M110 360h805" stroke="#32495e"/>
+<text x="78" y="344" font-size="14" fill="white" font-family="sans-serif">0</text>
+<path d="M110 340h805" stroke="#32495e"/>
+<text x="78" y="314" font-size="14" fill="white" font-family="sans-serif">6</text>
+<path d="M110 310h805" stroke="#32495e"/>
+<text x="78" y="284" font-size="14" fill="white" font-family="sans-serif">12</text>
+<path d="M110 280h805" stroke="#32495e"/>
+<text x="78" y="254" font-size="14" fill="white" font-family="sans-serif">18</text>
+<path d="M110 250h805" stroke="#32495e"/>
+<circle cx="110.00" cy="343.50" r="3" fill="#47ddc9"/>
+<circle cx="110.00" cy="339.25" r="2.5" fill="white"/>
+<circle cx="190.50" cy="340.49" r="3" fill="#47ddc9"/>
+<circle cx="190.50" cy="339.10" r="2.5" fill="white"/>
+<circle cx="271.00" cy="337.48" r="3" fill="#47ddc9"/>
+<circle cx="271.00" cy="338.95" r="2.5" fill="white"/>
+<circle cx="378.33" cy="333.47" r="3" fill="#47ddc9"/>
+<circle cx="378.33" cy="338.75" r="2.5" fill="white"/>
+<circle cx="432.00" cy="331.46" r="3" fill="#47ddc9"/>
+<circle cx="432.00" cy="338.65" r="2.5" fill="white"/>
+<circle cx="512.50" cy="328.45" r="3" fill="#47ddc9"/>
+<circle cx="512.50" cy="338.50" r="2.5" fill="white"/>
+<circle cx="593.00" cy="325.44" r="3" fill="#47ddc9"/>
+<circle cx="593.00" cy="338.35" r="2.5" fill="white"/>
+<circle cx="646.67" cy="323.43" r="3" fill="#47ddc9"/>
+<circle cx="646.67" cy="338.25" r="2.5" fill="white"/>
+<circle cx="754.00" cy="370.00" r="3" fill="#ffae23"/>
+<circle cx="754.00" cy="338.05" r="2.5" fill="white"/>
+<circle cx="834.50" cy="370.00" r="3" fill="#ffae23"/>
+<circle cx="834.50" cy="337.90" r="2.5" fill="white"/>
+<circle cx="915.00" cy="293.40" r="3" fill="#47ddc9"/>
+<circle cx="915.00" cy="337.75" r="2.5" fill="white"/>
+<text x="20" y="450" font-size="14" fill="white" font-family="sans-serif">right</text>
+<text x="78" y="519" font-size="14" fill="white" font-family="sans-serif">-4</text>
+<path d="M110 515h805" stroke="#32495e"/>
+<text x="78" y="499" font-size="14" fill="white" font-family="sans-serif">0</text>
+<path d="M110 495h805" stroke="#32495e"/>
+<text x="78" y="469" font-size="14" fill="white" font-family="sans-serif">6</text>
+<path d="M110 465h805" stroke="#32495e"/>
+<text x="78" y="439" font-size="14" fill="white" font-family="sans-serif">12</text>
+<path d="M110 435h805" stroke="#32495e"/>
+<text x="78" y="409" font-size="14" fill="white" font-family="sans-serif">18</text>
+<path d="M110 405h805" stroke="#32495e"/>
+<circle cx="110.00" cy="501.20" r="3" fill="#47ddc9"/>
+<circle cx="110.00" cy="495.75" r="2.5" fill="white"/>
+<circle cx="190.50" cy="498.22" r="3" fill="#47ddc9"/>
+<circle cx="190.50" cy="495.30" r="2.5" fill="white"/>
+<circle cx="271.00" cy="495.23" r="3" fill="#47ddc9"/>
+<circle cx="271.00" cy="494.85" r="2.5" fill="white"/>
+<circle cx="378.33" cy="491.25" r="3" fill="#47ddc9"/>
+<circle cx="378.33" cy="494.25" r="2.5" fill="white"/>
+<circle cx="432.00" cy="489.26" r="3" fill="#47ddc9"/>
+<circle cx="432.00" cy="493.95" r="2.5" fill="white"/>
+<circle cx="512.50" cy="486.27" r="3" fill="#47ddc9"/>
+<circle cx="512.50" cy="493.50" r="2.5" fill="white"/>
+<circle cx="593.00" cy="483.29" r="3" fill="#47ddc9"/>
+<circle cx="593.00" cy="493.05" r="2.5" fill="white"/>
+<circle cx="646.67" cy="481.30" r="3" fill="#47ddc9"/>
+<circle cx="646.67" cy="492.75" r="2.5" fill="white"/>
+<circle cx="754.00" cy="525.00" r="3" fill="#ffae23"/>
+<circle cx="754.00" cy="492.15" r="2.5" fill="white"/>
+<circle cx="834.50" cy="525.00" r="3" fill="#ffae23"/>
+<circle cx="834.50" cy="491.70" r="2.5" fill="white"/>
+<circle cx="915.00" cy="451.35" r="3" fill="#47ddc9"/>
+<circle cx="915.00" cy="491.25" r="2.5" fill="white"/>
+<text x="110" y="568" font-size="14" fill="white" font-family="sans-serif">0</text>
+<text x="880" y="568" font-size="14" fill="white" font-family="sans-serif">30.0</text></svg>

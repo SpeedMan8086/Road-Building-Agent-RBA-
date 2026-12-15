@@ -1,0 +1,9 @@
+<SyntheticDEM tile="east" crs="LAB-EN" vertical="LAB-Z" unit="m" origin="120 210" step="10 10" alignment="center" axes="east south" rows="7" columns="4" nodata="NA" breakBefore="4">
+  <row>-1 0 1 2</row>
+  <row>1 2 3 4</row>
+  <row>3 4 5 6</row>
+  <row>5 6 7 8</row>
+  <row>11 12 13 14</row>
+  <row>13 14 NA 16</row>
+  <row>15 16 17 18</row>
+</SyntheticDEM>
