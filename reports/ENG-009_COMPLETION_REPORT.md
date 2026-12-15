@@ -1,3 +1,64 @@
+# ENG-009 PM corrections • Partial, independent review requested
+
+Branch codex/eng-009-real-world-references, PR #12. CEO-2026-12-15-PM-ENG009-GOV001.
+Only the two corrections are proposed. The original submission below and its
+Blender measurements, binary digests and process IDs remain historical.
+
+- Oracle and tests 49b627afee6af93ecd5893e2b6f01b0b568cb987.
+  [Red baseline](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49433312299)
+  reproduced missing centers and admission links on both platforms.
+- Implementation including reviewed pins 5719c7e83874d25a57cbafb3f0328c389342f251.
+  [GitHub Actions](https://github.com/SpeedMan8086/Road-Building-Agent-RBA-/actions/runs/49433659523)
+  ran python scripts/check.py. Linux Python 3.12.14 passed 169.
+  Windows Python 3.12.10 passed 165, with four prior POSIX/Linux skips.
+  The intermediate pin check rejected changed code as expected. Only eight
+  changed engineering file hashes were updated after independent agreement
+  between runners. See references/script_pins.json. Live doctrine unchanged.
+- Final report-only head and workflow are tracked in the PR description to
+  avoid a self-referential SHA. See pm_corrections in the qualification JSON
+  for saved sample records, UTCs, denials and case-linked CI test receipts.
+  These use synthetic approvals and temporary test authorities.
+
+PM-01. PM reported (95,205) and (96,204) as observed. Both now return
+derived −1 m from west center (100,200), which remains observed. Numeric
+values and tie rules unchanged. Off-center bilinear is derived. Both blocked
+examples retain null height and reasons. No road height authority.
+
+PM-02. A single b receipt previously obscured c/e admission. Stable content
+and scope hashes now match across platforms per case. Timestamped receipt
+digests differ. The signed transaction, saved case receipt and reopened
+object reference the exact admission. Python tests verified persisted
+requests and refused malformed, substituted, stale and replayed inputs.
+The new Blender path still requires actual verification.
+
+**Gates.** A and C passed synthetic Python checks. B numerical controls and
+D adapter tests passed. B/D Blender persistence and E actual recovery remain
+unverified on this correction. F NOT RUN. Cloud startup failed during
+executor capability negotiation. No current local shell, Blender PIDs,
+candidate hashes or new recovery evidence available. Rerun all commands in
+the historical reproduction section in a fresh pinned Cloud workspace,
+including check_references.py, before acceptance. Do not substitute old
+Blender results or Windows Python CI. No real data, new physics work or
+new privileges.
+
+Changed since PM baseline 14de99a
+
+- references/adapters.py
+- references/intake.py
+- references/plans.py
+- references/contracts.py
+- references/store.py
+- references/blender/operations.py
+- references/validation.py
+- scripts/check_references.py
+- references/script_pins.json
+- tests/test_pm009.py
+- docs/engineering/REFERENCE_PACKAGES.md
+- reports/ENG-009_COMPLETION_REPORT.md
+- reports/ENG-009_QUALIFICATION.json
+
+---
+
 # ENG-009 • Reference package readiness, RBA 0.3.1
 
 **Partial.** Synthetic adapter and Cloud visual qualification A–E completed.

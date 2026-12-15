@@ -1,4 +1,390 @@
 {
+  "pm_corrections": {
+    "status": "PARTIAL - current Python only, earlier Blender evidence below is historical",
+    "oracle": "49b627afee6af93ecd5893e2b6f01b0b568cb987",
+    "implementation": "5719c7e83874d25a57cbafb3f0328c389342f251",
+    "ci": 49433659523,
+    "linux": {
+      "passed": 169,
+      "skipped": 0,
+      "receipts": [
+        {
+          "case": "b",
+          "admission": "c6a63fc81746fce93302f6d387da1d7e796fa6d5c1c1fdcadfe9229164db3961",
+          "receipt": "97de405efe457265e5645708aa135269219b3ef89fcb66bd666f884991fb1c76",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:21.868524+00:00",
+            "levels.csv": "2026-12-15T00:56:21.868454+00:00",
+            "survey.csv": "2026-12-15T00:56:21.868362+00:00",
+            "west.xml": "2026-12-15T00:56:21.868588+00:00"
+          }
+        },
+        {
+          "case": "c",
+          "admission": "9d6a4bd0470dd2d75522fc5127433ccccee34087575f719f8829cf4ef427a5c5",
+          "receipt": "f65beae7b20247e47163f30352fc857a7c8c310d5c420db862796f022d7e6990",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:21.889256+00:00",
+            "levels.csv": "2026-12-15T00:56:21.889195+00:00",
+            "survey.csv": "2026-12-15T00:56:21.889123+00:00",
+            "west.xml": "2026-12-15T00:56:21.889313+00:00"
+          }
+        },
+        {
+          "case": "e",
+          "admission": "801e96bdd66a6935e699a8c379851740432ff5d06f1f36b13810dd5578913e41",
+          "receipt": "fe88328a0b7f6cc9f1ab2218bd6bd32672c5e59c68f26b0a84b3e15dd39400e9",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:21.908656+00:00",
+            "levels.csv": "2026-12-15T00:56:21.908593+00:00",
+            "survey.csv": "2026-12-15T00:56:21.908519+00:00",
+            "west.xml": "2026-12-15T00:56:21.908714+00:00"
+          }
+        }
+      ]
+    },
+    "windows": {
+      "passed": 165,
+      "skipped": 4,
+      "receipts": [
+        {
+          "case": "b",
+          "admission": "c6a63fc81746fce93302f6d387da1d7e796fa6d5c1c1fdcadfe9229164db3961",
+          "receipt": "d07fc9a73f8a06af65533ade670feb1f1619193ff6cbf5ea2da8f0782288689f",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:40.144554+00:00",
+            "levels.csv": "2026-12-15T00:56:40.144554+00:00",
+            "survey.csv": "2026-12-15T00:56:40.143745+00:00",
+            "west.xml": "2026-12-15T00:56:40.144554+00:00"
+          }
+        },
+        {
+          "case": "c",
+          "admission": "9d6a4bd0470dd2d75522fc5127433ccccee34087575f719f8829cf4ef427a5c5",
+          "receipt": "e8acc148994c93911a032d732f704b34f5f065aef109fd44679ba8d91f57cce8",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:40.236743+00:00",
+            "levels.csv": "2026-12-15T00:56:40.236743+00:00",
+            "survey.csv": "2026-12-15T00:56:40.236743+00:00",
+            "west.xml": "2026-12-15T00:56:40.236743+00:00"
+          }
+        },
+        {
+          "case": "e",
+          "admission": "801e96bdd66a6935e699a8c379851740432ff5d06f1f36b13810dd5578913e41",
+          "receipt": "a946c445eead883fe7bc7e9f2623f9329cf474c918de93e811a9c7a906462964",
+          "utc": {
+            "east.xml": "2026-12-15T00:56:40.315888+00:00",
+            "levels.csv": "2026-12-15T00:56:40.315888+00:00",
+            "survey.csv": "2026-12-15T00:56:40.315888+00:00",
+            "west.xml": "2026-12-15T00:56:40.315888+00:00"
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            100,
+            200
+          ]
+        ],
+        "en": [
+          100,
+          200
+        ],
+        "height": -1,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "observed",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            100,
+            200
+          ]
+        ],
+        "en": [
+          95,
+          205
+        ],
+        "height": -1,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "derived",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            100,
+            200
+          ]
+        ],
+        "en": [
+          96,
+          204
+        ],
+        "height": -1,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "derived",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            0,
+            0,
+            0.25
+          ],
+          [
+            0,
+            1,
+            0.25
+          ],
+          [
+            1,
+            0,
+            0.25
+          ],
+          [
+            1,
+            1,
+            0.25
+          ]
+        ],
+        "centers": [
+          [
+            90,
+            210
+          ],
+          [
+            100,
+            210
+          ],
+          [
+            90,
+            200
+          ],
+          [
+            100,
+            200
+          ]
+        ],
+        "en": [
+          95,
+          205
+        ],
+        "height": -2.5,
+        "method": "bilinear",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "derived",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            1,
+            3,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            120,
+            200
+          ]
+        ],
+        "en": [
+          120,
+          200
+        ],
+        "height": 1,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "observed",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            130,
+            200
+          ]
+        ],
+        "en": [
+          130,
+          200
+        ],
+        "height": 2,
+        "method": "bilinear",
+        "resolution_m": 10,
+        "source": "east.xml",
+        "source_sha256": "a210db6365112b2ca5a4c94980c7e22bb427395b1397a2272629613848ad8e35",
+        "status": "observed",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": null,
+        "cells": [
+          [
+            6,
+            3,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            150,
+            150
+          ]
+        ],
+        "en": [
+          150,
+          150
+        ],
+        "height": 18,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "east.xml",
+        "source_sha256": "a210db6365112b2ca5a4c94980c7e22bb427395b1397a2272629613848ad8e35",
+        "status": "observed",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": "nodata",
+        "cells": [
+          [
+            5,
+            2,
+            1
+          ]
+        ],
+        "centers": [
+          [
+            140,
+            160
+          ]
+        ],
+        "en": [
+          140,
+          160
+        ],
+        "height": null,
+        "method": "nearest",
+        "resolution_m": 10,
+        "source": "east.xml",
+        "source_sha256": "a210db6365112b2ca5a4c94980c7e22bb427395b1397a2272629613848ad8e35",
+        "status": "unresolved",
+        "vertical": "LAB-Z"
+      },
+      {
+        "accuracy_m": null,
+        "blocked": "grade break",
+        "cells": [
+          [
+            3,
+            2,
+            0.5
+          ],
+          [
+            4,
+            2,
+            0.5
+          ]
+        ],
+        "centers": [
+          [
+            110,
+            180
+          ],
+          [
+            110,
+            170
+          ]
+        ],
+        "en": [
+          110,
+          175
+        ],
+        "height": null,
+        "method": "bilinear",
+        "resolution_m": 10,
+        "source": "west.xml",
+        "source_sha256": "4d0a1209ca13cc73bdced83634ed0da019f0adc735597f7bc7f37b6dce8711eb",
+        "status": "unresolved",
+        "vertical": "LAB-Z"
+      }
+    ],
+    "blocked": "environment_startup_failed - no new Blender runs, historical evidence cannot qualify revised worker",
+    "F": "NOT RUN",
+    "denied": [
+      "wrong case",
+      "missing manifest",
+      "changed bytes",
+      "operation mismatch",
+      "expired grant",
+      "revoked grant",
+      "rehashed forged scope",
+      "replay"
+    ]
+  },
   "scope": "ENG-009 synthetic only",
   "implementation": "8c3e3a118b39fa504f10817404c283bcb36e4ef2",
   "oracle": "19488854d38fb9a7d85769ed66c0424174ac7d68",

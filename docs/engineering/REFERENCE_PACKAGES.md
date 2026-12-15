@@ -88,3 +88,25 @@ Same-user key access, writable deployment and pins, check/open races,
 journal rollback, power loss, parser isolation, disk quotas and descendant
 supervision still require hardened infrastructure. No hostile-file safety,
 authenticated CEO identities or operational physics authority.
+
+## PM-01 and PM-02 correction
+
+Observed means an exact center value on this synthetic grid. Compare the
+requested sheet E,N to the actual center, not just the number of contributors.
+Tile-local [row,column,weight] triples and parallel [E,N] centers are in the
+same order. Row grows south, column east. West owns the seam. Half-index
+nearest ties go to the larger index. An off-center nearest value and any
+nontrivial bilinear value are derived. Blocked samples have null height.
+Resolution is 10 m, accuracy unknown. No camber authority.
+
+Each admission scope binds case, package, decision records and revisions,
+expiry and revocation checks, destinations, exact source metadata, operations,
+byte counts and SHA-256. admission_sha256 excludes UTC for reproducible
+plans. receipt_sha256 covers the complete record including actual receipt
+UTC per file. Issuance obtains both from the batch it decodes. Re-admission
+checks trusted grants and immutable fixture hashes again. Synthetic signed
+approval binds the exact request. The fixed worker saves the receipt digest
+alongside stable provenance and the independent validator checks both.
+The lab writes receipt-irregular.json, receipt-hairpin.json,
+receipt-provisional.json and receipt-corruption.json, with transaction links
+in qualification.json. The old single receipt.json is historical.
