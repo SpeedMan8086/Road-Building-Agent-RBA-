@@ -29,3 +29,11 @@ class BuildEvidence(unittest.TestCase):
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("contents: read", workflow)
         self.assertNotIn("pull_request_target:", workflow)
+
+    def test_ci_install_command_is_yaml_scalar(self):
+        workflow = (ROOT/".github/workflows/python-checks.yml").read_text("utf8")
+        install = next(line.strip() for line in workflow.splitlines() if "pip install" in line)
+        value = install.removeprefix("run: ")
+        if ": " in value:
+            self.assertEqual(value[0], "'")
+            self.assertEqual(value[-1], "'")
