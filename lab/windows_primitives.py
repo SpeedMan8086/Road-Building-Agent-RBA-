@@ -4,8 +4,7 @@ from bridge.geometry import covers_faces
 from bridge.contracts import LabError
 from construction.contracts import ConstructionRequest
 from construction.validation import qualify_source, validate
-from mutation.contracts import re
-from bridge.geometry import covers_facesvision, sha
+from mutation.contracts import revision, sha
 
 STEPS = ("create", "source", "mutate", "candidate")
 BANNER = "Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)\n\nBlender quit\n"
