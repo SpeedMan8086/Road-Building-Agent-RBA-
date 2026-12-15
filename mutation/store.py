@@ -103,15 +103,53 @@ class Store:
             if db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] > limit:
                 raise LabError('Journal capacity reached; archive through trusted engineering review')
 
+    @staticmethod
+    def decode(payload):
+        # Authenticate only the exact representation written by put/event.
+        if type(payload) is not str:
+            raise LabError('Invalid journal storage class')
+        value = json.loads(payload)
+        if type(value) is not dict or canonical(value).decode() != payload:
+            raise LabError('Noncanonical journal payload')
+        return value
+
+    @staticmethod
+    def timestamp(value):
+        if type(value) not in (int, float) or not 0 <= value < 2**53:
+            raise LabError('Invalid synthetic clock')
+        return value
+
+    def clock(self, db):
+        # Local consistency only. A complete store rollback needs an independent witness.
+        try:
+            now = self.timestamp(time.time())
+        except (OSError, OverflowError) as exc:
+            raise LabError('Synthetic clock unavailable') from exc
+        row = db.execute('SELECT payload FROM events ORDER BY seq DESC LIMIT 1').fetchone()
+        if row and now < self.timestamp(self.decode(row[0]).get('time')):
+            raise LabError('Clock precedes recorded history')
+        return now
+
+    def current(self, db, approval):
+        issued = self.timestamp(approval.get('issued'))
+        expires = self.timestamp(approval.get('expires'))
+        return issued <= self.clock(db) < expires
+
     def verify(self, db):
         self.capacity(db)
         for kind, ident, payload, mac in db.execute('SELECT * FROM records'):
-            data = json.loads(payload)
+            data = self.decode(payload)
             if not hmac.compare_digest(mac, self.sign([kind, ident, data])):
                 raise LabError('Tampered approval/journal record')
         previous = '0'*64
+        last_time = 0
         for expected, (seq, payload, mac) in enumerate(db.execute('SELECT * FROM events ORDER BY seq'), 1):
-            if seq != expected or not hmac.compare_digest(mac, self.sign([seq, previous, json.loads(payload)])):
+            event = self.decode(payload)
+            when = self.timestamp(event.get('time'))
+            if when < last_time:
+                raise LabError('Nonmonotonic journal history')
+            last_time = when
+            if seq != expected or not hmac.compare_digest(mac, self.sign([seq, previous, event])):
                 raise LabError('Tampered journal history')
             previous = mac
         # Detect event deletion independently through a signed head record.
@@ -157,7 +195,7 @@ class Store:
     def event(self, db, data):
         row = db.execute('SELECT seq,mac FROM events ORDER BY seq DESC LIMIT 1').fetchone()
         seq, previous = (row[0]+1, row[1]) if row else (1, '0'*64)
-        data = {**data, 'time': time.time()}
+        data = {**data, 'time': self.clock(db)}
         mac = self.sign([seq, previous, data])
         db.execute('INSERT INTO events VALUES(?,?,?)', (seq, canonical(data).decode(), mac))
         self.put(db, 'meta', 'head', self.head(db, seq, mac))
@@ -179,8 +217,9 @@ class Store:
         with self.transaction() as db:
             f = self.get(db, 'fixture', fixture_id)
             req = MutationRequest(uuid.uuid4().hex, fixture_id, f['sha256'], f['revision']).data()
+            issued = self.clock(db)
             record = {'request': req, 'issuer': operator, 'synthetic_only': True, 'nonce': secrets.token_hex(16),
-                      'issued': time.time(), 'expires': time.time()+ttl, 'limits': LIMITS,
+                      'issued': issued, 'expires': issued+ttl, 'limits': LIMITS,
                       'vertices': list(range(8,14)), 'state': 'issued', 'transaction': None}
             self.put(db, 'approval', req['approval_id'], record)
             self.event(db, {'event': 'approval_issued', 'approval': req['approval_id']})
@@ -191,7 +230,7 @@ class Store:
         a = self.get(db, 'approval', req['approval_id'])
         f = self.get(db, 'fixture', req['fixture_id'])
         if (a['request'] != req or a['synthetic_only'] is not True or a['issuer'] != 'SYNTHETIC_ENGINEER_ENG004'
-                or a['expires'] <= time.time() or a['limits'] != LIMITS or a['vertices'] != list(range(8,14))
+                or not self.current(db, a) or a['limits'] != LIMITS or a['vertices'] != list(range(8,14))
                 or f['sha256'] != req['source_sha256'] or f['revision'] != req['geometry_revision']
                 or a['state'] != ('consumed' if transaction else 'issued') or a['transaction'] != transaction):
             raise LabError('Approval expired/revoked/replayed or scope/revision mismatch')
