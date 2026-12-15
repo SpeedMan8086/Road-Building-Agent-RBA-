@@ -2,7 +2,7 @@
 
 import math
 from bridge.contracts import LabError, finite_tree
-from bridge.geometry import bounds, classify, topology
+from bridge.geometry import bounds, classify, covers_faces, topology
 
 
 def close(actual, expected, tolerance=1e-5):
@@ -91,12 +91,11 @@ def validate_result(data, request, expected_hash, limits):
             if not close(mesh["derived"]["local_bounds"], bounds(vertices)) or not close(mesh["derived"]["world_bounds"], bounds(world)):
                 raise LabError("Contradictory coordinate bounds")
             if (len(mesh["normals"])!=len(faces) or any(len(n)!=3 or any(type(v) not in (int,float) for v in n) for n in mesh["normals"])
-                    or len(mesh["face_areas"])!=len(faces) or any(a<0 for a in mesh["face_areas"])
+                    or len(mesh["face_areas"])!=len(faces) or any(type(a) not in (int,float) or a<0 for a in mesh["face_areas"])
                     or len(mesh["material_indices"])!=len(faces)
                     or any(type(i) is not int or i<0 for i in mesh["material_indices"])):
                 raise LabError("Invalid face measurements/material records")
-            if (len(mesh["triangles"]) != sum(len(f)-2 for f in faces)
-                    or any(len(t)!=3 or any(type(i) is not int or not 0<=i<len(vertices) for i in t) for t in mesh["triangles"])):
+            if not covers_faces(faces, mesh["triangles"]):
                 raise LabError("Invalid triangulation records")
             if mesh["derived"]["degenerate_face_candidates"] != [i for i,a in enumerate(mesh["face_areas"]) if a<=1e-12]:
                 raise LabError("Contradictory degenerate candidates")

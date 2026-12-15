@@ -3,6 +3,7 @@ import copy
 import math
 from pathlib import Path
 from bridge.contracts import LabError, finite_tree, bounded_json
+from bridge.geometry import covers_faces
 from mutation.contracts import OBJECT, revision
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,10 +50,7 @@ def validate(before, after, *, changed):
                           'components':1,'loose_vertices':0,'loose_edges':0}.items():
             if counts.get(key)!=value: errors.append('counts:'+key)
         triangles=d['triangles']
-        if (type(triangles) is not list or len(triangles)!=20 or any(
-                type(t) is not list or len(t)!=3 or
-                any(type(i) is not int or not 0<=i<22 for i in t) or len(set(t))!=3
-                for t in triangles)):
+        if not covers_faces(expected['expected_faces'], triangles):
             errors.append('triangles')
         for kind,count in (('face',10),('triangle',20)):
             areas=d[kind+'_areas']
@@ -90,9 +88,11 @@ def qualify_source(s, guard):
     road=next(o for o in s['objects'] if o['name']==OBJECT)
     for key,value in [('location',[0,0,0]),('rotation_euler',[0,0,0]),('scale',[1,1,1])]:
         if road['properties'][key]!=value: raise LabError('Original transform mismatch')
+    if type(s['scenes']) is not list or len(s['scenes'])!=1:
+        raise LabError('Unapproved scene inventory')
     for scene in s['scenes']:
         for key,value in e['units'].items():
-            if scene['units'][key]!=value: raise LabError('Original units mismatch')
+            if type(scene['units'][key]) is bool or scene['units'][key]!=value: raise LabError('Original units mismatch')
     if guard:
         o=next(o for o in s['objects'] if o['name']=='Protected_Sentinel')
         g=e['guard']
