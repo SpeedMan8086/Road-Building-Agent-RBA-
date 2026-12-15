@@ -330,6 +330,18 @@ def qualify_sentinel(snapshot, *, subdivision):
         raise LabError('Malformed visual sentinel') from exc
 
 
+def qualify_interpolation(objects):
+    for name in ('Interpolation_H','Interpolation_V','Interpolation_L','Interpolation_Sharp'):
+        horizontal=name in ('Interpolation_H','Interpolation_L')
+        ys=[0,3,0,0] if horizontal else [0,0,0,0]
+        zs=[0,.2,.7,1] if horizontal else [0,1,.7,2]
+        expected_points=[[x,y+sign*.5,z] for x,y,z in zip([0,2,5,9],ys,zs) for sign in (1,-1)]
+        points = xyz(objects[name])
+        if len(points) != len(expected_points) or any(
+                not close(a,b,1e-5) for a,b in zip(points,expected_points)):
+            raise LabError('Interpolation source anchor mismatch')
+
+
 def qualify_source(snapshot):
     qualify_sentinel(snapshot, subdivision=True)
     objects=named(snapshot)
@@ -338,12 +350,7 @@ def qualify_source(snapshot):
     if xyz(objects['Protected_Road'])!=[[-4.,3.,0.],[-4.,-3.,0.],[0.,3.,0.],[0.,-3.,0.]]:raise LabError('Protected seam source mismatch')
     for name in expected-{'Protected_Sentinel'}:
         if topology_check(objects[name]):raise LabError('Invalid source strip')
-    for name in ('Interpolation_H','Interpolation_V','Interpolation_L','Interpolation_Sharp'):
-        horizontal=name in ('Interpolation_H','Interpolation_L')
-        ys=[0,3,0,0] if horizontal else [0,0,0,0]
-        zs=[0,.2,.7,1] if horizontal else [0,1,.7,2]
-        expected_points=[[x,y+sign*.5,z] for x,y,z in zip([0,2,5,9],ys,zs) for sign in (1,-1)]
-        if any(not close(a,b,1e-5) for a,b in zip(xyz(objects[name]),expected_points)):raise LabError('Interpolation source anchor mismatch')
+    qualify_interpolation(objects)
     if xyz(objects['Protected_Sentinel'])!=[[0.,0.,0.],[2.,0.,0.],[2.,2.,0.],[0.,2.,0.]]:raise LabError('Sentinel source mismatch')
     for s in snapshot['scenes']:
         if s['units']['system']!='METRIC' or s['units']['scale_length']!=1. or s['units']['length_unit']!='METERS':raise LabError('Source units')
