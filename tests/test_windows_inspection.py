@@ -148,7 +148,8 @@ class WindowsInspection(unittest.TestCase):
             with self.subTest(materials=materials), self.assertRaises(LabError):
                 profile.check_guard_materials({"materials":materials})
 
-    def test_synthetic_host_transaction(self):
+    def challenge(self):
+        # Measured 5.3.1 trial 3. Exact axis-aligned sentinel bounds, no Blender import.
         # Simulated child products only. Use the actual journal, checkpoint and rollback.
         spec = read_json(ROOT / "mutation/fixtures/span_expected.json")
         g = spec["guard"]
@@ -160,11 +161,49 @@ class WindowsInspection(unittest.TestCase):
         baseline["materials"] = [
             dict(name="Material", properties=dict(use_fake_user=True)),
             dict(name=g["material"], properties=dict(use_fake_user=False))]
+        sentinel = baseline["objects"][1]
+        sentinel["properties"].update(dimensions=[2., 2., 0.], scale=[1., 1., 1.])
+        sentinel["mesh"]["properties"] = dict(auto_texspace=True, use_auto_texspace=True,
+                                              texspace_location=[1., 1., 0.], texspace_size=[1., 1., 1.])
         failed = deepcopy(baseline)
         for v, point in zip(failed["objects"][0]["mesh"]["vertices"], spec["expected_vertices"], strict=True):
             v["co"] = point
         failed["objects"][1]["mesh"]["vertices"][0]["co"][2] = 0.25
+        guard = failed["objects"][1]
+        guard["properties"]["dimensions"][2] = 0.25
+        guard["mesh"]["properties"]["texspace_location"][2] = 0.125
+        guard["mesh"]["properties"]["texspace_size"][2] = 0.125
+        return baseline, failed
+
+    def test_measured_guard_bounds(self):
+        baseline, failed = self.challenge()
+        original = deepcopy((baseline, failed))
+        self.assertEqual(profile.validate(baseline, failed, changed=True)["errors"], profile.PROTECTED)
         profile.check_fault(baseline, failed)
+        self.assertEqual((baseline, failed), original)
+
+    def test_guard_collateral_refused(self):
+        for field, stale, wrong in (("dimensions", 0., 0.2500001),
+                                    ("texspace_location", 0., 0.1250001),
+                                    ("texspace_size", 1., 0.1249999)):
+            for which, axis, value in [(1, 2, stale), (1, 2, wrong), (0, 2, wrong), (1, 0, 3.)]:
+                pair = self.challenge()
+                obj = pair[which]["objects"][1]
+                props = (obj if field == "dimensions" else obj["mesh"])["properties"]
+                props[field][axis] = value
+                with self.subTest(field=field, which=which, axis=axis, value=value), self.assertRaises(LabError):
+                    profile.check_fault(*pair)
+        for flag in ("auto_texspace", "use_auto_texspace"):
+            pair = self.challenge()
+            for snap in pair:
+                snap["objects"][1]["mesh"]["properties"][flag] = False
+            with self.subTest(flag=flag), self.assertRaises(LabError):
+                profile.check_fault(*pair)
+        pair = self.challenge()
+        del pair[1]["objects"][1]["mesh"]["properties"]["texspace_size"]
+        with self.assertRaises(LabError):
+            profile.check_fault(*pair)
+        baseline, failed = self.challenge()
         for bad in (0.24, 0, -0.25):
             altered = deepcopy(failed)
             altered["objects"][1]["mesh"]["vertices"][0]["co"][2] = bad
@@ -174,6 +213,9 @@ class WindowsInspection(unittest.TestCase):
         altered["objects"][1]["materials"] = []
         with self.assertRaises(LabError):
             profile.check_fault(baseline, altered)
+
+    def test_synthetic_host_transaction(self):
+        baseline, failed = self.challenge()
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             trial = profile._Trial(base, None, {})
