@@ -48,6 +48,34 @@ class Receipt:
     payload: bytes
 
 
+def _now():
+    try:
+        value=time.time()
+    except (OSError,OverflowError,ValueError) as exc:
+        raise LabError('Reference clock unavailable') from exc
+    if type(value) not in (int,float) or not 0<=value<2**53:
+        raise LabError('Invalid reference clock')
+    return value
+
+
+def _utc_now():
+    try:
+        return datetime.fromtimestamp(_now(),timezone.utc)
+    except (OSError,OverflowError,ValueError) as exc:
+        raise LabError('Reference clock outside UTC range') from exc
+
+
+def _check_receipt_time(stamp):
+    if type(stamp)!=str or not stamp.endswith('+00:00'):
+        raise LabError('Invalid receipt time')
+    try:
+        instant=datetime.fromisoformat(stamp)
+    except ValueError as exc:
+        raise LabError('Invalid receipt time') from exc
+    if instant.isoformat()!=stamp or instant>_utc_now():
+        raise LabError('Noncanonical or future receipt')
+
+
 class Intake:
     """Construct only in trusted configuration. No caller-selected paths."""
     def __init__(self, root, sources, acquisition, processing):
@@ -62,7 +90,7 @@ class Intake:
     def authorize(self, name, case, operation, grant):
         if (type(name)!=str or not re.fullmatch('[a-z]{1,16}[.](csv|xml)',name)
                 or name not in self.sources or grant.revoked or not grant.identity
-                or type(grant.expires)!=int or grant.expires<=time.time() or not grant.terms or not grant.destination
+                or type(grant.expires)!=int or grant.expires<=_now() or not grant.terms or not grant.destination
                 or grant.package!='synthetic-009' or grant.bounds!=(90,150,150,210)
                 or case not in grant.cases or case not in ('b','c','e')
                 or operation not in grant.operations or operation not in ('receive','derive','sample','inspect')
@@ -84,7 +112,7 @@ class Intake:
             payload=f.read(limit+1)
         if len(payload)>limit or payload.startswith((b'PK',b'\x1f\x8b')) or b'\0' in payload:
             raise LabError('Oversize or binary container')
-        return Receipt(source,case,revision(asdict(self.acquisition)),datetime.now(timezone.utc).isoformat(),
+        return Receipt(source,case,revision(asdict(self.acquisition)),_utc_now().isoformat(),
                        sha256(payload).hexdigest(),payload)
 
     def admit(self,receipt,case,operation):
@@ -96,6 +124,7 @@ class Intake:
                 or type(receipt.payload)!=bytes or len(receipt.payload)>min(source.max_bytes,self.processing.max_total)
                 or sha256(receipt.payload).hexdigest()!=receipt.digest or receipt.digest!=source.checksum):
             raise LabError('Quarantine integrity or scope mismatch')
+        _check_receipt_time(receipt.received_utc)
         return receipt.payload
 
     def batch(self,case):
@@ -125,11 +154,7 @@ def verify_admission(case,audit,digest):
             or type(audit['utc'])!=dict or set(audit['utc'])!=set(LAB.sources)):
         raise LabError('Admission manifest mismatch')
     for stamp in audit['utc'].values():
-        if type(stamp)!=str or not stamp.endswith('+00:00'):
-            raise LabError('Invalid receipt time')
-        instant=datetime.fromisoformat(stamp)
-        if instant.timestamp()>time.time() or instant.isoformat()!=stamp:
-            raise LabError('Noncanonical or future receipt')
+        _check_receipt_time(stamp)
     return revision(fresh['scope'])
 
 
