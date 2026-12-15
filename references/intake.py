@@ -107,8 +107,30 @@ class Intake:
             raise LabError('Package limit')
         receipts=[self.receive(name,case) for name,op in jobs]
         data={r.source.name:self.admit(r,case,op) for r,(_,op) in zip(receipts,jobs)}
-        log=[{k:v for k,v in asdict(r).items() if k!='payload'} for r in receipts]
-        return data,log
+        sources={r.source.name:dict(metadata=asdict(r.source),digest=r.digest,size=len(r.payload),
+                                    operation=op) for r,(_,op) in zip(receipts,jobs,strict=True)}
+        scope=dict(package=self.processing.package,case=case,sources=sources,
+                   acquisition=revision(asdict(self.acquisition)),processing=revision(asdict(self.processing)),
+                   decisions=[asdict(self.acquisition),asdict(self.processing)],
+                   outcome='admitted',expiry_checked=True,revocation_checked=True)
+        return data,dict(case=case,scope=scope,utc={r.source.name:r.received_utc for r in receipts})
+
+
+def verify_admission(case,audit,digest):
+    """Re-admit independently before decode. Only the original receipt times vary."""
+    if type(audit)!=dict or set(audit)!={'case','scope','utc'} or audit['case']!=case:
+        raise LabError('Wrong admission case')
+    _,fresh=LAB.batch(case)
+    if (revision(audit)!=digest or revision(audit['scope'])!=revision(fresh['scope'])
+            or type(audit['utc'])!=dict or set(audit['utc'])!=set(LAB.sources)):
+        raise LabError('Admission manifest mismatch')
+    for stamp in audit['utc'].values():
+        if type(stamp)!=str or not stamp.endswith('+00:00'):
+            raise LabError('Invalid receipt time')
+        instant=datetime.fromisoformat(stamp)
+        if instant.timestamp()>time.time() or instant.isoformat()!=stamp:
+            raise LabError('Noncanonical or future receipt')
+    return revision(fresh['scope'])
 
 
 LAB=Intake(Path(__file__).resolve().parent/'fixtures',(

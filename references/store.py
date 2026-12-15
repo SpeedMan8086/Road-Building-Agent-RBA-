@@ -1,10 +1,10 @@
 """ENG-004 journal/locking/consumption with a distinct signed geo schema."""
 import time,secrets,uuid
 from mutation.store import Store as MutationStore
-from mutation.contracts import LIMITS
+from mutation.contracts import LIMITS,revision
 from bridge.contracts import LabError
 from references.contracts import ReferenceRequest,parse_request
-from references.plans import catalogue,scope
+from references.plans import CASES,admitted_plan,scope
 
 
 class Store(MutationStore):
@@ -12,11 +12,12 @@ class Store(MutationStore):
     fixture_ids=('geo001',)
 
     def issue(self,plan_id,operator,ttl=3600):
-        if operator!='SYNTHETIC_ENGINEER_ENG009' or plan_id not in catalogue() or type(ttl)is not int or not 0<ttl<=3600:
+        if operator!='SYNTHETIC_ENGINEER_ENG009' or plan_id not in CASES or type(ttl)is not int or not 0<ttl<=3600:
             raise LabError('Trusted synthetic geo issuer/plan required')
         with self.transaction() as db:
             f=self.get(db,'fixture','geo001')
-            req=ReferenceRequest(uuid.uuid4().hex,'geo001',f['sha256'],f['revision'],plan_id,catalogue()[plan_id],scope(plan_id)).data()
+            parameters,audit=admitted_plan(plan_id)
+            req=ReferenceRequest(uuid.uuid4().hex,'geo001',f['sha256'],f['revision'],plan_id,parameters,scope(plan_id),audit,revision(audit)).data()
             a={'request':req,'issuer':operator,'synthetic_only':True,'nonce':secrets.token_hex(16),'issued':time.time(),
                'expires':time.time()+ttl,'limits':LIMITS,'scope':req['scope'],'state':'issued','transaction':None}
             self.put(db,'approval',req['approval_id'],a);self.event(db,{'event':'approval_issued','approval':req['approval_id'],'plan':plan_id})

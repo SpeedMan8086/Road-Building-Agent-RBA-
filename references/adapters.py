@@ -1,4 +1,5 @@
 """Strict representative DEM and point-table dialects, synthetic use only."""
+import hashlib
 import csv
 import math
 import re
@@ -54,6 +55,7 @@ def parse_tile(raw,name):
 class Mosaic:
     def __init__(self,data):
         self.tiles={}
+        self.digests={name:hashlib.sha256(data[name+'.xml']).hexdigest() for name in ('west','east')}
         for name in ('west','east'):
             metadata,values=parse_tile(data[name+'.xml'],name)
             if (metadata!=(90 if name=='west' else 120,210,10,10,4)
@@ -81,9 +83,11 @@ class Mosaic:
         reason='grade break' if {3,4}<={i for i,j,w in cells} else None
         if any(values[i][j] is None for i,j,w in cells):
             reason='nodata'
-        return dict(en=list(en),source=tile+'.xml',vertical='LAB-Z',resolution_m=10,
+        origin=90 if tile=='west' else 120
+        centers=[[origin+10*j,210-10*i] for i,j,w in cells]
+        return dict(centers=centers,source_sha256=self.digests[tile],en=list(en),source=tile+'.xml',vertical='LAB-Z',resolution_m=10,
                     accuracy_m=None,method=method,cells=cells,blocked=reason,
-                    status='unresolved' if reason else 'observed' if len(cells)==1 else 'derived',
+                    status='unresolved' if reason else 'observed' if centers==[[x,y]] else 'derived',
                     height=None if reason else sum(values[i][j]*w for i,j,w in cells))
 
 

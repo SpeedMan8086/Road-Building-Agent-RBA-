@@ -1,13 +1,14 @@
 """Fixed site catalogue. No reference-derived authority."""
 from dataclasses import asdict
+from mutation.contracts import revision
 from geo.plans import CASES,scope,fuse,dependencies as brackets
 from references.intake import LAB
 from references.spatial import SITE
 from references.adapters import Mosaic,points
 
 
-def package(case):
-    data,_=LAB.batch(case)
+def admitted_package(case):
+    data,audit=LAB.batch(case)
     Mosaic(data)
     pkg=fuse(case,points(data['survey.csv'],case,'survey'),points(data['levels.csv'],case,'levels'),case=='e')
     p=pkg.provenance
@@ -16,12 +17,22 @@ def package(case):
     p.update(schema=2,grants=[asdict(LAB.acquisition),asdict(LAB.processing)],
              sources={'survey':'survey.csv','levels':'levels.csv'},raw_point_tables={
                  k:v.decode('ascii') for k,v in data.items() if k.endswith('.csv')})
-    return pkg
+    p["admission_sha256"]=revision(audit["scope"])
+    return pkg,audit
+
+
+def package(case):
+    return admitted_package(case)[0]
+
+
+def admitted_plan(name):
+    pkg,audit=admitted_package(CASES[name])
+    return dict(pkg.plan(),oracle='ENG-009-r1',rights=pkg.provenance['grants'],
+                admission_sha256=pkg.provenance['admission_sha256']),audit
 
 
 def plan(name):
-    pkg=package(CASES[name])
-    return dict(pkg.plan(),oracle='ENG-009-r1',rights=pkg.provenance['grants'])
+    return admitted_plan(name)[0]
 
 
 def catalogue():

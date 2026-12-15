@@ -96,7 +96,9 @@ def validate(before,after,request=None):
     provenance=json.loads(obj['custom']['provenance'])
     rows=json.loads(named(candidate)['Evidence_Record']['custom']['boundary_evidence'])['stations']
     if (json.loads(obj['custom']['lineage'])!=dependencies(rows,p)
-            or set(obj['custom'])!={'provenance','lineage'} or revision(provenance)!=p['provenance_sha256']
+            or provenance.get('admission_sha256')!=p['admission_sha256']
+            or obj['custom'].get('receipt_sha256')!=request.receipt_sha256
+            or set(obj['custom'])!={'provenance','lineage','receipt_sha256'} or revision(provenance)!=p['provenance_sha256']
             or obj['materials']!=[MAT] or obj['mesh']['name']!=ROAD+'_Mesh'
             or any(f['properties']['material_index']!=0 for f in obj['mesh']['faces'])):
         raise LabError('Changed visual assignment or provenance')
@@ -112,5 +114,6 @@ def validate(before,after,request=None):
     result=baseline(before,candidate,request)
     result['after_revision']=revision(after)
     result['errors']+=measure(real,result['metrics'],provenance,p['case'])
+    result["metrics"].update(case=p["case"],receipt_sha256=request.receipt_sha256,admission_sha256=p["admission_sha256"])
     result['status']='failed' if result['errors'] else 'passed'
     return result

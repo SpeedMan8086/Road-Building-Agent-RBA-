@@ -24,6 +24,7 @@ def apply(request):
     layer=road.data.uv_layers.new(name='RoadUV')
     for item,uv in zip(layer.data,directional(v,[0]*len(f)),strict=True):
         item.uv=uv
+    road['receipt_sha256']=request.receipt_sha256
     road['provenance']=canonical(package(p['case']).provenance).decode()
     road["lineage"]=canonical(dependencies(ledger["stations"],p)).decode()
     ledger.update(evidence_sha256=p['evidence_sha256'],plan_id=request.plan_id)
