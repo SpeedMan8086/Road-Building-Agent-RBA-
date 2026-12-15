@@ -18,7 +18,7 @@ FAULTS=('before_stage','during_stage','after_stage','before_switch','during_swit
 SCHEMA='CREATE TABLE journal(seq INTEGER PRIMARY KEY, body BLOB, sig BLOB, phase TEXT)'
 MAX_ROWS=16
 STATE_ERRORS=(ValueError,TypeError,AttributeError,IndexError,KeyError,OverflowError,
-              OSError,RuntimeError,sqlite3.Error)
+              OSError,RuntimeError,StopIteration,sqlite3.Error)
 
 
 class Interrupted(Exception):
@@ -99,7 +99,10 @@ class Custodian:
         with self.guarded():
             safe(self.db.parent,True)
             safe(self.db,True)
-            check(self.db.stat().st_size>0)
+            # Never let SQLite replay or discard an unverified sidecar.
+            with os.scandir(self.db.parent) as entries:
+                check(next(entries).name==self.db.name and next(entries,None) is None)
+            check(self.db.is_file() and self.db.stat().st_size>0)
             mode='rw' if write else 'ro'
             with closing(sqlite3.connect(self.db.as_uri()+'?mode='+mode,uri=True,
                                          timeout=1)) as db,db:
@@ -178,7 +181,7 @@ class Custodian:
                 check(rows and rows[-1][0]==seq)
                 if phase=='published':
                     _,raw,signature,old=rows[-1]
-                    check(old=='staging')
+                    check(old=='staging' and not self.hold)
                     self.authenticate(raw,signature,seq,parse(raw)['previous'])
                 db.execute('UPDATE journal SET phase=? WHERE seq=?',(phase,seq))
             updated=self.anchor(self.validated(db)[0])
@@ -271,8 +274,10 @@ class Rehearsal:
         step('during_switch')
         self.verify_stage(seq)
         step('after_switch')
-        self.operator.change(seq,'published')
+        # Only a freshly staged, independently signed grant may clear the hold.
+        # guarded() re-latches on any failure before final audit.
         self.operator.hold=False
+        self.operator.change(seq,'published')
         check(self.audit()=='simulated')
 
     def inspect(self,operation,target,graph):
