@@ -27,7 +27,7 @@ def inventory(roots):
             record={"local_path":str(path),"module_candidate":path.parent.name if path.name in ("__init__.py","blender_manifest.toml") else path.stem,
                     "status":"metadata only; never imported","metadata":{},"enabled":"unknown"}
             try:
-                text=path.read_text(encoding="utf-8")
+                text=path.read_text(encoding="utf-8-sig" if path.suffix.lower()==".py" else "utf-8")
                 if path.suffix.lower()==".toml":
                     info=tomllib.loads(text)
                     keys=("id","name","version","maintainer","license","blender_version_min","blender_version_max","website","wheels")
