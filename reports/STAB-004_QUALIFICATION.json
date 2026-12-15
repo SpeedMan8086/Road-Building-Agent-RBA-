@@ -1,0 +1,84 @@
+{
+  "branch": "codex/stab-004-bounded-input",
+  "baseline": "04c98be74963094f7e7599cd1ed0f0bf177ece74",
+  "oracles": [
+    "3ef4c5090698b4f8d38936478898c061e1810d45"
+  ],
+  "tested": "11b5a24cad91edc7c65ea2add4d13e0aba53c657",
+  "changes": [
+    "bridge/contracts.py",
+    "bridge/script_pins.json",
+    "lab/contracts.py",
+    "mutation/script_pins.json",
+    "tests/test_stab_inputs.py"
+  ],
+  "linux_31214": {
+    "passed": 148,
+    "skipped": 0
+  },
+  "sha256": {
+    "build.log": "c5efb788464947be878d9da07ed51324bd51091e2973415c32f6aa792f007cbe",
+    "check.log": "999881d4eb825cb8d59eead43fd8b8dd99efb495bcf4761e06373ee9c6dbfa0c",
+    "cli.log": "1c7e485c7c4a65d014a5e1a5ac1a36dafe58ac46fa9ca478e4893d4eb734573f",
+    "red.log": "3f24ac540392735bdd8d36ce0f1448213e44c1ea6d2220029a021af1b30bdf32",
+    "rtp_rba-0.3.0-py3-none-any.whl": "56dbca8724da7ce9cfc7dfad6085c1f176d147a4ae665d2eb76f0b0ff141d2ef"
+  },
+  "active": {
+    "document_hashes": [
+      [
+        "AGENTS.md",
+        "1a16327dcdd75ce30c1b68293a0e5e4995a50308a2051d21e794b0e40dad1c5d"
+      ],
+      [
+        "NORTH_STAR.md",
+        "be8b3c50febbc8602ae85e74575ad2c15e83631734e3f9cb240c60cbeefff4b4"
+      ],
+      [
+        "ROADMAP.md",
+        "9d3eea57c549ad6e55f13ba096fafce5a0bfa19bb115cbff54a314b423c405e8"
+      ],
+      [
+        "docs/RBA_CONSTITUTION.md",
+        "b4815e8ee53f00c9b6388ac429044d862f154953712b92cec32185f628501f67"
+      ],
+      [
+        "docs/MANAGER_AUTHORITY.md",
+        "4b52fcf201e6aac305c75c32e54dff60ff0433c15d02ac00198b906325c8624c"
+      ],
+      [
+        "docs/OPERATING_DOCTRINE.md",
+        "923a6e42368971d529616282c3afdf9541e530af4ccc8b561e43cb0a02dfc3be"
+      ],
+      [
+        "docs/QUALITY_STANDARDS.md",
+        "99a12307426e33f32a98b4aad9e71e1dff2fd801044e4a0ee72f5f453c706e59"
+      ],
+      [
+        "docs/ARCHITECTURE.md",
+        "c476269d0f8e0127a1fbbe0f8848e1f708f696dd622be1452d7222b8af8a3e6d"
+      ],
+      [
+        "docs/CEO_RATIFICATION.md",
+        "e273ad4910979356764ee96dd531f0a3adcb4dd1912ed7de484b408e11871314"
+      ],
+      [
+        "docs/construction/RTP_TECHNICAL_BASELINE.md",
+        "9e3031e6c8f189e63701602522e0c1b339a4146a05e03661a020c3e9d111b8cd"
+      ],
+      [
+        "engineering/ENG-001.md",
+        "3ad67fa7df3fa10048d8110af1bff8fb3cc49b5c9e5f8ddb6563a21d2c44c18b"
+      ],
+      [
+        "projects/hakone_turnpike/PROJECT_INTENT.md",
+        "c99d602909e69519cc50ce00ca74f704be1894eb014419476ad44726141ab5e7"
+      ],
+      [
+        "knowledge_base/README.md",
+        "ce4ea0ca68b8a8cb0426fb918cae8721c81e62ee5ccc5c1996f81168d56ac98b"
+      ]
+    ],
+    "mutation_enabled": false,
+    "north_star_version": "1.0.0"
+  }
+}
