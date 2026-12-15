@@ -83,12 +83,28 @@ class Store:
         (root/'journal.sqlite').chmod(0o600)
         from mutation.storage import sync_dir
         sync_dir(root)
-        return cls(root)
+        store = cls(root)
+        with closing(sqlite3.connect(root/'journal.sqlite')) as db, db:
+            store.put(db, 'meta', 'head', store.head(db, 0, '0'*64))
+        return store
 
     def sign(self, data):
         return hmac.new(self.key, canonical(data), hashlib.sha256).hexdigest()
 
+    def head(self, db, count, previous):
+        # Bind the entire current record set, including each identity and MAC.
+        # An older valid approval must not compose with a newer event history.
+        rows = db.execute("SELECT kind,id,mac FROM records "
+                          "WHERE NOT (kind='meta' AND id='head') ORDER BY kind,id")
+        return {'count': count, 'mac': previous, 'records_v2': self.sign(list(rows))}
+
+    def capacity(self, db):
+        for table, limit in (('records', 256), ('events', 2048)):
+            if db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0] > limit:
+                raise LabError('Journal capacity reached; archive through trusted engineering review')
+
     def verify(self, db):
+        self.capacity(db)
         for kind, ident, payload, mac in db.execute('SELECT * FROM records'):
             data = json.loads(payload)
             if not hmac.compare_digest(mac, self.sign([kind, ident, data])):
@@ -101,7 +117,7 @@ class Store:
         # Detect event deletion independently through a signed head record.
         row = db.execute("SELECT payload FROM records WHERE kind='meta' AND id='head'").fetchone()
         count = expected if 'expected' in locals() else 0
-        if (count and not row) or (row and json.loads(row[0]) != {'count': count, 'mac': previous}):
+        if not row or json.loads(row[0]) != self.head(db, count, previous):
             raise LabError('Journal head/history mismatch')
 
     @contextmanager
@@ -109,16 +125,21 @@ class Store:
         for suffix in ('', '-journal', '-wal', '-shm'):
             p = reject_links(self.root/('journal.sqlite'+suffix))
             if p.exists(): regular_file(p, 16*1024*1024)
-        db = sqlite3.connect(self.root/'journal.sqlite', timeout=0.1)
+        path = regular_file(self.root/'journal.sqlite', 16*1024*1024)
         try:
+            db = sqlite3.connect(path.as_uri() + '?mode=rw', uri=True, timeout=0.1)
+        except sqlite3.Error as exc:
+            raise LabError('Journal unavailable') from exc
+        try:
+            db.execute('PRAGMA trusted_schema=OFF')
             db.execute('PRAGMA synchronous=FULL')
             db.execute('BEGIN IMMEDIATE')
             self.verify(db)
-            if db.execute('SELECT COUNT(*) FROM records').fetchone()[0]>256 or db.execute('SELECT COUNT(*) FROM events').fetchone()[0]>2048:
-                raise LabError('Journal capacity reached; archive through trusted engineering review')
             yield db
+            if db.total_changes:
+                self.verify(db)
             db.commit()
-        except (sqlite3.Error, ValueError, TypeError) as exc:
+        except (sqlite3.Error, ValueError, TypeError, RecursionError) as exc:
             db.rollback()
             raise LabError('Invalid/busy persistent journal') from exc
         finally:
@@ -139,7 +160,7 @@ class Store:
         data = {**data, 'time': time.time()}
         mac = self.sign([seq, previous, data])
         db.execute('INSERT INTO events VALUES(?,?,?)', (seq, canonical(data).decode(), mac))
-        self.put(db, 'meta', 'head', {'count': seq, 'mac': mac})
+        self.put(db, 'meta', 'head', self.head(db, seq, mac))
 
     def register(self, fixture_id, record):
         if fixture_id not in self.fixture_ids: raise LabError('Synthetic fixtures only')
