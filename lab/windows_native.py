@@ -1,4 +1,5 @@
 """Reviewed-input ENG-002 candidate only. No public dispatcher or automatic launch."""
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -194,13 +195,16 @@ def one_case(base, case, custody):
                 artifacts=final, maximum_error=report["max_coordinate_error_m"])
 
 
-def reviewed_pair():
-    """Manual engineering entry only, after exact profile review. No arguments."""
+@contextmanager
+def _stage(profile):
+    if profile not in ("native", "inspection"):
+        raise LabError("Unknown Windows profile")
+    checkout = "source" if profile == "native" else "closure"
     root = reject_links(HERE.parents[1])
     if (not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
             or sys.platform != "win32" or digest(sys.executable) != win.PYTHON
-            or root.parts[-2:] != ("RBA_LAB", "STAB06") or HERE != root / "source/lab"
-            or root.resolve() != root or Path.cwd() != root / "source"):
+            or root.parts[-2:] != ("RBA_LAB", "STAB06") or HERE != root / checkout / "lab"
+            or root.resolve() != root or Path.cwd() != root / checkout):
         raise LabError("Wrong Windows lab")
     files = win.runtime_index(root / "private/runtime-final.json")
     with open_input(root / "private/runtime-sizes.json", 512 * 1024) as stream:
@@ -211,7 +215,7 @@ def reviewed_pair():
     if win.validate_plan(files, sizes) != win.TOTAL or len(files) != 6514:
         raise LabError("Incomplete runtime")
     job = win.join_job()
-    area = reject_links(root / "engineering_artifacts/native")
+    area = reject_links(root / "engineering_artifacts" / profile)
     area.mkdir(exist_ok=True)
     with win.staging(area) as base, win.Custody() as custody:
         for folder in (root, area.parent, area, base.parent, base):
@@ -239,9 +243,18 @@ def reviewed_pair():
         win.copy_verified(HERE / "blender/probe.py", script, win.PROBE_BYTES, win.PROBE)
         custody.file(script, win.PROBE_BYTES, win.PROBE)
         probe = win.launch_probe(base, runtime, script)
-        results = []
         if inventory(fixed) != INPUTS:
             raise LabError("Unexpected staged code")
+        yield base, custody, probe
+        if inventory(fixed) != INPUTS:
+            raise LabError("Changed staged code")
+
+
+def reviewed_pair():
+    """Manual engineering entry only, after exact profile review. No arguments."""
+    with _stage("native") as (base, custody, probe):
+        fixed = base / "fixed/lab"
+        results = []
         for case in CASES:
             results.append(one_case(base, case, custody))
             for name, sha in INPUTS.items():
