@@ -1,5 +1,5 @@
 """Independent analytic validator; never imports the construction algorithm."""
-import copy,json,math
+import copy,json,math,sys
 from bridge.contracts import LabError,finite_tree
 from mutation.contracts import revision
 from construction.fixtures.oracle import reference,arc_length,HORIZONTAL_CUBIC_AT_5,VERTICAL_CUBIC_AT_5
@@ -234,6 +234,48 @@ def validate(before,after,request=None):
     return {'status':'failed' if errors else 'passed','errors':sorted(set(errors)),'before_revision':revision(before),'after_revision':revision(after),'metrics':metrics}
 
 
+def _require_fields(actual, expected):
+    # Compare just the contract fields. In particular, False cannot stand in for 0.
+    for name, value in expected.items():
+        if revision(actual[name]) != revision(value):
+            raise LabError("Unexpected sentinel property: "+name)
+
+
+def _appearance(snapshot, obj, windows):
+    _require_fields(obj['properties'], dict(hide_render=False, hide_viewport=False,
+        visible_camera=True, visible_diffuse=True, visible_glossy=True, visible_shadow=True,
+        visible_transmission=True, visible_volume_scatter=True))
+    mat, = (m for m in snapshot['materials'] if m['name']=='Sentinel_Material')
+    # RNA float32 values of the fixed synthetic 0.8 grey and 0.4 roughness.
+    grey = [0.800000011920929]*3+[1.0]
+    _require_fields(mat['properties'], dict(diffuse_color=grey, metallic=0.0,
+        roughness=0.4000000059604645, specular_intensity=0.5, specular_color=[1.,1.,1.],
+        use_backface_culling=False, use_nodes=windows))
+    if mat['custom']!={}:
+        raise LabError('Unexpected sentinel material attributes')
+    graph = mat['nodes']
+    if not windows:
+        if graph is not None:
+            raise LabError('Unexpected Cloud material graph')
+        return
+    nodes = {n['type']:n for n in graph['nodes']}
+    if (len(graph['nodes'])!=2 or len(nodes)!=2
+            or graph['links']!=[['Principled BSDF','BSDF','Material Output','Surface']]):
+        raise LabError('Unexpected sentinel graph')
+    shader = nodes['ShaderNodeBsdfPrincipled']
+    output = nodes['ShaderNodeOutputMaterial']
+    if shader['name']!='Principled BSDF' or output['name']!='Material Output':
+        raise LabError('Unexpected sentinel node identity')
+    _require_fields(output['properties'], dict(mute=False, is_active_output=True, target='ALL'))
+    _require_fields(shader['properties'], dict(mute=False))
+    sockets = {s['name']:s.get('default_value') for s in shader['inputs']}
+    if len(sockets)!=len(shader['inputs']):
+        raise LabError('Ambiguous sentinel shader input')
+    _require_fields(sockets, {'Base Color':grey, 'Metallic':0., 'Roughness':.5, 'Alpha':1.,
+        'IOR':1.5, 'Specular IOR Level':.5, 'Emission Strength':0., 'Normal':[0.,0.,0.],
+        'Transmission Weight':0., 'Coat Weight':0., 'Sheen Weight':0., 'Subsurface Weight':0.})
+
+
 def qualify_sentinel(snapshot, *, subdivision):
     """Bind the initial protected quad before any self-comparison or registration."""
     def vector(actual, expected):
@@ -265,12 +307,21 @@ def qualify_sentinel(snapshot, *, subdivision):
                 or uv['name']!='Sentinel_UV'
                 or not all(vector(a,b) for a,b in zip(uv['values'],corners,strict=True))):
             raise LabError('Unexpected visual sentinel')
+        windows = sys.platform=='win32'
+        if not windows and not sys.platform.startswith('linux'):
+            raise LabError('Unreviewed visual fixture platform')
+        _appearance(snapshot, obj, windows)
         if subdivision:
             mod, = obj['modifiers']
             if (mod['name']!='Sentinel_Subdivision' or mod['type']!='SUBSURF'
                     or type(mod['properties']['levels']) is not int or mod['properties']['levels']!=1
                     or mod['properties']['show_viewport'] is not False):
                 raise LabError('Unexpected sentinel subdivision')
+            _require_fields(mod['properties'], dict(show_render=True, render_levels=2,
+                subdivision_type='CATMULL_CLARK', boundary_smooth='ALL', uv_smooth='PRESERVE_BOUNDARIES',
+                quality=3, use_creases=True, use_custom_normals=False, use_limit_surface=True))
+            if windows:
+                _require_fields(mod['properties'], dict(use_adaptive_subdivision=False))
         elif obj['modifiers']!=[]:
             raise LabError('Unexpected sentinel modifier')
     except LabError:

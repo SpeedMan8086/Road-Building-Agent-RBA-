@@ -81,6 +81,8 @@ def transcript(step, script, work, code, output):
     if not re.fullmatch(r"00:[0-5][0-9]\.[0-9]{3}", time):
         raise LabError("Missing read time")
     expected = f' blend            | Read blend: "{work / "input.blend"}"\n'
+    if step in ("create_guard", "corrupt"):
+        expected += 'Info: Saved as "candidate.blend"\r\n'
     if code == 17:
         frames = ["Traceback (most recent call last):"]
         if step == "limit":
@@ -100,15 +102,43 @@ def transcript(step, script, work, code, output):
         raise LabError("Unexpected Blender diagnostic")
 
 
+def check_guard_materials(snapshot):
+    materials = snapshot["materials"]
+    if (len(materials) != 2 or materials[0]["name"] != "Material"
+            or materials[0]["properties"]["use_fake_user"] is not True
+            or materials[1]["name"] != "Protected_Material"
+            or materials[1]["properties"]["use_fake_user"] is not False):
+        raise LabError("Guard material retention mismatch")
+
+
 def check_fault(baseline, snapshot):
-    """Remove exactly one specified challenge, then require a clean authorized diff."""
-    clean = deepcopy(snapshot)
-    sentinel = next(o for o in clean["objects"] if o["name"] == "Protected_Sentinel")
-    point = sentinel["mesh"]["vertices"][0]["co"]
-    if point != [0, 0, 0.25]:
-        raise LabError("Incorrect synthetic fault")
-    point[2] = 0.0
-    if validate(baseline, clean, changed=True)["status"] != "passed":
+    """Predict the fixed fault on a copy of the qualified source, never repair the candidate."""
+    expected = deepcopy(baseline)
+    try:
+        guard, = (o for o in expected["objects"] if o["name"] == "Protected_Sentinel")
+        actual, = (o for o in snapshot["objects"] if o["name"] == "Protected_Sentinel")
+        obj = guard["properties"]
+        mesh = guard["mesh"]
+        props = mesh["properties"]
+        if (props["auto_texspace"] is not True or props["use_auto_texspace"] is not True
+                or obj["scale"] != [1, 1, 1] or obj["dimensions"] != [2, 2, 0]
+                or props["texspace_location"] != [1, 1, 0] or props["texspace_size"] != [1, 1, 1]
+                or [v["co"] for v in mesh["vertices"]] != [[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0]]):
+            raise LabError("Unexpected guard baseline")
+        # The only raised corner gives Z bounds [0, 0.25]. Blender replaces the
+        # flat axis fallback size of 1 with the nonzero half-extent.
+        mesh["vertices"][0]["co"][2] = 0.25
+        obj["dimensions"][2] = 0.25
+        props["texspace_location"][2] = 0.125
+        props["texspace_size"][2] = 0.125
+        if revision({k: v for k, v in guard.items() if k != "derived"}) != revision(
+                {k: v for k, v in actual.items() if k != "derived"}):
+            raise LabError("Incorrect synthetic fault")
+    except LabError:
+        raise
+    except (KeyError, TypeError, IndexError, ValueError) as exc:
+        raise LabError("Unexpected sentinel challenge") from exc
+    if validate(expected, snapshot, changed=True)["status"] != "passed":
         raise LabError("Unexpected collateral change")
 
 
@@ -209,6 +239,7 @@ class _Trial:
             job["baseline_revision"] = revision(baseline)
         proc = self._run(mode, root, job, source, baseline)
         snapshot = bounded_json(root / "snapshot.json", LIMITS["report_bytes"])
+        check_guard_materials(snapshot)
         result = bounded_json(root / "validation.json", LIMITS["report_bytes"])
         expected = (qualify_source(snapshot, True) if mode == "source"
                     else validate(baseline, snapshot, changed=mode == "candidate"))

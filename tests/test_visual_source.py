@@ -1,6 +1,9 @@
 """Offline fixed visual-source oracles. Synthetic records only, no Blender."""
 from copy import deepcopy
+import sys
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 
 from bridge.contracts import LabError
 from bridge.geometry import topology
@@ -24,7 +27,7 @@ def strip(name, coords):
     return dict(name=name, mesh=mesh, derived=derived)
 
 
-def fixture(module):
+def fixture(module, windows=False):
     sentinel = dict(name="Protected_Sentinel", properties=dict(location=[300, 300, 5]),
                     world_matrix=[[1,0,0,300],[0,1,0,300],[0,0,1,5],[0,0,0,1]],
                     custom={"rtp_protected": "ENG005 synthetic sentinel"},
@@ -63,15 +66,88 @@ def fixture(module):
             zs = [0,.2,.7,1] if horizontal else [0,1,.7,2]
             coords = [[x,y+dy,z] for x,y,z in zip([0,2,5,9],ys,zs) for dy in (.5,-.5)]
             objects.append(strip("Interpolation_"+suffix, coords))
-    return dict(objects=objects, materials=[dict(name="Sentinel_Material")],
+    sentinel["properties"].update(hide_render=False, hide_viewport=False, visible_camera=True,
+                                  visible_diffuse=True, visible_glossy=True, visible_shadow=True,
+                                  visible_transmission=True, visible_volume_scatter=True)
+    if sentinel["modifiers"]:
+        sentinel["modifiers"][0]["properties"].update(
+            show_render=True, render_levels=2, subdivision_type="CATMULL_CLARK",
+            boundary_smooth="ALL", uv_smooth="PRESERVE_BOUNDARIES", use_creases=True,
+            use_custom_normals=False, use_limit_surface=True, quality=3)
+        if windows:
+            sentinel["modifiers"][0]["properties"]["use_adaptive_subdivision"] = False
+    color = [0.800000011920929]*3+[1.]
+    mat = dict(name="Sentinel_Material", custom={}, nodes=None,
+               properties=dict(diffuse_color=color, metallic=0., roughness=0.4000000059604645,
+                               specular_intensity=0.5, specular_color=[1.,1.,1.],
+                               use_backface_culling=False, use_nodes=windows))
+    if windows:
+        sockets = {"Base Color": color[:], "Metallic": 0., "Roughness": .5, "Alpha": 1.,
+                   "IOR": 1.5, "Specular IOR Level": .5, "Emission Strength": 0.,
+                   "Transmission Weight": 0., "Coat Weight": 0., "Sheen Weight": 0.,
+                   "Subsurface Weight": 0., "Normal": [0.,0.,0.]}
+        mat["nodes"] = dict(nodes=[
+            dict(name="Principled BSDF", type="ShaderNodeBsdfPrincipled", properties=dict(mute=False),
+                 inputs=[dict(name=k, default_value=v) for k,v in sockets.items()]),
+            dict(name="Material Output", type="ShaderNodeOutputMaterial",
+                 properties=dict(mute=False, is_active_output=True, target="ALL"), inputs=[])],
+            links=[["Principled BSDF","BSDF","Material Output","Surface"]])
+    return dict(objects=objects, materials=[mat],
                 scenes=[dict(objects=[o["name"] for o in objects],
                              units=dict(system="METRIC", scale_length=1., length_unit="METERS"))])
 
 
+def replay_source(module, source):
+    """Offline replay for the measured source, before any registration. Never mutate the input."""
+    windows = construction.sys.platform == "win32"
+    if module.qualify_source(source)["status"] != "passed":
+        raise AssertionError("positive source denied")
+    cases = [("material","diffuse_color",[1.,0.,0.,1.]), ("material","metallic",1.),
+             ("material","roughness",0.), ("material","specular_intensity",0.),
+             ("material","use_nodes",not windows), ("material","use_backface_culling",True),
+             ("object","hide_render",True), ("object","hide_viewport",True),
+             ("object","visible_camera",False), ("object","visible_shadow",False)]
+    if module in (construction,boundary):
+        cases.extend([("modifier","render_levels",5), ("modifier","show_render",False),
+                      ("modifier","subdivision_type","SIMPLE"), ("modifier","quality",1),
+                      ("modifier","uv_smooth","NONE"), ("modifier","use_creases",False),
+                      ("modifier","use_limit_surface",False), ("modifier","use_custom_normals",True),
+                      ("modifier","boundary_smooth","PRESERVE_CORNERS")])
+        if windows:
+            cases.append(("modifier","use_adaptive_subdivision",True))
+    if windows:
+        cases.extend([("shader","default_value",[1.,0.,0.,1.]), ("graph","links",[])])
+    for kind, field, value in cases:
+        bad = deepcopy(source)
+        mat = next(m for m in bad["materials"] if m["name"] == "Sentinel_Material")
+        obj = next(o for o in bad["objects"] if o["name"] == "Protected_Sentinel")
+        if kind == "object": target = obj["properties"]
+        elif kind == "material": target = mat["properties"]
+        elif kind == "modifier": target = obj["modifiers"][0]["properties"]
+        elif kind == "shader": target = next(v for node in mat["nodes"]["nodes"] for v in node["inputs"] if v["name"] == "Base Color")
+        else: target = mat["nodes"]
+        target[field] = value
+        try:
+            module.qualify_source(bad)
+        except LabError:
+            continue
+        raise AssertionError((module.__name__, kind, field, "accepted"))
+    return len(cases)
+
+
 class VisualSource(unittest.TestCase):
+    def test_pm_26_01(self):
+        for module in (construction, boundary, geo, references):
+            for windows in (False, True):
+                platform = "win32" if windows else "linux"
+                with patch.object(construction, "sys", SimpleNamespace(platform=platform)):
+                    source = fixture(module, windows)
+                    count = replay_source(module, source)
+                    self.assertEqual(count, 10 + 2*windows + (9+windows)*(module in (construction,boundary)))
+
     def test_initial_sentinel(self):
         for module in (construction, boundary, geo, references):
-            source = fixture(module)
+            source = fixture(module, sys.platform == "win32")
             self.assertEqual(module.qualify_source(source)["status"], "passed")
             for case in ("slot", "material", "uv", "layer", "corner", "face", "edge", "location",
                          "world", "marker", "modifier", "duplicate", "unlinked", "missing",
