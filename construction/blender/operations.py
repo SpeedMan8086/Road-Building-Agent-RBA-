@@ -29,7 +29,11 @@ def apply(request):
             if 'bank' in params:
                 for i in range(0,len(v),2):v[i:i+2]=bank_section(*v[i:i+2],params['bank'])
             for ext in params.get('extensions',[]):v,f=extrude(v,f,(len(v)-2,len(v)-1),**ext)
-            validate_strip(v,f);install(name,v,f)
+            validate_strip(v,f)
+            obj = install(name,v,f)
+            obj.hide_render = False
+            obj.hide_viewport = False
+            obj.visible_camera = True
     elif kind=='interpolation':
         for name,settings in p['targets'].items():
             o=bpy.data.objects[name];v=[tuple(x.co) for x in o.data.vertices]

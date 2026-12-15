@@ -197,9 +197,14 @@ def one_case(base, case, custody):
 
 @contextmanager
 def _stage(profile):
-    if profile not in ("native", "inspection"):
+    if profile not in ("native", "inspection", "primitive"):
         raise LabError("Unknown Windows profile")
-    checkout = "source" if profile == "native" else "integrated"
+    checkout = {"native":"source", "inspection":"integrated", "primitive":"primitive-launch"}[profile]
+    inputs = INPUTS
+    if profile == "primitive":
+        # Same retained-stage ceiling. Never grant a new pool to another fixture.
+        profile = "inspection"
+        inputs = {name: INPUTS[name] for name in ("__init__.py", "contracts.py")}
     root = reject_links(HERE.parents[1])
     if (not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
             or sys.platform != "win32" or digest(sys.executable) != win.PYTHON
@@ -225,7 +230,7 @@ def _stage(profile):
         for folder in (runtime, fixed.parent, fixed):
             folder.mkdir()
             custody.directory(folder)
-        for src, dest, pins in ((root / "runtime", runtime, files), (HERE, fixed, INPUTS)):
+        for src, dest, pins in ((root / "runtime", runtime, files), (HERE, fixed, inputs)):
             for name, sha in pins.items():
                 path = dest / name
                 folder = dest
@@ -243,10 +248,10 @@ def _stage(profile):
         win.copy_verified(HERE / "blender/probe.py", script, win.PROBE_BYTES, win.PROBE)
         custody.file(script, win.PROBE_BYTES, win.PROBE)
         probe = win.launch_probe(base, runtime, script)
-        if inventory(fixed) != INPUTS:
+        if inventory(fixed) != inputs:
             raise LabError("Unexpected staged code")
         yield base, custody, probe
-        if inventory(fixed) != INPUTS:
+        if inventory(fixed) != inputs:
             raise LabError("Changed staged code")
 
 
