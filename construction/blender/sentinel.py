@@ -4,6 +4,32 @@ import sys
 from bridge.contracts import LabError
 
 
+def prepare_factory(bpy, job):
+    """Admit only the measured, unopened Windows ENG-005 factory fixture."""
+    data = bpy.data
+    if (sys.platform != "win32" or bpy.app.build_hash != b"6dba84d904e6"
+            or not bpy.app.background or job != {} or data.is_saved or data.filepath
+            or data.libraries or len(data.materials) != 2
+            or set(data.materials.keys()) != {"Material", "Dots Stroke"}):
+        raise LabError("Unexpected primitive factory source")
+    dots = data.materials["Dots Stroke"]
+    base = data.materials["Material"]
+    owners = data.user_map()
+    cube = data.objects.get("Cube")
+    mesh = data.meshes.get("Cube")
+    if (dots.library is not None or not dots.is_grease_pencil or dots.users != 0
+            or dots.use_fake_user or owners.get(dots)
+            or base.library is not None or base.is_grease_pencil or base.users != 1
+            or base.use_fake_user or cube is None or mesh is None or cube.data != mesh
+            or mesh.users != 1 or mesh.library is not None or owners.get(base) != {mesh}
+            or list(mesh.materials) != [base]
+            or [(obj.name, i, slot.link, slot.material) for obj in data.objects
+                for i, slot in enumerate(obj.material_slots)] != [("Cube", 0, "DATA", base)]):
+        raise LabError("Unexpected primitive factory references")
+    # Never unlink a real user. The original exact two-material save guard still applies.
+    data.materials.remove(dots, do_unlink=False)
+
+
 def configure(obj, mat, modifier):
     obj.hide_render = obj.hide_viewport = False
     obj.visible_camera = obj.visible_shadow = True
