@@ -1,7 +1,7 @@
 {
   "boundary/__init__.py": "aa1d13db3fad080d93e7dd2fcfeb4e806a0659b670af05cbb76946446c676dd4",
   "boundary/blender/corrupt.py": "7c9830ea42ecb8991f600ffc379f6a1074f97a8d81a95764075af78b0e3401c8",
-  "boundary/blender/inspect.py": "a55337a5edfa149667bc4615e889d2ec36f43a1ade95f2f358919613ff4639a9",
+  "boundary/blender/inspect.py": "57c31535e29c59cc049211890796f56fe8ef1ad0e41e3f2a7859b277f216cdbf",
   "boundary/blender/mutate.py": "7629abc4a76801f419c2ddf963e59b6a5bf58f43ecab976f4260f9ce47a3b5ab",
   "boundary/blender/operations.py": "03ec8e94d2dcc2488b8afd2b29134da56dd8a00da299090d97e545e582a1a054",
   "boundary/blender/source.py": "b22b327046df452c560af985f579cca860ba4dcf97437f2bf77a2e611ee241e8",

@@ -12,6 +12,7 @@ from geo.validation import qualify_source,validate
 root,data=job();open_input(root,data);snapshot=json.loads(json.dumps(capture(construction=True),sort_keys=True,allow_nan=False))
 if data['mode']=='source':
  if sys.platform=='linux':
+  import bpy
   from construction.blender.cloud_source import retention
   retention(bpy,creating=False)
  result=qualify_source(snapshot)

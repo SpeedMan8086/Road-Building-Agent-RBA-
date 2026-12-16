@@ -1,7 +1,7 @@
 {
   "geo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "geo/blender/corrupt.py": "789aa8768bac711922835d92a413461533a2ae29c92f87c62649334448abbe66",
-  "geo/blender/inspect.py": "1d79c4955d842960d330abd9ae29320d6cc15e6c927ecc5ddc7b9a7caea694be",
+  "geo/blender/inspect.py": "b480d2f3dcd95421ab09feb3141a40be07f117dfa50d4be89aa47fbacb2b2147",
   "geo/blender/mutate.py": "88a0d89bdf31e7d99398af21dd0d482023d6145c59d69aa0328f338d3ffce5de",
   "geo/blender/operations.py": "4f558c6677f8b7ded6fb12c493ca6a3ab23699324993139bcee88fd069bd97ac",
   "geo/blender/source.py": "c8513643e1a09508b34d3fca0cd5adfbba6448cf2e9827ae88ce986c961488c1",

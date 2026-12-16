@@ -2,7 +2,7 @@
   "references/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "references/adapters.py": "7702d6ee1464dbf0b9520c8f5eb749629be605257181b959362fa6c65cf0cf9a",
   "references/blender/corrupt.py": "8ee4578f7b303c31502234782fb1c52813368fcfd2b752ed4d7ba5d817728bff",
-  "references/blender/inspect.py": "75f4474d366cdbbf0b073c3d406dda957887b1f977cbbf3ee67c272e335c71f4",
+  "references/blender/inspect.py": "e07041a1b5fd7d2f0ec68547e849e6929f3dcb0be53f28f111283bc8df0ba0d6",
   "references/blender/mutate.py": "967654e09a9e5cefdde3f237bfa3b154152bbaf873b30e9236e0538c7d346153",
   "references/blender/operations.py": "c439f1eacbd946df27ee9001dabdc6c193d72a67cff49338841ed7d283f6f6c9",
   "references/contracts.py": "3fd8cdd31f1b64d7284685e87ea000c1a97f22462b6deddb29d5c8e4215d306a",
