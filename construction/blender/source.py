@@ -7,6 +7,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from mutation.blender.common import job
 from construction.blender.sentinel import configure,save_construction
 root,data=job()
+if sys.platform == 'win32':
+    from construction.blender.sentinel import prepare_factory
+    prepare_factory(bpy, data)
 for o in list(bpy.data.objects):bpy.data.objects.remove(o,do_unlink=True)
 for c in list(bpy.data.collections):bpy.data.collections.remove(c)
 bpy.context.scene.unit_settings.system='METRIC';bpy.context.scene.unit_settings.scale_length=1.;bpy.context.scene.unit_settings.length_unit='METERS'
