@@ -25,4 +25,8 @@ guard.location=(310,310,0)
 alias=bpy.data.objects.new(ALIAS,guard.data)
 bpy.context.scene.collection.objects.link(alias)
 alias.location=(320,310,0)
-save(root)
+if sys.platform=='linux':
+ from construction.blender.cloud_source import save_source
+ save_source(root)
+else:
+ save(root)
