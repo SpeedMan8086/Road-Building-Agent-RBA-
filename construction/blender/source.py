@@ -31,4 +31,8 @@ for name in ('Interpolation_H','Interpolation_V','Interpolation_L','Interpolatio
  v=[]
  for x,y,z in zip([0,2,5,9],ys,zs):v.extend([(x,y+.5,z),(x,y-.5,z)])
  add(name,v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(3)])
-save_construction(root,creating=True)
+if sys.platform=='linux':
+ from construction.blender.cloud_source import save_source
+ save_source(root)
+else:
+ save_construction(root,creating=True)

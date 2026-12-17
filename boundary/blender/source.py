@@ -42,4 +42,8 @@ for name in ('Axis_H','Axis_V'):
   if name=='Axis_H':v[i][0]+=.2;v[i][1]+=.1
   else:v[i][2]+=.2
  add(name,v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(3)])
-save(root)
+if sys.platform=='linux':
+ from construction.blender.cloud_source import save_source
+ save_source(root)
+else:
+ save(root)

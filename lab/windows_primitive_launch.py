@@ -22,7 +22,7 @@ EVENTS = ["fixture_registered", "approval_issued", "authorized_consumed",
           "checkpoint_verified", "executing", "candidate_saved",
           "independently_validated", "awaiting_review"]
 FIXTURE = "construction001"
-FIXED_SHA = "a00a2c821f09737a01bebcfcfa69f71e372ab03bbe0b77b598605140ea391b1f"
+FIXED_SHA = "4c8dc2d78a95b6fa6b2d1369e9188478a6627c04d378c4537dae6af24e51c1ba"
 
 
 def pins():
